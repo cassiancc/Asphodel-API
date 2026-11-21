@@ -10,10 +10,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.layouts.GridLayout;
-import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -25,11 +23,10 @@ import java.util.function.BiConsumer;
 import static cc.cassian.asphodel.client.config.ConfigUtil.*;
 
 public class KaleidoConfigScreen extends AbstractConfigScreen {
-	private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this, 32, 32);
 	private final ConfigScreenContext context;
-	public int buttonWidth;
 	@SuppressWarnings("all")
 	protected ScrollableLayout scrollableLayout;
+	private final Map<String, GridData> layoutHelper = new HashMap<>();
 
 	public KaleidoConfigScreen(ConfigScreenContext context, Screen parent) {
 		super(context.modName(), parent);
@@ -37,18 +34,6 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics
-								  //? if <26.4
-			, int mouseX, int mouseY, float a
-	) {
-		super.extractBackground(graphics
-				//? if <26.4
-				, mouseX, mouseY, a
-		);
-		extractListBackground(graphics);
-		extractListSeparators(graphics);
-	}
-
 	protected void extractListBackground(final GuiGraphicsExtractor graphics) {
 		Identifier menuListBackground = this.minecraft.level == null ? MENU_LIST_BACKGROUND : INWORLD_MENU_LIST_BACKGROUND;
 		HudUtils.blit(
@@ -65,7 +50,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		);
 	}
 
-
+	@Override
 	protected void extractListSeparators(final GuiGraphicsExtractor graphics) {
 		Identifier headerSeparator = this.minecraft.level == null ? Screen.HEADER_SEPARATOR : Screen.INWORLD_HEADER_SEPARATOR;
 		Identifier footerSeparator = this.minecraft.level == null ? Screen.FOOTER_SEPARATOR : Screen.INWORLD_FOOTER_SEPARATOR;
@@ -75,17 +60,10 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 
 	@Override
 	protected void init() {
-
 		// setup
+		LinearLayout linearLayout = setupLinearLayout();
 
-
-		StringWidget stringWidget = this.layout.addToHeader(new StringWidget(title, this.font));
-		this.addRenderableWidget(stringWidget);
-		LinearLayout linearLayout = LinearLayout.vertical().spacing(2);
-		this.buttonWidth = (int) (this.width / 2.5);
-
-		Map<String, GridData> layoutHelper = new LinkedHashMap<>();
-
+		// add options
 		for (TrackedValue<?> value : context.config().values()) {
 			var first = value.key().getKeyComponent(0);
 			var last = value.key().getLastComponent();
@@ -99,7 +77,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		}
 
 		for (TrackedValue<?> value : context.config().values()) {
-			addValue(value, layoutHelper);
+			addValue(value);
 		}
 
 		layoutHelper.forEach((key, element)->{
@@ -108,19 +86,14 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 			linearLayout.addChild(element.gridLayout());
 		});
 
-
-		// done
-
-		this.addRenderableWidget(this.layout.addToFooter(Button.builder(CommonComponents.GUI_DONE, button -> this.onClose()).size(100, 20).build()));
-
 		// finalize
-
-		finalizeLayout(linearLayout, layout, this);
+		this.scrollableLayout = finalizeScrollableLayout(layout, new ScrollableLayout(Minecraft.getInstance(), linearLayout, this.layout.getContentHeight()));
 	}
 
-	private <T> void addValue(TrackedValue<T> value, Map<String, GridData> generalHelper) {
+	@SuppressWarnings("unchecked")
+	private <T> void addValue(TrackedValue<T> value) {
 		var commentList = fieldTooltip(value);
-		GridLayout.RowHelper helper = getHelper(value, generalHelper);
+		GridLayout.RowHelper helper = layoutHelper.getOrDefault(value.key().getKeyComponent(0), layoutHelper.get(context.id())).rowHelper();
 		if (value.value() instanceof Boolean b) {
 			addBooleanOption(helper, fieldName(value), commentList,  b, (cycleButton, newValue )-> value.setValue((T) newValue));
 		}
@@ -142,20 +115,6 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		else if (Platform.INSTANCE.isDeveloperEnvironment()) {
 			AsphodelAPI.LOGGER.info("Unfamiliar with type {}", value.getDefaultValue().getClass());
 		}
-	}
-
-	private <T> GridLayout.RowHelper getHelper(TrackedValue<T> value, Map<String, GridData> generalHelper) {
-		return generalHelper.getOrDefault(value.key().getKeyComponent(0), generalHelper.get(context.id())).rowHelper();
-	}
-
-	static void finalizeLayout(LinearLayout linearLayout, HeaderAndFooterLayout layout, KaleidoConfigScreen screen) {
-		screen.addRenderableWidget(layout.addToFooter(Button.builder(CommonComponents.GUI_DONE, button -> screen.onClose()).size(100, 20).build()));
-
-		screen.scrollableLayout = layout.addToContents(new ScrollableLayout(Minecraft.getInstance(), linearLayout, screen.layout.getContentHeight()) {});
-		screen.scrollableLayout.arrangeElements();
-
-		screen.scrollableLayout.visitWidgets(screen::addRenderableWidget);
-		layout.arrangeElements();
 	}
 
 	private <T extends Enum<?>> void addEnumOption(GridLayout.RowHelper linearLayout, Component key, Component[] comments, T initialValue, T[] values, CycleButton.OnValueChange<T> newValueSetter) {

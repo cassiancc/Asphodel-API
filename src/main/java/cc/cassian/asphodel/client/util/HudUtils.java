@@ -168,11 +168,11 @@ public class HudUtils {
 		*///?}
 	}
 
-	public static void blit(GuiGraphicsExtractor graphics, Identifier id, int x, int y, float v, float v1, int width, int vHeight, int textureWidth, int textureHeight) {
+	public static void blit(GuiGraphicsExtractor graphics, Identifier id, int x, int y, float u, float v, int width, int vHeight, int textureWidth, int textureHeight) {
 		//? if >1.21.2
-		graphics.blit(RenderPipelines.GUI_TEXTURED, id, x, y, v, v1, width, vHeight, textureWidth, textureHeight);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, id, x, y, u, v, width, vHeight, textureWidth, textureHeight);
 		//? if <1.21.2
-		//graphics.blit(id, x, y, v, v1, width, vHeight, textureWidth, textureHeight);
+		//graphics.blit(id, x, y, u, v, width, vHeight, textureWidth, textureHeight);
 	}
 
 	public static void blitSprite(GuiGraphicsExtractor guiGraphics, Identifier id, int x, int y, int u, int v, int width, int height, int textureWidth, int textureHeight) {
