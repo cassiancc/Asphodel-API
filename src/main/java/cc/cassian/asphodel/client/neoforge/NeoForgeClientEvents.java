@@ -16,18 +16,21 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.loading.LoadingModList;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.ArrayList;
 import java.util.Optional;
 
+@Mod(dist = Dist.CLIENT, value = AsphodelAPI.MOD_ID)
 @EventBusSubscriber(modid = AsphodelAPI.MOD_ID, value = Dist.CLIENT)
 public class NeoForgeClientEvents {
 
-	@SubscribeEvent(priority = EventPriority.LOW)
-	public static void register(FMLClientSetupEvent event) {
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	public static void register(RegisterEvent event) {
 		LoadingModList.get().getMods().forEach(modInfo -> {
 			Optional<String> optional = modInfo.getConfig().getConfigElement("asphodel_client");
 			if (optional.isPresent()) {
@@ -42,6 +45,11 @@ public class NeoForgeClientEvents {
 				}
 			}
 		});
+	}
+
+	@SubscribeEvent(priority = EventPriority.LOW)
+	public static void register(FMLClientSetupEvent event) {
+
 		// mcqoy's look better at the moment
 		if (Platform.INSTANCE.isModLoaded("mcqoy")) return;
 
