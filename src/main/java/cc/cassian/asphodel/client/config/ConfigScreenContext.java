@@ -13,7 +13,7 @@ public record ConfigScreenContext(String id, MutableComponent modName, Config co
 		if (ModCompat.CLOTH_CONFIG) {
 			return (s) -> ClothConfigFactory.create(this, s);
 		}
-		//? if >26 {
+		//? if >1.21 {
 		return (s) -> new KaleidoConfigScreen(this, s);
 		//?} else {
 		/*return null;

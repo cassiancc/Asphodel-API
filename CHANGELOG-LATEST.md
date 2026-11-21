@@ -5,7 +5,7 @@
   - Key Mapping registration events.
   - Entity renderer events.
 - Automatic config screens for mods using Kaleido Config.
-  - On vanilla (26.1 and above), a basic config screen is provided.
+  - On vanilla (1.21.1 and above), a basic config screen is provided.
   - With Cloth Config installed, a config screen using that API is provided.
   - With YACL installed, a config screen using that API is provided.
   - YACL is the recommended and preferred option on all versions, as it provides the most featureful and accessible view.

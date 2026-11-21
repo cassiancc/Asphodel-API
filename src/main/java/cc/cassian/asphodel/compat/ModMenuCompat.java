@@ -23,7 +23,7 @@ public class ModMenuCompat implements ModMenuApi {
 	public Map<String, ConfigScreenFactory<?>> getProvidedConfigScreenFactories() {
 		// mcqoy's looks better at the moment
 		if (Platform.INSTANCE.isModLoaded("mcqoy")) return Map.of();
-		//? if <26
+		//? if <1.21
 		//if (!ModCompat.YET_ANOTHER_CONFIG_LIB && !ModCompat.CLOTH_CONFIG) return Map.of();
 
 		var map = new HashMap<String, ConfigScreenFactory<?>>();

@@ -1,4 +1,4 @@
-//? if >26 {
+//? if >1.21 {
 package cc.cassian.asphodel.client.config;
 
 import cc.cassian.asphodel.AsphodelAPI;
@@ -35,6 +35,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 
 	@Override
 	protected void extractListBackground(final GuiGraphicsExtractor graphics) {
+		//? if >26 {
 		Identifier menuListBackground = this.minecraft.level == null ? MENU_LIST_BACKGROUND : INWORLD_MENU_LIST_BACKGROUND;
 		HudUtils.blit(
 				graphics,
@@ -48,14 +49,17 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 				32,
 				32
 		);
+		//?}
 	}
 
 	@Override
 	protected void extractListSeparators(final GuiGraphicsExtractor graphics) {
+		//? if >1.21 {
 		Identifier headerSeparator = this.minecraft.level == null ? Screen.HEADER_SEPARATOR : Screen.INWORLD_HEADER_SEPARATOR;
 		Identifier footerSeparator = this.minecraft.level == null ? Screen.FOOTER_SEPARATOR : Screen.INWORLD_FOOTER_SEPARATOR;
 		HudUtils.blit(graphics, headerSeparator, 0, scrollableLayout.getY() - PADDING - 2, 0.0F, 0.0F, this.width, 2, 32, 2);
 		HudUtils.blit(graphics, footerSeparator, 0, scrollableLayout.getY()+ scrollableLayout.getHeight(), 0.0F, 0.0F, this.width, 2, 32, 2);
+		//?}
 	}
 
 	@Override
@@ -118,7 +122,12 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 	}
 
 	private <T extends Enum<?>> void addEnumOption(GridLayout.RowHelper linearLayout, Component key, Component[] comments, T initialValue, T[] values, CycleButton.OnValueChange<T> newValueSetter) {
-		CycleButton<T> widget = CycleButton.builder((value) -> formatText(String.valueOf(value)).setStyle(Style.EMPTY.applyFormat(ChatFormatting.GOLD)), initialValue)
+		CycleButton<T> widget = CycleButton.<T>builder((value) -> formatText(String.valueOf(value)).setStyle(Style.EMPTY.applyFormat(ChatFormatting.GOLD))
+				//? if >26
+						, initialValue
+				)
+				//? if <26
+				//.withInitialValue(initialValue)
 				.withValues(values)
 				.create(0, 0, buttonWidth, 20, key, newValueSetter);
 		addTooltip(comments, widget);
@@ -126,7 +135,13 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 	}
 
 	private void addBooleanOption(GridLayout.RowHelper linearLayout, Component key, Component[] tooltip, boolean currentValue, CycleButton.OnValueChange<Boolean> newValueSetter) {
-		CycleButton<Boolean> widget = CycleButton.booleanBuilder(Component.translatable("asphodel_api.config.enabled").setStyle(Style.EMPTY.applyFormat(ChatFormatting.GREEN)), Component.translatable("asphodel_api.config.disabled").setStyle(Style.EMPTY.applyFormat(ChatFormatting.RED)), currentValue).create(0, 0, buttonWidth, 20, key, newValueSetter);
+		CycleButton<Boolean> widget = CycleButton.booleanBuilder(Component.translatable("asphodel_api.config.enabled").setStyle(Style.EMPTY.applyFormat(ChatFormatting.GREEN)), Component.translatable("asphodel_api.config.disabled").setStyle(Style.EMPTY.applyFormat(ChatFormatting.RED))
+				//? if >26
+				, currentValue
+		)
+				//? if <26
+				//.withInitialValue(currentValue)
+				.create(0, 0, buttonWidth, 20, key, newValueSetter);
 		addTooltip(tooltip, widget);
 		linearLayout.addChild(widget);
 	}
