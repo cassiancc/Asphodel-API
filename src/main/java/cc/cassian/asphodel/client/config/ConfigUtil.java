@@ -57,7 +57,7 @@ public class ConfigUtil {
 		return formatText(value.key().getLastComponent());
 	}
 
-	protected static <T> ArrayList<Component> fieldTooltip(TrackedValue<T> value) {
+	protected static <T> Component[] fieldTooltip(TrackedValue<T> value) {
 		var commentList = new ArrayList<Component>();
 		value.metadata().forEach((metadataType, o) -> {
 			if (o instanceof Comments comments) {
@@ -67,7 +67,7 @@ public class ConfigUtil {
 		if (commentList.isEmpty()) {
 			commentList.add(0, fieldName(value));
 		}
-		return commentList;
+		return commentList.toArray(new Component[0]);
 	}
 
 	public static ConfigScreenContext createContext(String modId, String name, Config config) {

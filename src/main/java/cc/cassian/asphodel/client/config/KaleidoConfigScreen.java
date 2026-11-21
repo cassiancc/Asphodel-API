@@ -158,7 +158,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		layout.arrangeElements();
 	}
 
-	private <T extends Enum<?>> void addEnumOption(GridLayout.RowHelper linearLayout, Component key, List<Component> comments, T initialValue, T[] values, CycleButton.OnValueChange<T> newValueSetter) {
+	private <T extends Enum<?>> void addEnumOption(GridLayout.RowHelper linearLayout, Component key, Component[] comments, T initialValue, T[] values, CycleButton.OnValueChange<T> newValueSetter) {
 		CycleButton<T> widget = CycleButton.builder((value) -> formatText(String.valueOf(value)).setStyle(Style.EMPTY.applyFormat(ChatFormatting.GOLD)), initialValue)
 				.withValues(values)
 				.create(0, 0, buttonWidth, 20, key, newValueSetter);
@@ -166,13 +166,13 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		linearLayout.addChild(widget);
 	}
 
-	private void addBooleanOption(GridLayout.RowHelper linearLayout, Component key, List<Component> tooltip, boolean currentValue, CycleButton.OnValueChange<Boolean> newValueSetter) {
+	private void addBooleanOption(GridLayout.RowHelper linearLayout, Component key, Component[] tooltip, boolean currentValue, CycleButton.OnValueChange<Boolean> newValueSetter) {
 		CycleButton<Boolean> widget = CycleButton.booleanBuilder(Component.translatable("asphodel_api.config.enabled").setStyle(Style.EMPTY.applyFormat(ChatFormatting.GREEN)), Component.translatable("asphodel_api.config.disabled").setStyle(Style.EMPTY.applyFormat(ChatFormatting.RED)), currentValue).create(0, 0, buttonWidth, 20, key, newValueSetter);
 		addTooltip(tooltip, widget);
 		linearLayout.addChild(widget);
 	}
 
-	private void addStringOption(GridLayout.RowHelper linearLayout, TrackedValue<String> value, List<Component> tooltip, String currentValue) {
+	private void addStringOption(GridLayout.RowHelper linearLayout, TrackedValue<String> value, Component[] tooltip, String currentValue) {
 		addFormattedEditBox(linearLayout, value, tooltip, currentValue, (newValue, widget )-> {
 			widget.parsed = true;
 			try {
@@ -183,7 +183,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		});
 	}
 
-	private void addIntegerOption(GridLayout.RowHelper linearLayout, TrackedValue<Integer> value, List<Component> tooltip, Integer currentValue) {
+	private void addIntegerOption(GridLayout.RowHelper linearLayout, TrackedValue<Integer> value, Component[] tooltip, Integer currentValue) {
 		addFormattedEditBox(linearLayout, value, tooltip, currentValue, (newValue, widget )-> {
 			widget.parsed = true;
 			try {
@@ -194,7 +194,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		});
 	}
 
-	private void addFloatOption(GridLayout.RowHelper linearLayout, TrackedValue<Float> value, List<Component> tooltip, Float currentValue) {
+	private void addFloatOption(GridLayout.RowHelper linearLayout, TrackedValue<Float> value, Component[] tooltip, Float currentValue) {
 		addFormattedEditBox(linearLayout, value, tooltip, currentValue, (newValue, widget )-> {
 			widget.parsed = true;
 			try {
@@ -205,7 +205,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		});
 	}
 
-	private void addDoubleOption(GridLayout.RowHelper linearLayout, TrackedValue<Double> value, List<Component> tooltip, Double currentValue) {
+	private void addDoubleOption(GridLayout.RowHelper linearLayout, TrackedValue<Double> value, Component[] tooltip, Double currentValue) {
 		addFormattedEditBox(linearLayout, value, tooltip, currentValue, (newValue, widget )-> {
 			widget.parsed = true;
 			try {
@@ -216,7 +216,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		});
 	}
 
-	private <T> void addFormattedEditBox(GridLayout.RowHelper linearLayout, TrackedValue<T> value, List<Component> tooltip, T currentValue, BiConsumer<String, FormattedEditBox> responder) {
+	private <T> void addFormattedEditBox(GridLayout.RowHelper linearLayout, TrackedValue<T> value, Component[] tooltip, T currentValue, BiConsumer<String, FormattedEditBox> responder) {
 		FormattedEditBox widget = new FormattedEditBox(font, buttonWidth, 20, Component.empty());
 		widget.setHint(fieldName(value));
 		widget.setValue(String.valueOf(currentValue));
@@ -225,19 +225,19 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		linearLayout.addChild(widget);
 	}
 
-	private static void addTooltip(List<Component> comments, AbstractWidget widget) {
-		if (!comments.isEmpty()) {
+	private static void addTooltip(Component[] comments, AbstractWidget widget) {
+		if (comments.length > 0) {
 			widget.setTooltip(getTooltip(comments));
 		}
 	}
 
-	private static Tooltip getTooltip(List<Component> comments) {
+	private static Tooltip getTooltip(Component[] comments) {
 		MutableComponent builder = Component.empty();
-		for (int i = 0; i < comments.size(); i++) {
+		for (int i = 0; i < comments.length; i++) {
 			if (i > 0) {
 				builder.append("\n");
 			}
-			Component str = comments.get(i);
+			Component str = comments[i];
 			builder.append(str);
 		}
 		return Tooltip.create(builder);

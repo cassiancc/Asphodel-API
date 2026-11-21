@@ -44,7 +44,7 @@ public class ClothConfigFactory {
 				categoryName = null;
 			}
 			var category = createCategory(categoryName, builder, context);
-			Component[] tooltip = fieldTooltip(field).toArray(new Component[0]);
+			Component[] tooltip = fieldTooltip(field);
 			if (field.value().getClass() == Boolean.class) {
 				category.addEntry(entryBuilder.startBooleanToggle(fieldName(field), (boolean) field.value())
 						.setSaveConsumer((o)-> fieldSetter(o, (TrackedValue<Boolean>) field))

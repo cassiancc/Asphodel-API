@@ -39,8 +39,7 @@ public class YetAnotherConfigFactory {
 	}
 
 	public static Screen create(ConfigScreenContext context, Screen parent) {
-		final YetAnotherConfigLib.Builder builder = YetAnotherConfigLib.createBuilder()
-				.title(Component.translatable("modmenu.nameTranslation.item_descriptions"));
+		final YetAnotherConfigLib.Builder builder = YetAnotherConfigLib.createBuilder().title(context.modName());
 		LinkedHashMap<String, ConfigCategory.Builder> categories = new LinkedHashMap<>();
 		addEntries(context, categories);
 		for (ConfigCategory.Builder s : categories.values()) {
@@ -62,7 +61,7 @@ public class YetAnotherConfigFactory {
 				categoryName = null;
 			}
 			var category = createCategory(categoryName, categories, context);
-			OptionDescription optionDescription = OptionDescription.of(fieldTooltip(field).toArray(new Component[0]));
+			OptionDescription optionDescription = OptionDescription.of(fieldTooltip(field));
 			if (field.value().getClass() == Boolean.class) {
 				category.option(Option.<Boolean>createBuilder()
 						.name(fieldName(field))
