@@ -3,6 +3,8 @@ package cc.cassian.asphodel.client.config;
 import cc.cassian.asphodel.AsphodelAPI;
 import folk.sisby.kaleido.lib.quiltconfig.api.Config;
 import folk.sisby.kaleido.lib.quiltconfig.api.metadata.Comments;
+import folk.sisby.kaleido.lib.quiltconfig.api.metadata.DisplayName;
+import folk.sisby.kaleido.lib.quiltconfig.api.metadata.MetadataType;
 import folk.sisby.kaleido.lib.quiltconfig.api.values.TrackedValue;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -11,6 +13,7 @@ import org.apache.commons.lang3.text.WordUtils;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class ConfigUtil {
 
@@ -54,6 +57,15 @@ public class ConfigUtil {
 	}
 
 	protected static <T> MutableComponent fieldName(TrackedValue<T> value) {
+		for (Map.Entry<MetadataType<?, ?>, Object> entry : value.metadata().entrySet()) {
+			Object o = entry.getValue();
+			if (o instanceof DisplayName displayName) {
+				if (displayName.isTranslatable()) {
+					return Component.translatable(displayName.getName());
+				}
+				return Component.literal(displayName.getName());
+			}
+		}
 		return formatText(value.key().getLastComponent());
 	}
 
