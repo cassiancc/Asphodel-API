@@ -101,7 +101,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 
 		layoutHelper.forEach((key, element)->{
 			var title = key.equals(context.id()) ? context.modName() : formatText(key);
-			linearLayout.addChild(new StringWidget(title, this.font));
+			linearLayout.addChild(new StringWidget(title.copy().withColor(0xffff55), this.font));
 			linearLayout.addChild(element.gridLayout());
 		});
 

@@ -53,7 +53,7 @@ public class ConfigUtil {
 		return result.toString();
 	}
 
-	protected static <T> Component fieldName(TrackedValue<T> value) {
+	protected static <T> MutableComponent fieldName(TrackedValue<T> value) {
 		return formatText(value.key().getLastComponent());
 	}
 

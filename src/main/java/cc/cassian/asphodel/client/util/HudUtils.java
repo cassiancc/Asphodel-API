@@ -125,13 +125,17 @@ public class HudUtils {
 	 * Creates a new screen with the current parent.
 	 */
 	public static void setScreen(Function<Screen, Screen> screenConstructor) {
+		HudUtils.setScreen(screenConstructor.apply(currentScreen()));
+	}
+
+	public static Screen currentScreen() {
 		Minecraft mc = Minecraft.getInstance();
 		//? if >26.1 {
 		Screen parent = mc.gui.screen();
-		 //?} else {
+		//?} else {
 		/*Screen parent = mc.screen;
-		*///?}
-		HudUtils.setScreen(screenConstructor.apply(parent));
+		 *///?}
+		 return parent;
 	}
 
 	/**
