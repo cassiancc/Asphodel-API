@@ -56,7 +56,7 @@ public abstract class AbstractConfigScreen extends Screen {
 
 	GridLayout createGridLayout() {
 		var gridLayout = new GridLayout();
-		gridLayout.defaultCellSetting().paddingHorizontal(4).paddingBottom(4).alignHorizontallyCenter();
+		gridLayout.defaultCellSetting().paddingHorizontal(4).paddingBottom(4).alignHorizontallyCenter().alignVerticallyMiddle();
 		return gridLayout;
 	}
 

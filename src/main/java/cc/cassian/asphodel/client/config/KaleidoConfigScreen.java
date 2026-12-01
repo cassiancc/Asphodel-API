@@ -68,7 +68,14 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		LinearLayout linearLayout = setupLinearLayout();
 
 		// add options
+		Component widestLabel = Component.empty();
+		int labelWidth = 0;
 		for (TrackedValue<?> value : context.config().values()) {
+			Component label = fieldName(value);
+			if (font.width(label) > labelWidth) {
+				widestLabel = label;
+				labelWidth = font.width(label);
+			}
 			var first = value.key().getKeyComponent(0);
 			var last = value.key().getLastComponent();
 			GridLayout gridLayout = createGridLayout();
@@ -79,10 +86,18 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 				layoutHelper.putIfAbsent(context.id(), data);
 			}
 		}
+		Component sectionLabel = widestLabel;
 
 		for (TrackedValue<?> value : context.config().values()) {
 			addValue(value);
 		}
+
+		layoutHelper.values().forEach(data -> {
+			StringWidget spacer = new StringWidget(sectionLabel, this.font);
+			spacer.setHeight(0);
+			spacer.visible = false;
+			data.rowHelper().addChild(spacer);
+		});
 
 		layoutHelper.forEach((key, element)->{
 			var title = key.equals(context.id()) ? context.modName() : formatText(key);
@@ -122,26 +137,27 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 	}
 
 	private <T extends Enum<?>> void addEnumOption(GridLayout.RowHelper linearLayout, Component key, Component[] comments, T initialValue, T[] values, CycleButton.OnValueChange<T> newValueSetter) {
+		addLabel(linearLayout, key);
 		CycleButton<T> widget = CycleButton.<T>builder((value) -> formatText(String.valueOf(value)).setStyle(Style.EMPTY.applyFormat(ChatFormatting.GOLD))
 				//? if >26
 						, initialValue
 				)
 				//? if <26
 				//.withInitialValue(initialValue)
-				.withValues(values)
-				.create(0, 0, buttonWidth, 20, key, newValueSetter);
+				.withValues(values).displayOnlyValue().create(0, 0, buttonWidth, 20, Component.empty(), newValueSetter);
 		addTooltip(comments, widget);
 		linearLayout.addChild(widget);
 	}
 
 	private void addBooleanOption(GridLayout.RowHelper linearLayout, Component key, Component[] tooltip, boolean currentValue, CycleButton.OnValueChange<Boolean> newValueSetter) {
+		addLabel(linearLayout, key);
 		CycleButton<Boolean> widget = CycleButton.booleanBuilder(Component.translatable("asphodel_api.config.enabled").setStyle(Style.EMPTY.applyFormat(ChatFormatting.GREEN)), Component.translatable("asphodel_api.config.disabled").setStyle(Style.EMPTY.applyFormat(ChatFormatting.RED))
 				//? if >26
 				, currentValue
 		)
 				//? if <26
 				//.withInitialValue(currentValue)
-				.create(0, 0, buttonWidth, 20, key, newValueSetter);
+				.displayOnlyValue().create(0, 0, buttonWidth, 20, Component.empty(), newValueSetter);
 		addTooltip(tooltip, widget);
 		linearLayout.addChild(widget);
 	}
@@ -191,12 +207,16 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 	}
 
 	private <T> void addFormattedEditBox(GridLayout.RowHelper linearLayout, TrackedValue<T> value, Component[] tooltip, T currentValue, BiConsumer<String, FormattedEditBox> responder) {
+		addLabel(linearLayout, fieldName(value));
 		FormattedEditBox widget = new FormattedEditBox(font, buttonWidth, 20, Component.empty());
-		widget.setHint(fieldName(value));
 		widget.setValue(String.valueOf(currentValue));
 		widget.setResponder(s->responder.accept(s, widget));
 		addTooltip(tooltip, widget);
 		linearLayout.addChild(widget);
+	}
+
+	private void addLabel(GridLayout.RowHelper rowHelper, Component label) {
+		rowHelper.addChild(new StringWidget(label, this.font));
 	}
 
 	private static void addTooltip(Component[] comments, AbstractWidget widget) {

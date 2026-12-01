@@ -188,15 +188,15 @@ dependencies {
     modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
 
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
+    api("folk.sisby:kaleido-config:${property("deps.kaleido")}")
     include("folk.sisby:kaleido-config:${property("deps.kaleido")}")
 
     // Cloth Config
     modCompileOnly("me.shedaniel.cloth:cloth-config-fabric:${mod.dep("cloth")}")
-    modLocalRuntime("me.shedaniel.cloth:cloth-config-fabric:${mod.dep("cloth")}")
+//    modLocalRuntime("me.shedaniel.cloth:cloth-config-fabric:${mod.dep("cloth")}")
     // YACL
     modCompileOnly("dev.isxander:yet-another-config-lib:${mod.dep("yacl")}")
-    modLocalRuntime("dev.isxander:yet-another-config-lib:${mod.dep("yacl")}")
+//    modLocalRuntime("dev.isxander:yet-another-config-lib:${mod.dep("yacl")}")
     // Mod Menu
     modCompileOnly("maven.modrinth:modmenu:${mod.dep("modmenu")}")
     modLocalRuntime("maven.modrinth:modmenu:${mod.dep("modmenu")}")
