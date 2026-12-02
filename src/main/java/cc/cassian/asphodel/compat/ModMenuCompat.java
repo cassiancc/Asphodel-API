@@ -20,6 +20,11 @@ import java.util.Map;
 public class ModMenuCompat implements ModMenuApi {
 
 	@Override
+	public ConfigScreenFactory<?> getModConfigScreenFactory() {
+		return getProvidedConfigScreenFactories().get("asphodel_api");
+	}
+
+	@Override
 	public Map<String, ConfigScreenFactory<?>> getProvidedConfigScreenFactories() {
 		// mcqoy's looks better at the moment
 		if (Platform.INSTANCE.isModLoaded("mcqoy")) return Map.of();

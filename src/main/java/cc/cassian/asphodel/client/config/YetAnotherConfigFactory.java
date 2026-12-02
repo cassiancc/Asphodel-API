@@ -147,7 +147,7 @@ public class YetAnotherConfigFactory {
 								()-> (Enum) field.value(),
 								(value)->fieldSetter(value, (TrackedValue<Enum>) field)
 						)
-						.controller(option -> EnumControllerBuilder.create(option).enumClass((Class<Enum>) e.getClass()))
+						.controller(option -> EnumControllerBuilder.create(option).enumClass((Class<Enum>) e.getClass()).formatValue(c->formatText(c.toString())))
 						.build());
 			}
 			else if (field.value() instanceof ValueListImpl<?> list) {

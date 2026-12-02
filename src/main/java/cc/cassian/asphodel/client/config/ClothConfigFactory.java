@@ -76,11 +76,20 @@ public class ClothConfigFactory {
 						.setTooltip(tooltip)
 						.setDefaultValue((double) field.getDefaultValue()).build());
 			}
-            else if (field.value().getClass() == ValueListImpl.class) {
-                category.addEntry(entryBuilder.startStrList(fieldName(field), (List<String>) field.value())
-                        .setSaveConsumer(o->fieldSetter(o, (List<String>) field))
-                        .setTooltip(tooltip)
-                        .setDefaultValue((List<String>) field.getDefaultValue()).build());
+			else if (field.value() instanceof Enum<?> e) {
+				category.addEntry(entryBuilder.startEnumSelector(fieldName(field), (Class<Enum>) e.getClass(), e)
+						.setEnumNameProvider(c->formatText(c.toString()))
+						.setSaveConsumer((o)-> fieldSetter(o, (TrackedValue<Enum>) field))
+						.setTooltip(tooltip)
+						.setDefaultValue((Enum<?>) field.getDefaultValue()).build());
+			}
+            else if (field.value() instanceof ValueListImpl<?> list) {
+				if (list.isEmpty() || list.get(0).getClass() == String.class) {
+					category.addEntry(entryBuilder.startStrList(fieldName(field), (List<String>) field.value())
+							.setSaveConsumer(o->fieldSetter(o, (List<String>) field))
+							.setTooltip(tooltip)
+							.setDefaultValue((List<String>) field.getDefaultValue()).build());
+				}
             } else if (Platform.INSTANCE.isDeveloperEnvironment()) {
 				AsphodelAPI.LOGGER.info("Unfamiliar with type {}", field.getDefaultValue().getClass());
 			}

@@ -117,7 +117,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 			addBooleanOption(helper, fieldName(value), commentList,  b, (cycleButton, newValue )-> value.setValue((T) newValue));
 		}
 		else if (value.value() instanceof Enum<?> e) {
-			addEnumOption(helper, fieldName(value), commentList, e, e.getClass().getEnumConstants(),  (cycleButton, newValue )-> value.setValue((T) newValue));
+			addEnumOption(helper, fieldName(value), commentList, e, value.getDefaultValue(), e.getClass().getEnumConstants(),  (cycleButton, newValue )-> value.setValue((T) newValue));
 		}
 		else if (value.value() instanceof String string) {
 			addStringOption(helper, (TrackedValue<String>) value, commentList, string);
@@ -136,9 +136,15 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		}
 	}
 
-	private <T extends Enum<?>> void addEnumOption(GridLayout.RowHelper linearLayout, Component key, Component[] comments, T initialValue, T[] values, CycleButton.OnValueChange<T> newValueSetter) {
+	private <T extends Enum<?>> void addEnumOption(GridLayout.RowHelper linearLayout, Component key, Component[] comments, T initialValue, Object defaultValue, T[] values, CycleButton.OnValueChange<T> newValueSetter) {
 		addLabel(linearLayout, key);
-		CycleButton<T> widget = CycleButton.<T>builder((value) -> formatText(String.valueOf(value)).setStyle(Style.EMPTY.applyFormat(ChatFormatting.GOLD))
+		CycleButton<T> widget = CycleButton.<T>builder((value) -> {
+							MutableComponent mutableComponent = formatText(String.valueOf(value));
+							if (value.equals(defaultValue)) {
+								return mutableComponent.setStyle(Style.EMPTY.applyFormat(ChatFormatting.GREEN));
+							}
+							return mutableComponent.setStyle(Style.EMPTY.applyFormat(ChatFormatting.GOLD));
+						}
 				//? if >26
 						, initialValue
 				)
