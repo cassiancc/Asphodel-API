@@ -10,6 +10,7 @@ import cc.cassian.asphodel.client.events.ClientRegisterEvent;
 import cc.cassian.asphodel.compat.ModCompat;
 import folk.sisby.kaleido.lib.quiltconfig.api.Config;
 import folk.sisby.kaleido.lib.quiltconfig.impl.util.ConfigsImpl;
+import net.minecraft.core.registries.Registries;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -35,20 +36,25 @@ public class NeoForgeClientEvents {
 
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public static void register(RegisterEvent event) {
-		LoadingModList.get().getMods().forEach(modInfo -> {
-			Optional<String> optional = modInfo.getConfig().getConfigElement("asphodel_client");
-			if (optional.isPresent()) {
-				AsphodelAPI.LOGGER.debug("Asphodel API: Registering client content for : {}", modInfo.getModId());
-				try {
-					Class<?> clazz = Class.forName(optional.get());
-					ClientRegisterEvent integration = ((ClientRegisterEvent) clazz.getConstructor().newInstance());
-					integration.onInitializeClient();
-					AsphodelAPI.LOGGER.debug("Asphodel API: Registered client content for mod: {}", modInfo.getModId());
-				} catch (Exception ignored) {
-					AsphodelAPI.LOGGER.error("Asphodel API: Failed to load client content: {}", optional.get());
+		if (event.getRegistryKey().equals(Registries.BLOCK)) {
+			LoadingModList.get().getMods().forEach(modInfo -> {
+				Optional<String> optional = modInfo.getConfig().getConfigElement("asphodel_client");
+				if (optional.isPresent()) {
+					AsphodelAPI.LOGGER.debug("Asphodel API: Registering client content for : {}", modInfo.getModId());
+					try {
+						Class<?> clazz = Class.forName(optional.get());
+						ClientRegisterEvent integration = ((ClientRegisterEvent) clazz.getConstructor().newInstance());
+						integration.onInitializeClient();
+						AsphodelAPI.LOGGER.debug("Asphodel API: Registered client content for mod: {}", modInfo.getModId());
+					} catch (Exception e) {
+						AsphodelAPI.LOGGER.error("Asphodel API: Failed to load client content: {}", optional.get());
+						if (Platform.INSTANCE.isDeveloperEnvironment()) {
+							AsphodelAPI.LOGGER.error("Error info: ", e);
+						}
+					}
 				}
-			}
-		});
+			});
+		}
 	}
 
 	@SubscribeEvent(priority = EventPriority.LOW)

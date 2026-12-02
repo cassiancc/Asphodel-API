@@ -1,6 +1,8 @@
 //? neoforge {
 /*package cc.cassian.asphodel.neoforge;
 
+import cc.cassian.asphodel.AsphodelAPI;
+import cc.cassian.asphodel.Platform;
 import cc.cassian.asphodel.events.CommonRegisterEvent;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -31,7 +33,10 @@ public class NeoForgeEvents {
 						integration.onInitialize();
 						LOGGER.debug("Asphodel API: Registered content for mod: {}", modInfo.getModId());
 						return;
-					} catch (Exception ignored) {
+					} catch (Exception e) {
+						if (Platform.INSTANCE.isDeveloperEnvironment()) {
+							AsphodelAPI.LOGGER.error("Error info: ", e);
+						}
 					}
 
 					LOGGER.error("Asphodel API: Failed to load content: {}", optional.get());

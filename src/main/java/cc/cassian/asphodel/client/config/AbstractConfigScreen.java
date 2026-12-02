@@ -129,7 +129,7 @@ public abstract class AbstractConfigScreen extends Screen {
 		//?} else {
 		/*LinearLayout linearLayout = new LinearLayout(0, 0, LinearLayout.Orientation.VERTICAL);
 		 *///?}
-		this.buttonWidth = (int) (this.width / 2.5);
+		this.buttonWidth = (int) (this.width / 3.5);
 		return linearLayout;
 	}
 

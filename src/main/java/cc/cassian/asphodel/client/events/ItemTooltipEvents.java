@@ -38,7 +38,7 @@ public final class ItemTooltipEvents {
 			tooltip.accept(access);
 		});
 		 //?} else if neoforge || forge {
-		/*ForgeUtil.getEventBus(modId).addListener(EventPriority.NORMAL, true, ItemTooltipEvent.class, event->{
+		/*ForgeUtil.getForgeEventBus().addListener(EventPriority.NORMAL, true, ItemTooltipEvent.class, event->{
 			var access = new TooltipAccess(event.getItemStack(), new TooltipInfo(event.getFlags()
 					//? if >1.21
 					, event.getContext()

@@ -9,3 +9,7 @@
 - Vanilla config screen now shows default enum values in green.
 - Config screens now respect `DisplayName` annotation.
 - Cloth config screen now displays enums.
+
+### Fixed
+- NeoForge client events being dispatched multiple times.
+- Tooltip event not working on (Neo)Forge.

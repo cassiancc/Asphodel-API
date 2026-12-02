@@ -204,10 +204,10 @@ public class ScrollableLayout implements Layout {
 				HudUtils.blitSprite(guiGraphics, SCROLLER_BACKGROUND_SPRITE, k, this.getY(), SCROLLBAR_WIDTH, this.getHeight());
 				HudUtils.blitSprite(guiGraphics, SCROLLER_SPRITE, k, m, SCROLLBAR_WIDTH, l);
 				//? if >1.21.2 {
-				/^if (this.isOverScrollbar(i, j)) {
+				if (this.isOverScrollbar(i, j)) {
 					guiGraphics.requestCursor(this.scrolling ? CursorTypes.RESIZE_NS : CursorTypes.POINTING_HAND);
 				}
-				^///?}
+				//?}
 			}
 		}
 
