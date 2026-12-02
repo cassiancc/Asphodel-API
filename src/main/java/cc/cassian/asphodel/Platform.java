@@ -2,6 +2,7 @@ package cc.cassian.asphodel;
 
 //? fabric {
 import cc.cassian.asphodel.fabric.FabricPlatformImpl;
+import net.minecraft.resources.Identifier;
 //?}
 //? forge {
 /*import cc.cassian.asphodel.forge.ForgePlatformImpl;
@@ -9,9 +10,12 @@ import cc.cassian.asphodel.fabric.FabricPlatformImpl;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Optional;
 //? neoforge {
 /*import cc.cassian.asphodel.neoforge.NeoforgePlatformImpl;
+
 *///?}
+import net.minecraft.world.item.ItemStack;
 
 public interface Platform {
 
@@ -39,6 +43,8 @@ public interface Platform {
 		return configPath();
 	}
 
+	Path getGameDir();
+
 	ArrayList<String> getMods();
 
 	boolean isDeveloperEnvironment();
@@ -48,4 +54,13 @@ public interface Platform {
 	}
 
 	boolean isClientSide();
+
+	String getModNameForNamespace(String namespace);
+
+	default String getModNameForItem(ItemStack stack) {
+		return getModNameForNamespace(getModNamespaceForItem(stack));
+	}
+
+	String getModNamespaceForItem(ItemStack stack);
+
 }

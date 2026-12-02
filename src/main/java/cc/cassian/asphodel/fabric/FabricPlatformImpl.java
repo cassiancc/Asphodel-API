@@ -5,10 +5,16 @@ package cc.cassian.asphodel.fabric;
 import cc.cassian.asphodel.Platform;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.ModContainer;
+import net.minecraft.locale.Language;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
+import org.apache.commons.lang3.text.WordUtils;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Optional;
 
 public class FabricPlatformImpl implements Platform {
 
@@ -29,6 +35,43 @@ public class FabricPlatformImpl implements Platform {
     @Override
     public Path configPath() {
         return FabricLoader.getInstance().getConfigDir();
+    }
+
+    @Override
+    public Path getGameDir() {
+        return FabricLoader.getInstance().getGameDir();
+    }
+
+    @Override
+    public String getModNameForNamespace(String namespace) {
+        String key = "modmenu.nameTranslation."+namespace;
+        Optional<ModContainer> modContainer = FabricLoader.getInstance().getModContainer(namespace);
+        if (modContainer.isPresent()) {
+            return modContainer.get().getMetadata().getName();
+        } else if (Language.getInstance().has(key)) {
+            return Language.getInstance().getOrDefault(key);
+        } else {
+            return WordUtils.capitalize(namespace);
+        }
+    }
+
+    @Override
+    public String getModNamespaceForItem(ItemStack stack) {
+        //~ if >26 'getItemHolder'-> 'typeHolder'
+        var holderNamespace = stack.typeHolder().unwrapKey().map(ResourceKey::asphodel$identifier).map(Identifier::getNamespace).orElse("");
+        if (holderNamespace.isEmpty()) {
+            return "";
+        }
+        //? if >1.21
+        String creatorNamespace = stack.getCreatorNamespace();
+        //? if <1.21
+        //String creatorNamespace = holderNamespace;
+        //? if >1.21.1 {
+        if (holderNamespace.equals(creatorNamespace) && stack.hasNonDefault(net.minecraft.core.component.DataComponents.ITEM_MODEL)) {
+            return stack.get(net.minecraft.core.component.DataComponents.ITEM_MODEL).getNamespace();
+        }
+        //?}
+        return creatorNamespace;
     }
 
     @Override

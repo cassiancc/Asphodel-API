@@ -1,6 +1,7 @@
 package cc.cassian.asphodel.client.events;
 
 import cc.cassian.asphodel.client.util.InputUtil;
+import cc.cassian.asphodel.client.util.TooltipWrapper;
 import net.minecraft.network.chat.Component;
 //? fabric {
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
@@ -49,6 +50,13 @@ public final class ItemTooltipEvents {
 	}
 
 	public record TooltipAccess(ItemStack stack, TooltipInfo info, List<Component> lines) {
+		public void wrapAndAccept(Component component) {
+			TooltipWrapper.wrapTooltip(lines(), component);
+		}
+
+		public void wrapAndAccept(List<Component> component) {
+			TooltipWrapper.wrapTooltip(lines(), component);
+		}
 	}
 
 	public static class TooltipInfo implements TooltipFlag {
