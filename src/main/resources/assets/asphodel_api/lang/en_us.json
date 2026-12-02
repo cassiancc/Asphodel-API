@@ -1,4 +1,5 @@
 {
   "asphodel_api.config.enabled": "Enabled",
-  "asphodel_api.config.disabled": "Disabled"
+  "asphodel_api.config.disabled": "Disabled",
+  "asphodel_api.config.reset": "Reset"
 }

@@ -1,5 +1,6 @@
 ### Added
 - Preferred config screens can now be changed in Asphodel API's config.
+- Vanilla config screen now has a reset button.
 
 ### Changed
 - Vanilla config screen now shows labels on all widgets.

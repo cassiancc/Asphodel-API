@@ -79,7 +79,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 			var first = value.key().getKeyComponent(0);
 			var last = value.key().getLastComponent();
 			GridLayout gridLayout = createGridLayout();
-			GridData data = new GridData(gridLayout, gridLayout.createRowHelper(2));
+			GridData data = new GridData(gridLayout, gridLayout.createRowHelper(3));
 			if (!Objects.equals(first, last)) {
 				layoutHelper.putIfAbsent(first, data);
 			} else {
@@ -114,7 +114,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		var commentList = fieldTooltip(value);
 		GridLayout.RowHelper helper = layoutHelper.getOrDefault(value.key().getKeyComponent(0), layoutHelper.get(context.id())).rowHelper();
 		if (value.value() instanceof Boolean b) {
-			addBooleanOption(helper, fieldName(value), commentList,  b, (cycleButton, newValue )-> value.setValue((T) newValue));
+			addBooleanOption(helper, fieldName(value), commentList,  b, (boolean) value.getDefaultValue(), (cycleButton, newValue )-> value.setValue((T) newValue));
 		}
 		else if (value.value() instanceof Enum<?> e) {
 			addEnumOption(helper, fieldName(value), commentList, e, value.getDefaultValue(), e.getClass().getEnumConstants(),  (cycleButton, newValue )-> value.setValue((T) newValue));
@@ -153,9 +153,23 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 				.withValues(values).displayOnlyValue().create(0, 0, buttonWidth, 20, Component.empty(), newValueSetter);
 		addTooltip(comments, widget);
 		linearLayout.addChild(widget);
+		addResetButton(linearLayout, widget, (T)defaultValue, newValueSetter);
 	}
 
-	private void addBooleanOption(GridLayout.RowHelper linearLayout, Component key, Component[] tooltip, boolean currentValue, CycleButton.OnValueChange<Boolean> newValueSetter) {
+	private <T> void addResetButton(GridLayout.RowHelper linearLayout, CycleButton<T> widget, T defaultValue, CycleButton.OnValueChange<T> newValueSetter) {
+		linearLayout.addChild(new ResetButton<>(widget, defaultValue, font, button-> {
+			widget.setValue(defaultValue);
+			newValueSetter.onValueChange(widget, defaultValue);
+		}));
+		context.config().save();
+	}
+
+	private <T> void addResetButton(GridLayout.RowHelper linearLayout, FormattedEditBox widget, T defaultValue) {
+		linearLayout.addChild(new ResetButton<>(widget, defaultValue, font, button->widget.setValue(defaultValue.toString())));
+		context.config().save();
+	}
+
+	private void addBooleanOption(GridLayout.RowHelper linearLayout, Component key, Component[] tooltip, boolean currentValue, boolean defaultValue, CycleButton.OnValueChange<Boolean> newValueSetter) {
 		addLabel(linearLayout, key);
 		CycleButton<Boolean> widget = CycleButton.booleanBuilder(Component.translatable("asphodel_api.config.enabled").setStyle(Style.EMPTY.applyFormat(ChatFormatting.GREEN)), Component.translatable("asphodel_api.config.disabled").setStyle(Style.EMPTY.applyFormat(ChatFormatting.RED))
 				//? if >26
@@ -166,6 +180,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 				.displayOnlyValue().create(0, 0, buttonWidth, 20, Component.empty(), newValueSetter);
 		addTooltip(tooltip, widget);
 		linearLayout.addChild(widget);
+		addResetButton(linearLayout, widget, defaultValue, newValueSetter);
 	}
 
 	private void addStringOption(GridLayout.RowHelper linearLayout, TrackedValue<String> value, Component[] tooltip, String currentValue) {
@@ -219,6 +234,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		widget.setResponder(s->responder.accept(s, widget));
 		addTooltip(tooltip, widget);
 		linearLayout.addChild(widget);
+		addResetButton(linearLayout, widget, value.getDefaultValue());
 	}
 
 	private void addLabel(GridLayout.RowHelper rowHelper, Component label) {

@@ -19,7 +19,8 @@ public abstract class AbstractWidgetMixin {
 	@SuppressWarnings("all")
 	@Inject(method = "onRelease", at = @At(value = "HEAD"))
 	private void mixin(
-			double d, double e
+			//? if <26
+			//double d, double e
 			//? if >26
 			net.minecraft.client.input.MouseButtonEvent event
 			, CallbackInfo ci
