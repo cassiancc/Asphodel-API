@@ -5,8 +5,11 @@ import cc.cassian.asphodel.compat.ModCompat;
 import folk.sisby.kaleido.lib.quiltconfig.api.Config;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.MutableComponent;
+import org.jspecify.annotations.Nullable;
 
-public record ConfigScreenContext(String id, MutableComponent modName, Config config) {
+import java.net.URI;
+
+public record ConfigScreenContext(String id, MutableComponent modName, @Nullable URI modUrl, Config config) {
 	public Factory<Screen> getConfigScreen() {
 		if (ModCompat.YET_ANOTHER_CONFIG_LIB && AsphodelAPI.CONFIG.preferredConfigScreen.equals(ModConfig.PreferredConfigApi.YET_ANOTHER_CONFIG_LIB)) {
 			return (s) -> YetAnotherConfigFactory.create(this, s);

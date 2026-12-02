@@ -1,3 +1,4 @@
+//? if >1.21 {
 package cc.cassian.asphodel.client.config;
 
 import net.minecraft.client.gui.Font;
@@ -34,7 +35,10 @@ public class ResetButton<T> extends Button {
 
 	//? if >26 {
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractContents(GuiGraphicsExtractor graphics
+			   //? if <26.4
+			, int mouseX, int mouseY, float a
+	) {
 		this.active = checkActive();
 		this.extractDefaultSprite(graphics);
 		this.extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
@@ -54,3 +58,4 @@ public class ResetButton<T> extends Button {
 		return false;
 	}
 }
+//?}

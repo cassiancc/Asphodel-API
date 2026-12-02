@@ -29,7 +29,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 	private final Map<String, GridData> layoutHelper = new HashMap<>();
 
 	public KaleidoConfigScreen(ConfigScreenContext context, Screen parent) {
-		super(context.modName(), parent);
+		super(context.modName(), context.modUrl(), parent);
 		this.context = context;
 	}
 
@@ -95,6 +95,9 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		layoutHelper.values().forEach(data -> {
 			StringWidget spacer = new StringWidget(sectionLabel, this.font);
 			spacer.setHeight(0);
+			//? if >26.3 {
+			/*spacer.setVisible(false);
+			*///?} else
 			spacer.visible = false;
 			data.rowHelper().addChild(spacer);
 		});
@@ -114,10 +117,10 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		var commentList = fieldTooltip(value);
 		GridLayout.RowHelper helper = layoutHelper.getOrDefault(value.key().getKeyComponent(0), layoutHelper.get(context.id())).rowHelper();
 		if (value.value() instanceof Boolean b) {
-			addBooleanOption(helper, fieldName(value), commentList,  b, (boolean) value.getDefaultValue(), (cycleButton, newValue )-> value.setValue((T) newValue));
+			addBooleanOption(helper, fieldName(value), commentList,  b, (boolean) value.getDefaultValue(), (cycleButton, newValue) -> value.setValue((T) newValue));
 		}
 		else if (value.value() instanceof Enum<?> e) {
-			addEnumOption(helper, fieldName(value), commentList, e, value.getDefaultValue(), e.getClass().getEnumConstants(),  (cycleButton, newValue )-> value.setValue((T) newValue));
+			addEnumOption(helper, fieldName(value), commentList, e, (Enum<?>) value.getDefaultValue(), e.getClass().getEnumConstants(), (cycleButton, newValue )-> value.setValue((T) newValue));
 		}
 		else if (value.value() instanceof String string) {
 			addStringOption(helper, (TrackedValue<String>) value, commentList, string);
@@ -136,7 +139,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 		}
 	}
 
-	private <T extends Enum<?>> void addEnumOption(GridLayout.RowHelper linearLayout, Component key, Component[] comments, T initialValue, Object defaultValue, T[] values, CycleButton.OnValueChange<T> newValueSetter) {
+	private <T extends Enum<?>> void addEnumOption(GridLayout.RowHelper linearLayout, Component key, Component[] comments, T initialValue, T defaultValue, T[] values, CycleButton.OnValueChange<T> newValueSetter) {
 		addLabel(linearLayout, key);
 		CycleButton<T> widget = CycleButton.<T>builder((value) -> {
 							MutableComponent mutableComponent = formatText(String.valueOf(value));
@@ -153,7 +156,7 @@ public class KaleidoConfigScreen extends AbstractConfigScreen {
 				.withValues(values).displayOnlyValue().create(0, 0, buttonWidth, 20, Component.empty(), newValueSetter);
 		addTooltip(comments, widget);
 		linearLayout.addChild(widget);
-		addResetButton(linearLayout, widget, (T)defaultValue, newValueSetter);
+		addResetButton(linearLayout, widget, defaultValue, newValueSetter);
 	}
 
 	private <T> void addResetButton(GridLayout.RowHelper linearLayout, CycleButton<T> widget, T defaultValue, CycleButton.OnValueChange<T> newValueSetter) {

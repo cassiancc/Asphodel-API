@@ -17,7 +17,10 @@ import net.minecraftforge.fml.ModContainer;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import org.jspecify.annotations.Nullable;
 
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 
 @Mod.EventBusSubscriber(modid = AsphodelAPI.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -40,7 +43,7 @@ public class ForgeClientEvents {
 							ConfigsImpl.getConfigs(config.family()).forEach(configItem -> {
 								list.add(addContainer(configItem, container));
 							});
-							return new ConfigScreenHandler.ConfigScreenFactory(parent-> new SelectConfigScreen(container.getModId(), list, parent));
+							return new ConfigScreenHandler.ConfigScreenFactory(parent-> new SelectConfigScreen(container.getModId(), getUri(container),  list, parent));
 						});
 					}
 				});
@@ -48,9 +51,19 @@ public class ForgeClientEvents {
 		});
 	}
 
+	private static @Nullable URI getUri(ModContainer container) {
+		return container.getModInfo().getModURL().map(url -> {
+			try {
+				return url.toURI();
+			} catch (URISyntaxException e) {
+				return null;
+			}
+		}).orElse(null);
+	}
+
 	private static ConfigScreenContext addContainer(Config config, ModContainer container) {
 		String id = container.getModId();
-		return ConfigUtil.createContext(id, container.getModInfo().getDisplayName(), config);
+		return ConfigUtil.createContext(id, container.getModInfo().getDisplayName(), getUri(container), config);
 	}
 }
 *///?}

@@ -21,7 +21,11 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.loading.LoadingModList;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.registries.RegisterEvent;
+import org.jspecify.annotations.Nullable;
 
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Optional;
 
@@ -64,7 +68,7 @@ public class NeoForgeClientEvents {
 							ConfigsImpl.getConfigs(config.family()).forEach(configItem -> {
 								list.add(addContainer(configItem, container));
 							});
-							return new SelectConfigScreen(container.getModId(), list, parent);
+							return new SelectConfigScreen(container.getModId(), getUri(container), list, parent);
 						});
 					}
 				});
@@ -72,9 +76,19 @@ public class NeoForgeClientEvents {
 		});
 	}
 
+	private static @Nullable URI getUri(ModContainer container) {
+		return container.getModInfo().getModURL().map(url -> {
+			try {
+				return url.toURI();
+			} catch (URISyntaxException e) {
+				return null;
+			}
+		}).orElse(null);
+	}
+
 	private static ConfigScreenContext addContainer(Config config, ModContainer container) {
 		String id = container.getModId();
-		return ConfigUtil.createContext(id, container.getModInfo().getDisplayName(), config);
+		return ConfigUtil.createContext(id, container.getModInfo().getDisplayName(), getUri(container), config);
 	}
 }
 *///?}

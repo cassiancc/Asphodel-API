@@ -8,7 +8,9 @@ import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.Nullable;
 
+import java.net.URI;
 import java.util.*;
 
 public class SelectConfigScreen extends AbstractConfigScreen {
@@ -16,8 +18,8 @@ public class SelectConfigScreen extends AbstractConfigScreen {
 	@SuppressWarnings("all")
 	protected LinearLayout linearLayout;
 
-	public SelectConfigScreen(String name, ArrayList<ConfigScreenContext> context, Screen parent) {
-		super(Component.literal(name), parent);
+	public SelectConfigScreen(String name, @Nullable URI uri, ArrayList<ConfigScreenContext> context, Screen parent) {
+		super(Component.literal(name), uri, parent);
 		this.context = context;
 	}
 

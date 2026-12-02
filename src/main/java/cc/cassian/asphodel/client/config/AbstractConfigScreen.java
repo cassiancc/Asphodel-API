@@ -2,6 +2,16 @@ package cc.cassian.asphodel.client.config;
 
 import cc.cassian.asphodel.client.util.HudUtils;
 import cc.cassian.asphodel.util.CommonUtils;
+//? if >26 {
+import com.mojang.blaze3d.Blaze3D;
+import com.mojang.blaze3d.platform.cursor.CursorType;
+import com.mojang.blaze3d.platform.cursor.CursorTypes;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.util.Util;
+//?} else {
+/*import net.minecraft.Util;
+*///?}
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
@@ -12,19 +22,26 @@ import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
+
+import org.jspecify.annotations.Nullable;
+
+import java.net.URI;
 
 public abstract class AbstractConfigScreen extends Screen {
 	protected final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this, 32, 32);
+	private final @Nullable URI uri;
 	public int buttonWidth;
 	protected static final Identifier MENU_LIST_BACKGROUND = CommonUtils.parseId("textures/gui/menu_list_background.png");
 	protected static final Identifier INWORLD_MENU_LIST_BACKGROUND = CommonUtils.parseId("textures/gui/inworld_menu_list_background.png");
 	public static final int PADDING = 4;
 	private final Screen parent;
 
-	protected AbstractConfigScreen(Component component, Screen parent) {
+	protected AbstractConfigScreen(Component component, @Nullable URI uri, Screen parent) {
 		super(component);
 		this.parent = parent;
+		this.uri = uri;
 	}
 
 	@Override
@@ -59,6 +76,50 @@ public abstract class AbstractConfigScreen extends Screen {
 		gridLayout.defaultCellSetting().paddingHorizontal(4).paddingTop(4).alignHorizontallyLeft().paddingLeft(8).alignVerticallyMiddle();
 		return gridLayout;
 	}
+
+
+
+	//? if >26 {
+	
+	@Override
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (event.y() < this.layout.getHeaderHeight() && uri != null) {
+			//~ if >=26.3 'Util.getPlatform()'-> 'Blaze3D'
+			Blaze3D.openUri(uri);
+			return true;
+		}
+
+		return super.mouseClicked(event, doubleClick);
+	}
+
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics
+		   //? if <26.4
+			, int mouseX, int mouseY, float a
+	) {
+		super.extractRenderState(graphics
+				//? if <26.4
+				, mouseX, mouseY, a
+		);
+		//? if >=26.4
+		//var mouseY = graphics.mouseY();
+		if (mouseY<this.layout.getHeaderHeight() && uri != null) {
+			graphics.requestCursor(CursorTypes.POINTING_HAND);
+		}
+	}
+	//?} else {
+
+	/*@Override
+	public boolean mouseClicked(double x, double y, int i) {
+		if (y < this.layout.getHeaderHeight() && uri != null) {
+			Util.getPlatform().openUri(uri);
+			return true;
+		}
+
+		return super.mouseClicked(x, y, i);
+	}
+
+	*///?}
 
 	LinearLayout setupLinearLayout() {
 		StringWidget stringWidget = this.layout.addToHeader(new StringWidget(title, this.font));

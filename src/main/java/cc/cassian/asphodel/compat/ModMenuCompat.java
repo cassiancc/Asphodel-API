@@ -13,6 +13,7 @@ import folk.sisby.kaleido.lib.quiltconfig.impl.util.ConfigsImpl;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -37,7 +38,7 @@ public class ModMenuCompat implements ModMenuApi {
 						ConfigsImpl.getConfigs(config.family()).forEach(configItem -> {
 							list.add(addContainer(configItem, container));
 						});
-						return new SelectConfigScreen(container.getMetadata().getName(), list, parent);
+						return new SelectConfigScreen(container.getMetadata().getName(), container.getMetadata().getContact().get("homepage").map(URI::create).orElse(null), list, parent);
 					});
 				});
 			}
@@ -48,7 +49,7 @@ public class ModMenuCompat implements ModMenuApi {
 
 	private static ConfigScreenContext addContainer(Config config, ModContainer container) {
 		String id = container.getMetadata().getId();
-		return ConfigUtil.createContext(id, container.getMetadata().getName(), config);
+		return ConfigUtil.createContext(id, container.getMetadata().getName(), container.getMetadata().getContact().get("homepage").map(URI::create).orElse(null), config);
 	}
 }
 //?}

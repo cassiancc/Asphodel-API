@@ -9,8 +9,10 @@ import folk.sisby.kaleido.lib.quiltconfig.api.values.TrackedValue;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import org.apache.commons.lang3.text.WordUtils;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.Color;
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -82,9 +84,9 @@ public class ConfigUtil {
 		return commentList.toArray(new Component[0]);
 	}
 
-	public static ConfigScreenContext createContext(String modId, String name, Config config) {
+	public static ConfigScreenContext createContext(String modId, String name, @Nullable URI homepage, Config config) {
 		AsphodelAPI.LOGGER.info("Asphodel API: Added config screen for mod: {}", modId);
-		return new ConfigScreenContext(modId, Component.translatableWithFallback("modmenu.nameTranslation." + name, name), config);
+		return new ConfigScreenContext(modId, Component.translatableWithFallback("modmenu.nameTranslation." + name, name), homepage, config);
 	}
 
 	public static <T> void fieldSetter(List<T> instance, List<T> field) {
