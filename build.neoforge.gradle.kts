@@ -229,7 +229,6 @@ dependencies {
     }
     // YACL
     compileOnly("dev.isxander:yet-another-config-lib:${property("deps.yacl")}")
-    runtimeOnly("dev.isxander:yet-another-config-lib:${property("deps.yacl")}")
 
     // Accessory Mods
     compileOnly("io.wispforest:accessories-neoforge:${mod.dep("accessories")}")

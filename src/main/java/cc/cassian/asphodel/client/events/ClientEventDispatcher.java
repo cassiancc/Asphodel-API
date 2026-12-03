@@ -1,5 +1,6 @@
 package cc.cassian.asphodel.client.events;
 
+import cc.cassian.asphodel.client.util.Overlay;
 //? if >26
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.KeyMapping;
@@ -38,6 +39,10 @@ public class ClientEventDispatcher {
 
 	public <T extends Entity> void registerEntity(EntityType<? extends T> type, EntityRendererProvider<T> renderer) {
 		RendererEvents.registerEntity(namespace, type, renderer);
+	}
+
+	public void registerOverlay(Identifier id, Overlay overlay) {
+		HudEvents.registerOverlay(namespace, id, overlay);
 	}
 
 }

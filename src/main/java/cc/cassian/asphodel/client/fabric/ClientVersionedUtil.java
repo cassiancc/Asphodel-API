@@ -12,6 +12,8 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 *///?}
 
 
+/// See multiplatform replacements in [cc.cassian.asphodel.client.events.ClientEventDispatcher].
+@Deprecated
 public class ClientVersionedUtil {
 	public static void registerKeyMapping(KeyMapping keyMapping) {
 		//? if <26 {

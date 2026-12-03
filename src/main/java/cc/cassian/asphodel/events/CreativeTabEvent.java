@@ -3,16 +3,17 @@ package cc.cassian.asphodel.events;
 //? fabric {
 //? if >26 {
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput;
 //?} else {
-/*import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
+/*import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 *///?}
 import net.minecraft.core.registries.BuiltInRegistries;
 //?}
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 //? forge {
@@ -30,6 +31,16 @@ import java.util.*;
 import java.util.function.Consumer;
 
 public final class CreativeTabEvent {
+
+	public static CreativeModeTab.Builder builder() {
+		//? fabric && >26 {
+		return FabricCreativeModeTab.builder();
+		//?} else if fabric{
+		/*return FabricItemGroup.builder();
+		*///?} else if neoforge || forge
+		//return CreativeModeTab.builder();
+	}
+
 	static void modifyEntries(String modId, ResourceKey<CreativeModeTab> tab, Consumer<CreativeTabPlacements> tabPlacements) {
 		//? fabric && >26{
 		CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register((creativeModeTab, fabricCreativeModeTabOutput) -> {
