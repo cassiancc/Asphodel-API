@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.TranslatableContents;
 
+import java.util.Arrays;
 import java.util.List;
 
 @SuppressWarnings("unused")
@@ -87,7 +88,7 @@ public class TooltipWrapper {
 				// Get the text without siblings, as they're individually handled after the initial content.
 				Component translated = originalText.plainCopy().setStyle(originalText.getStyle());
 				if (translated.getContents() instanceof TranslatableContents translatable)
-					translated = Component.literal(I18n.get(translatable.getKey())).setStyle(translated.getStyle());
+					translated = Component.literal(I18n.get(translatable.getKey(), translateArgs(translatable.getArgs()))).setStyle(translated.getStyle());
 
 				if (shouldIndent && translated.getString().isBlank() && !translated.getString().isEmpty()) {
 					indentationText = originalText.plainCopy();
@@ -129,6 +130,17 @@ public class TooltipWrapper {
 		}
 		//?} else
 		//lines.addAll(keys);
+	}
+
+	private static String[] translateArgs(Object[] translatable) {
+		return Arrays.stream(translatable).map(c-> {
+			if (c instanceof MutableComponent mutableComponent) {
+				if (mutableComponent.getContents() instanceof TranslatableContents contents) {
+					return I18n.get(contents.getKey());
+				}
+			}
+			return c.toString();
+		}).toArray(String[]::new);
 	}
 
 	private static Component createNewLine(List<Component> lines, Component text, Font textRenderer, int maxLength) {
