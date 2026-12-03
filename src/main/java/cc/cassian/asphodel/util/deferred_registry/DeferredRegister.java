@@ -12,6 +12,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+//? forge {
+/*import cc.cassian.asphodel.forge.ForgeUtil;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+*///?}
 
 import java.util.ArrayList;
 import java.util.List;
@@ -68,6 +73,19 @@ public class DeferredRegister<T> {
 	}
 
 	public void register() {
+		//? forge {
+		/*var forgeRegistry = net.minecraftforge.registries.DeferredRegister.create(registry.key(), modid);
+		for (DeferredHolder<T, T> entry : entries) {
+			entry.setValue(forgeRegistry.register(entry.getId().getPath(), entry));
+		}
+		var bus = ForgeUtil.getEventBus(modid);
+		forgeRegistry.register(bus);
+		bus.addListener(EventPriority.NORMAL, true, FMLCommonSetupEvent.class, event->{
+			for (Runnable callback : getCallbacks()) {
+				callback.run();
+			}
+		});
+		*///?} else {
 		for (DeferredHolder<T, T> entry : entries) {
 			T register = Registry.register(registry, entry.getId(), entry.get());
 			entry.setValue(register);
@@ -75,6 +93,7 @@ public class DeferredRegister<T> {
 		for (Runnable callback : getCallbacks()) {
 			callback.run();
 		}
+		//?}
 	}
 
 	public List<Runnable> getCallbacks() {

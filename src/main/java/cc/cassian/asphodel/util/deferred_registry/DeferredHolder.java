@@ -49,6 +49,10 @@ public class DeferredHolder<I, S extends I>
 		value = ()-> register;
 	}
 
+	public void setValue(Supplier<S> register) {
+		value = register;
+	}
+
 	@Override
 	public Identifier asphodel$identifier() {
 		return id;
