@@ -240,13 +240,13 @@ dependencies {
 
 mixin {
     add(sourceSets["main"], "asphodel_api.refmap.json")
-    config("asphodel_api.mixins.json")
+    config("asphodel_api.forge.mixins.json")
 }
 
 tasks.named<Jar>("jar") {
     manifest {
         attributes(
-            "MixinConfigs" to "asphodel_api.mixins.json"
+            "MixinConfigs" to "asphodel_api.forge.mixins.json"
         )
     }
 }

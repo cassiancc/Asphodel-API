@@ -71,7 +71,7 @@ public class ClothConfigFactory {
 						.setDefaultValue((float) field.getDefaultValue()).build());
 			}
 			else if (field.value().getClass() == Double.class) {
-				category.addEntry(entryBuilder.startDoubleField(fieldName(field), (float) field.value())
+				category.addEntry(entryBuilder.startDoubleField(fieldName(field), (double) field.value())
 						.setSaveConsumer((o)-> fieldSetter(o, (TrackedValue<Double>) field))
 						.setTooltip(tooltip)
 						.setDefaultValue((double) field.getDefaultValue()).build());

@@ -107,6 +107,12 @@ public class DeferredRegister<T> {
 
 	public static class Items {
 
+		public List<DeferredItem<?>> items = new ArrayList<>();
+
+		public List<DeferredItem<?>> getItems() {
+			return items;
+		}
+
 		private final DeferredRegister<Item> register;
 
 		public Items(String modId) {
@@ -119,7 +125,9 @@ public class DeferredRegister<T> {
 
 		public <I extends Item> DeferredItem<I> register(String name, Supplier<I> o) {
 			Identifier id = CommonUtils.id(register.namespace(), name);
-			return new DeferredItem<>(id, register.register(name, (Supplier<Item>) o));
+			DeferredItem<I> item = new DeferredItem<>(id, register.register(name, (Supplier<Item>) o));
+			items.add(item);
+			return item;
 		}
 
 		public <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, I> o, Item.Properties properties) {
@@ -141,6 +149,12 @@ public class DeferredRegister<T> {
 
 	public static class Blocks {
 
+		public List<DeferredBlock<?>> blocks = new ArrayList<>();
+
+		public List<DeferredBlock<?>> getBlocks() {
+			return blocks;
+		}
+
 		private final DeferredRegister<Block> register;
 
 		public Blocks(String modId) {
@@ -149,7 +163,9 @@ public class DeferredRegister<T> {
 
 		public <I extends Block> DeferredBlock<I> register(String name, Supplier<I> o) {
 			Identifier id = CommonUtils.id(register.namespace(), name);
-			return new DeferredBlock<>(id, register.register(name, (Supplier<Block>) o));
+			DeferredBlock<I> block = new DeferredBlock<>(id, register.register(name, (Supplier<Block>) o));
+			blocks.add(block);
+			return block;
 		}
 
 		public <I extends Block> DeferredBlock<I> register(String name, Function<BlockBehaviour.Properties, I> o, BlockBehaviour.Properties properties) {
@@ -160,8 +176,20 @@ public class DeferredRegister<T> {
 					));
 		}
 
+		public <I extends Block> DeferredBlock<I> register(String name, Function<BlockBehaviour.Properties, I> o, Supplier<BlockBehaviour.Properties> properties) {
+			Identifier id = CommonUtils.id(register.namespace(), name);
+			return register(name, () -> o.apply(properties.get()
+					//? if >1.21.2
+					.setId(ResourceKey.create(Registries.BLOCK, id))
+			));
+		}
+
 		public void register() {
 			register.register();
+		}
+
+		public List<DeferredHolder<Block, Block>> getEntries() {
+			return register.entries;
 		}
 	}
 

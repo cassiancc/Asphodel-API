@@ -23,5 +23,6 @@
   },
   "client": [
     "AbstractWidgetMixin"
-  ]
+  ],
+  "refmap": "asphodel_api.refmap.json"
 }
