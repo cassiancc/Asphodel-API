@@ -12,7 +12,7 @@ import net.minecraft.resources.Identifier;
 //? fabric && >26 {
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
 //?}
-//? neoforge && >26 {
+//? neoforge && >26 && <26.4 {
 /*import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;

@@ -29,7 +29,7 @@ public class NeoforgePlatformImpl implements Platform {
     }
 
     public boolean isLoadingLoaded(String mod) {
-        return LoadingModList.get().getModFileById(mod) != null;
+        return ForgeUtil.getLoadingModList().getModFileById(mod) != null;
     }
 
     @Override
@@ -73,17 +73,17 @@ public class NeoforgePlatformImpl implements Platform {
         if (Minecraft.getInstance().level != null) {
             String creatorModId = stack.getItem().getCreatorModId(
                     //? if >1.21.1
-                    //Minecraft.getInstance().level.registryAccess(),
+                    Minecraft.getInstance().level.registryAccess(),
                     stack);
             if (creatorModId != null)
                 namespace = creatorModId;
             //~ if >26 'getItemHolder'->'typeHolder'
-            var holderNamespace = stack.getItemHolder().unwrapKey().orElseThrow().asphodel$identifier().getNamespace();
+            var holderNamespace = stack.typeHolder().unwrapKey().orElseThrow().asphodel$identifier().getNamespace();
             //? if >1.21.1 {
-            /^if (holderNamespace.equals(namespace) && stack.hasNonDefault(DataComponents.ITEM_MODEL)) {
+            if (holderNamespace.equals(namespace) && stack.hasNonDefault(DataComponents.ITEM_MODEL)) {
                 namespace = stack.get(DataComponents.ITEM_MODEL).getNamespace();
             }
-            ^///?}
+            //?}
         }
         return namespace;
     }
@@ -91,16 +91,16 @@ public class NeoforgePlatformImpl implements Platform {
     @Override
     public boolean isDeveloperEnvironment() {
         //? if >1.21.9 {
-        /^return !FMLEnvironment.isProduction();
-        ^///?} else {
-        return !FMLEnvironment.production;
-        //?}
+        return !FMLEnvironment.isProduction();
+        //?} else {
+        /^return !FMLEnvironment.production;
+        ^///?}
     }
 
     @Override
     public boolean isClientSide() {
         //~ if >1.21.9 'dist'->'getDist()'
-        return FMLEnvironment.dist.isClient();
+        return FMLEnvironment.getDist().isClient();
     }
 }
 *///?}

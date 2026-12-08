@@ -27,6 +27,8 @@ public class HudEvents {
 		HudElementRegistry.addFirst(id, overlay::render);
 		//?} else if fabric{
 		/*HudRenderCallback.EVENT.register(id, overlay::render);
+		 *///?} else if neoforge && >=26.4 {
+		/*ForgeUtil.getEventBus(modId).addListener(EventPriority.NORMAL, true, RegisterGuiLayersEvent.class, event-> event.registerBelowAll(id, guiGraphics -> overlay.render(guiGraphics, guiGraphics.deltaTracker())));
 		*///?} else if neoforge {
 		/*ForgeUtil.getEventBus(modId).addListener(EventPriority.NORMAL, true, RegisterGuiLayersEvent.class, event-> event.registerBelowAll(id, overlay::render));
 		*///?} else if forge {

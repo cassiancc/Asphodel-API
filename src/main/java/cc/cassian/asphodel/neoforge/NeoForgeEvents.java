@@ -23,7 +23,7 @@ public class NeoForgeEvents {
 	@SubscribeEvent
 	public static void register(RegisterEvent event) {
 		if (event.getRegistryKey().equals(Registries.BLOCK)) {
-			LoadingModList.get().getMods().forEach(modInfo -> {
+			ForgeUtil.getLoadingModList().getMods().forEach(modInfo -> {
 				Optional<String> optional = modInfo.getConfig().getConfigElement("asphodel_api");
 				if (optional.isPresent()) {
 					LOGGER.debug("Asphodel API: Registering content for : {}", modInfo.getModId());

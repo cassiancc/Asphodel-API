@@ -8,6 +8,7 @@ import cc.cassian.asphodel.client.config.ConfigUtil;
 import cc.cassian.asphodel.client.config.SelectConfigScreen;
 import cc.cassian.asphodel.client.events.ClientRegisterEvent;
 import cc.cassian.asphodel.compat.ModCompat;
+import cc.cassian.asphodel.neoforge.ForgeUtil;
 import folk.sisby.kaleido.lib.quiltconfig.api.Config;
 import folk.sisby.kaleido.lib.quiltconfig.impl.util.ConfigsImpl;
 import net.minecraft.core.registries.Registries;
@@ -37,7 +38,7 @@ public class NeoForgeClientEvents {
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public static void register(RegisterEvent event) {
 		if (event.getRegistryKey().equals(Registries.BLOCK)) {
-			LoadingModList.get().getMods().forEach(modInfo -> {
+			ForgeUtil.getLoadingModList().getMods().forEach(modInfo -> {
 				Optional<String> optional = modInfo.getConfig().getConfigElement("asphodel_client");
 				if (optional.isPresent()) {
 					AsphodelAPI.LOGGER.debug("Asphodel API: Registering client content for : {}", modInfo.getModId());

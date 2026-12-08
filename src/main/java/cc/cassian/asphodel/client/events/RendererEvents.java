@@ -1,6 +1,6 @@
 package cc.cassian.asphodel.client.events;
 
-//? fabric && >=26.4 {
+//? >=26.4 {
 /*import net.minecraft.client.core.registries.BuiltInClientRegistries;
 *///?} else if fabric {
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
@@ -23,7 +23,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 
 public final class RendererEvents {
 	static <T extends Entity> void registerEntity(String modId, EntityType<? extends T> type, EntityRendererProvider<T> renderer) {
-		//? fabric && >26{
+		//? (fabric || >=26.4) && >26{
 		EntityRenderers.register(
 				//? if >=26.4
 				//BuiltInClientRegistries.ENTITY_RENDERER,

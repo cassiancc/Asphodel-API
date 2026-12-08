@@ -233,7 +233,11 @@ dependencies {
     // Accessory Mods
     compileOnly("io.wispforest:accessories-neoforge:${mod.dep("accessories")}")
     compileOnly("top.theillusivec4.curios:curios-neoforge:${mod.dep("curios")}:api")
-    compileOnly("io.github.swackyy:ohmega-neoforge:${property("deps.ohmega")}-mc${property("deps.minecraft")}")
+    if (stonecutter.eval(mcVersion, ">26.3")) {
+        compileOnly("io.github.swackyy:ohmega-neoforge:${property("deps.ohmega")}-mc26.3")
+    } else {
+        compileOnly("io.github.swackyy:ohmega-neoforge:${property("deps.ohmega")}-mc${property("deps.minecraft")}")
+    }
     if (stonecutter.eval(mcVersion, ">26")) {
         compileOnly("eu.pb4:trinkets:${mod.dep("trinkets")}")
     }
