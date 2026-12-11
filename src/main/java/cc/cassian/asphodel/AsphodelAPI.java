@@ -1,7 +1,9 @@
 package cc.cassian.asphodel;
 
 import cc.cassian.asphodel.client.config.ModConfig;
+import cc.cassian.asphodel.util.CommonUtils;
 import folk.sisby.kaleido.api.WrappedConfig;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -12,5 +14,9 @@ public class AsphodelAPI {
 
 	public static void init() {
 
+	}
+
+	public static Identifier id(String path) {
+		return CommonUtils.id(MOD_ID, path);
 	}
 }

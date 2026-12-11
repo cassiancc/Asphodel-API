@@ -2,9 +2,17 @@ package cc.cassian.asphodel.references;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.block.Block;
 
 public interface Identifiable {
+	static Identifiable create(Identifier id) {
+		return new Identifiable() {
+			@Override
+			public Identifier asphodel$identifier() {
+				return id;
+			}
+		};
+	}
+
 	default Identifier asphodel$identifier() {
 		throw new AssertionError("not implemented!");
 	}

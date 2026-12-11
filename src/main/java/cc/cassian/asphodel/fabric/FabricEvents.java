@@ -2,10 +2,13 @@
 package cc.cassian.asphodel.fabric;
 
 import cc.cassian.asphodel.events.CommonRegisterEvent;
+import cc.cassian.asphodel.stagnants.util.StagnantFluids;
 import cc.cassian.asphodel.util.block.ToolModifiableBlock;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.registry.RegistryEntryAddedCallback;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
@@ -30,6 +33,10 @@ public class FabricEvents implements ModInitializer {
 				}
 			}
 			return InteractionResult.PASS;
+		});
+		StagnantFluids.bootstrap();
+		RegistryEntryAddedCallback.event(BuiltInRegistries.FLUID).register((rawId, id, fluid) -> {
+			StagnantFluids.addFluid(id, fluid);
 		});
 	}
 }
