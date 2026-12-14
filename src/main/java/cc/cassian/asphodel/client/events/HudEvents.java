@@ -9,7 +9,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 /*import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 *///?} else if neoforge {
 /*import net.neoforged.bus.api.EventPriority;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+//~ if >=26.4 'RegisterGuiLayersEvent'->'RegisterHudLayersEvent'
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import cc.cassian.asphodel.neoforge.ForgeUtil;
 *///?}
 //? forge {
@@ -28,7 +29,7 @@ public class HudEvents {
 		//?} else if fabric{
 		/*HudRenderCallback.EVENT.register(id, overlay::render);
 		 *///?} else if neoforge && >=26.4 {
-		/*ForgeUtil.getEventBus(modId).addListener(EventPriority.NORMAL, true, RegisterGuiLayersEvent.class, event-> event.registerBelowAll(id, guiGraphics -> overlay.render(guiGraphics, guiGraphics.deltaTracker())));
+		/*ForgeUtil.getEventBus(modId).addListener(EventPriority.NORMAL, true, RegisterHudLayersEvent.class, event-> event.registerBelowAll(id, guiGraphics -> overlay.render(guiGraphics, guiGraphics.deltaTracker())));
 		*///?} else if neoforge {
 		/*ForgeUtil.getEventBus(modId).addListener(EventPriority.NORMAL, true, RegisterGuiLayersEvent.class, event-> event.registerBelowAll(id, overlay::render));
 		*///?} else if forge {

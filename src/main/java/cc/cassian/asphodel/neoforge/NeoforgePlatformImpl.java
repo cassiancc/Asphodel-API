@@ -14,7 +14,6 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.fml.loading.LoadingModList;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import org.apache.commons.lang3.text.WordUtils;
 
 import java.nio.file.Path;
@@ -22,7 +21,6 @@ import java.util.ArrayList;
 import java.util.Optional;
 
 public class NeoforgePlatformImpl implements Platform {
-    public static RegisterGuiLayersEvent guiLayersEvent;
 
     public boolean isLoaded(String mod) {
         return ModList.get().isLoaded(mod);
@@ -72,8 +70,8 @@ public class NeoforgePlatformImpl implements Platform {
         String namespace = "minecraft";
         if (Minecraft.getInstance().level != null) {
             String creatorModId = stack.getItem().getCreatorModId(
-                    //? if >1.21.1
-                    Minecraft.getInstance().level.registryAccess(),
+                    //? if >1.21.1 && <26.4
+                    //Minecraft.getInstance().level.registryAccess(),
                     stack);
             if (creatorModId != null)
                 namespace = creatorModId;

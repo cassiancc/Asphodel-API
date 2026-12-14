@@ -203,23 +203,23 @@ dependencies {
     "additionalRuntimeClasspath"("folk.sisby:kaleido-config:${property("deps.kaleido")}")
 
     // Cloth Config
-    modImplementation("me.shedaniel.cloth:cloth-config-forge:${mod.dep("cloth_version")}")
+    modCompileOnly("me.shedaniel.cloth:cloth-config-forge:${mod.dep("cloth_version")}")
 
     // YACL
-    modImplementation("dev.isxander:yet-another-config-lib:${mod.dep("yacl")}")
+    modCompileOnly("dev.isxander:yet-another-config-lib:${mod.dep("yacl")}")
 
     // Map Atlases
     modCompileOnly("io.wispforest:accessories-neoforge:${mod.dep("accessories")}")
-    modImplementation("io.github.swackyy:ohmega-forge:${mod.dep("ohmega")}-mc${property("deps.minecraft")}")
+    modCompileOnly("io.github.swackyy:ohmega-forge:${mod.dep("ohmega")}-mc${property("deps.minecraft")}")
     modCompileOnly("top.theillusivec4.curios:curios-forge:${mod.dep("curios")}:api")
     modCompileOnly("maven.modrinth:travelersbackpack:${mod.dep("travelers_backpack")}-forge")
 
-    modImplementation("maven.modrinth:sophisticated-core:${mod.dep("sophisticated_core")}")
-    modImplementation("maven.modrinth:sophisticated-backpacks:${mod.dep("sophisticated_backpacks")}")
+    modCompileOnly("maven.modrinth:sophisticated-core:${mod.dep("sophisticated_core")}")
+    modCompileOnly("maven.modrinth:sophisticated-backpacks:${mod.dep("sophisticated_backpacks")}")
 
     // Backpacked
     modCompileOnly("curse.maven:backpacked-352835:${mod.dep("backpacked")}")
-    modImplementation("curse.maven:framework-549225:${mod.dep("framework")}")
+    modCompileOnly("curse.maven:framework-549225:${mod.dep("framework")}")
 
     modCompileOnly("dev.su5ed.sinytra.fabric-api:fabric-api-base:0.4.32+ef105b4977")
     modCompileOnly("dev.su5ed.sinytra.fabric-api:fabric-rendering-v1:3.0.9+66e9a48f77")

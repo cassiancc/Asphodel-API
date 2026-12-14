@@ -1,3 +1,9 @@
+## [1.4.3]
+
+### Fixed
+- Casting issue with Cloth Config implementation.
+- Crash on LegacyForge 1.20.1.
+
 ## [1.4.2]
 
 ### Added
