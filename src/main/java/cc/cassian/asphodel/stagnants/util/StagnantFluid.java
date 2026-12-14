@@ -26,18 +26,6 @@ public class StagnantFluid implements Identifiable {
 		this.texture = null;
 	}
 
-	public StagnantFluid(Identifier id) {
-		this(id, null, DataComponentPatch.EMPTY);
-	}
-
-	public StagnantFluid(Identifier id, Integer tint) {
-		this(id, tint, DataComponentPatch.EMPTY);
-	}
-
-	public StagnantFluid(Identifier id, Integer tint, DataComponentPatch patch) {
-		this(id, tint, patch, null);
-	}
-
 	public StagnantFluid(Identifier id, Integer tint, DataComponentPatch patch, Identifier texture) {
 		this.id = id;
 		this.fluid = null;
@@ -69,5 +57,35 @@ public class StagnantFluid implements Identifiable {
 			return CommonUtils.id(id.getNamespace(), "block/"+id.getPath()+"_still");
 		}
 		return texture;
+	}
+
+	public static class Builder {
+		private DataComponentPatch patch = DataComponentPatch.EMPTY;
+		private final Identifier id;
+		private Integer tint = null;
+		private Identifier texture = null;
+
+		public Builder(Identifier id) {
+			this.id = id;
+		}
+
+		public Builder setComponents(DataComponentPatch patch) {
+			this.patch = patch;
+			return this;
+		}
+
+		public Builder setTint(Integer tint) {
+			this.tint = tint;
+			return this;
+		}
+
+		public Builder setTexture(Identifier texture) {
+			this.texture = texture;
+			return this;
+		}
+
+		public StagnantFluid create() {
+			return new StagnantFluid(id, tint, patch, texture);
+		}
 	}
 }
