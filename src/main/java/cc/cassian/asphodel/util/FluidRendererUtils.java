@@ -12,6 +12,7 @@ import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.block.FluidModel;
 //?}
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.biome.Biomes;
@@ -24,12 +25,12 @@ import net.minecraft.world.level.material.Fluids;
 //? fabric
 @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
 public class FluidRendererUtils {
-	public static TintAndSprite getSprite(Fluid fluid) {
+	public static TintAndSprite getSprite(Fluid fluid, DataComponentPatch components) {
 		TextureAtlasSprite sprite = null;
 		//? if >26 {
 		FluidModel fluidModel = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluid.defaultFluidState());
 		sprite = fluidModel.stillMaterial().sprite();
-		var tint = getColor(fluid, DataComponentPatch.EMPTY, fluidModel);
+		var tint = getColor(fluid, components, fluidModel);
 		//?} else {
         /*//? fabric
         sprite = FluidVariantRendering.getSprite(FluidVariant.of(fluid));

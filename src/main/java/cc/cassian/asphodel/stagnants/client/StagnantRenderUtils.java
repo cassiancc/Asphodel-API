@@ -1,6 +1,7 @@
 package cc.cassian.asphodel.stagnants.client;
 
 import cc.cassian.asphodel.stagnants.util.StagnantFluid;
+import cc.cassian.asphodel.stagnants.util.StagnantFluidStack;
 import cc.cassian.asphodel.util.FluidRendererUtils;
 import cc.cassian.asphodel.util.TintAndSprite;
 import com.mojang.datafixers.util.Either;
@@ -13,10 +14,10 @@ import net.minecraft.client.resources.model.sprite.SpriteId;
 
 public class StagnantRenderUtils {
 
-	public static TintAndSprite getSprite(StagnantFluid fluid) {
-		if (fluid.getFluid() != null) {
-			return FluidRendererUtils.getSprite(fluid.getFluid());
+	public static TintAndSprite getSprite(StagnantFluidStack fluid) {
+		if (fluid.getFluid().getFluid() != null) {
+			return FluidRendererUtils.getSprite(fluid.getFluid().getFluid(), fluid.getComponentsPatch());
 		}
-		return new TintAndSprite(Either.left(new SpriteId(TextureAtlas.LOCATION_BLOCKS, fluid.getTexturePath())), fluid.getTint());
+		return new TintAndSprite(Either.left(new SpriteId(TextureAtlas.LOCATION_BLOCKS, fluid.getFluid().getTexturePath())), fluid.getTint());
 	}
 }

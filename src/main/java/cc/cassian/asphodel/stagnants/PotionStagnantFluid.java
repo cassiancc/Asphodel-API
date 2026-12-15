@@ -1,28 +1,19 @@
 package cc.cassian.asphodel.stagnants;
 
 import cc.cassian.asphodel.stagnants.util.StagnantFluid;
-import net.minecraft.core.component.DataComponentPatch;
+import cc.cassian.asphodel.stagnants.util.StagnantFluidStack;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.alchemy.PotionContents;
 
 public class PotionStagnantFluid extends StagnantFluid {
-	private PotionContents contents;
 
 	public PotionStagnantFluid() {
-		super(Identifier.withDefaultNamespace("potion"), -1, DataComponentPatch.EMPTY, Identifier.withDefaultNamespace("blocks/water_still"));
-		this.contents = PotionContents.EMPTY;
+		super(Identifier.withDefaultNamespace("potion"), -1, Identifier.withDefaultNamespace("blocks/water_still"));
 	}
 
 	@Override
-	public Integer getTint() {
-		return contents.getColor();
-	}
-
-	public PotionContents getContents() {
-		return contents;
-	}
-
-	public void setContents(PotionContents contents) {
-		this.contents = contents;
+	public Integer getTint(StagnantFluidStack stack) {
+		return stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getColor();
 	}
 }

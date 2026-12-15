@@ -11,26 +11,19 @@ public class StagnantFluid implements Identifiable {
 	private final @Nullable Fluid fluid;
 	private final Identifier id;
 	private final Integer tint;
-	private final DataComponentPatch patch;
 	private final Identifier texture;
 
 	public StagnantFluid(Fluid fluid) {
-		this(fluid, DataComponentPatch.EMPTY);
-	}
-
-	public StagnantFluid(Fluid fluid, DataComponentPatch patch) {
-		this.id = fluid.builtInRegistryHolder().asphodel$identifier();
+		this.id = fluid.asphodel$identifier();
 		this.fluid = fluid;
 		this.tint = null;
-		this.patch = patch;
 		this.texture = null;
 	}
 
-	public StagnantFluid(Identifier id, Integer tint, DataComponentPatch patch, Identifier texture) {
+	public StagnantFluid(Identifier id, Integer tint, Identifier texture) {
 		this.id = id;
 		this.fluid = null;
 		this.tint = tint;
-		this.patch = patch;
 		this.texture = texture;
 	}
 
@@ -38,18 +31,13 @@ public class StagnantFluid implements Identifiable {
 		return fluid;
 	}
 
-	public Integer getTint() {
+	public Integer getTint(StagnantFluidStack stack) {
 		return tint;
 	}
 
 	@Override
 	public Identifier asphodel$identifier() {
 		return id;
-	}
-
-	public DataComponentPatch getComponents() {
-		if (patch == null) return DataComponentPatch.EMPTY;
-		return patch;
 	}
 
 	public Identifier getTexturePath() {
@@ -60,18 +48,12 @@ public class StagnantFluid implements Identifiable {
 	}
 
 	public static class Builder {
-		private DataComponentPatch patch = DataComponentPatch.EMPTY;
 		private final Identifier id;
 		private Integer tint = null;
 		private Identifier texture = null;
 
 		public Builder(Identifier id) {
 			this.id = id;
-		}
-
-		public Builder setComponents(DataComponentPatch patch) {
-			this.patch = patch;
-			return this;
 		}
 
 		public Builder setTint(Integer tint) {
@@ -85,7 +67,7 @@ public class StagnantFluid implements Identifiable {
 		}
 
 		public StagnantFluid create() {
-			return new StagnantFluid(id, tint, patch, texture);
+			return new StagnantFluid(id, tint, texture);
 		}
 	}
 }
