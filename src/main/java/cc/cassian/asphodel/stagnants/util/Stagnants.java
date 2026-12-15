@@ -34,8 +34,8 @@ public final class Stagnants {
 		addFluid(entry.getKey().asphodel$identifier(), entry.getValue());
 	}
 
-	private static void addAlias(Identifier id, Identifier alias) {
-		STAGNANT_FLUIDS.putIfAbsent(alias, Stagnants.STAGNANT_FLUIDS.get(id));
+	public static void addAlias(Identifier idThatDoesNotExist, Identifier idThatExists) {
+		STAGNANT_FLUIDS.putIfAbsent(idThatDoesNotExist, Stagnants.STAGNANT_FLUIDS.get(idThatExists));
 	}
 
 	public static void addFluid(Identifier id, Fluid fluid) {

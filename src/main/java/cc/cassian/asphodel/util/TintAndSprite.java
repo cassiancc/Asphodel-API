@@ -12,7 +12,7 @@ import net.minecraft.client.resources.model.sprite.SpriteId;
 public record TintAndSprite(Either<SpriteId, TextureAtlasSprite> potentialSprite, int tint) {
 
 	public TextureAtlasSprite getSprite(SpriteGetter getter) {
-		return potentialSprite.mapBoth(getter::get, textureAtlasSprite -> textureAtlasSprite).orThrow();
+		return potentialSprite.map(getter::get, sprite -> sprite);
 	}
 
 	int getTint() {
