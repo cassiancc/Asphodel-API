@@ -2,7 +2,10 @@ package cc.cassian.asphodel.stagnants.util;
 
 import cc.cassian.asphodel.references.Identifiable;
 import cc.cassian.asphodel.util.CommonUtils;
+import com.mojang.serialization.Codec;
+import io.netty.buffer.ByteBuf;
 import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.material.Fluid;
 import org.jspecify.annotations.Nullable;
@@ -10,8 +13,18 @@ import org.jspecify.annotations.Nullable;
 public class StagnantFluid implements Identifiable {
 	private final @Nullable Fluid fluid;
 	private final Identifier id;
-	private final Integer tint;
-	private final Identifier texture;
+	private final @Nullable Integer tint;
+	private final @Nullable Identifier texture;
+
+	public static final Codec<StagnantFluid> CODEC = Identifier.CODEC.xmap(
+			StagnantFluids::getFluid,
+			StagnantFluid::asphodel$identifier
+	);
+
+	public static final StreamCodec<ByteBuf, StagnantFluid> STREAM_CODEC = Identifier.STREAM_CODEC.map(
+			StagnantFluids::getFluid,
+			StagnantFluid::asphodel$identifier
+	);
 
 	public StagnantFluid(Fluid fluid) {
 		this.id = fluid.asphodel$identifier();
