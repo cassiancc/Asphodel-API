@@ -7,24 +7,35 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public final class Stagnants {
 	private static final HashMap<Identifier, Stagnant> STAGNANT_FLUIDS = new HashMap<>();
-	public static StagnantPotion POTION = new StagnantPotion();
-	public static Stagnant MILK = new Stagnant.Builder(Identifier.withDefaultNamespace("milk")).setTexture(AsphodelAPI.id("block/milk_still")).create();
-	public static Stagnant SLIME = new Stagnant.Builder(Identifier.withDefaultNamespace("slime")).setTexture(AsphodelAPI.id("block/slime_block")).create();
-	public static Stagnant HONEY = new Stagnant.Builder(Identifier.withDefaultNamespace("honey")).setTexture(AsphodelAPI.id("block/honey_block_top")).create();
+	public static final StagnantFluid EMPTY = new StagnantFluid(Fluids.EMPTY);
+	public static final StagnantPotion POTION = new StagnantPotion();
+	public static final Stagnant MILK = new Stagnant.Builder(Identifier.withDefaultNamespace("milk")).setTexture(AsphodelAPI.id("block/milk_still")).create();
+	public static final Stagnant SLIME = new Stagnant.Builder(Identifier.withDefaultNamespace("slime")).setTexture(AsphodelAPI.id("block/slime_block")).create();
+	public static final Stagnant HONEY = new Stagnant.Builder(Identifier.withDefaultNamespace("honey")).setTexture(AsphodelAPI.id("block/honey_block_top")).create();
 
 	public static void bootstrap() {
 		BuiltInRegistries.FLUID.entrySet().forEach(Stagnants::addFluid);
 		addFluid(POTION, MILK, SLIME, HONEY);
+		addAlias(Identifier.withDefaultNamespace("air"), Identifier.withDefaultNamespace("empty"));
+	}
+
+	static {
+		bootstrap();
 	}
 
 	private static void addFluid(Map.Entry<ResourceKey<Fluid>, Fluid> entry) {
 		addFluid(entry.getKey().asphodel$identifier(), entry.getValue());
+	}
+
+	private static void addAlias(Identifier id, Identifier alias) {
+		STAGNANT_FLUIDS.putIfAbsent(alias, Stagnants.STAGNANT_FLUIDS.get(id));
 	}
 
 	public static void addFluid(Identifier id, Fluid fluid) {

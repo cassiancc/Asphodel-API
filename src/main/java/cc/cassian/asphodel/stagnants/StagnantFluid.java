@@ -4,6 +4,7 @@ import cc.cassian.asphodel.Platform;
 import cc.cassian.asphodel.stagnants.util.Stagnant;
 import cc.cassian.asphodel.stagnants.util.StagnantStack;
 import cc.cassian.asphodel.util.FluidRendererUtils;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.world.level.material.Fluid;
 
@@ -33,9 +34,10 @@ public class StagnantFluid extends Stagnant {
 	@Override
 	public DataComponentMap getBaseComponents() {
 		//? if >=26 {
-		return fluid.builtInRegistryHolder().components();
-		//?} else {
-		/*return DataComponentMap.EMPTY;
-		*///?}
+		Holder.Reference<Fluid> fluidReference = fluid.builtInRegistryHolder();
+		if (fluidReference.areComponentsBound())
+			return fluidReference.components();
+		//?}
+		return DataComponentMap.EMPTY;
 	}
 }

@@ -37,4 +37,4 @@ Asphodel API has already allowed:
 
 
 ## Credits
-Common tag classes are based on the implementation in [Fabric API](https://github.com/FabricMC/fabric), used under Apache 2.0 License.
+Common tag classes and fluid constants are based on the implementation in [Fabric API](https://github.com/FabricMC/fabric), used under Apache 2.0 License.

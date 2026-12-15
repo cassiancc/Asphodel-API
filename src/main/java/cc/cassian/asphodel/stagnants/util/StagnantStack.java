@@ -15,6 +15,7 @@ import net.minecraft.world.level.material.Fluid;
 import java.util.Objects;
 
 public final class StagnantStack implements DataComponentHolder, Identifiable {
+	public static final StagnantStack EMPTY = new StagnantStack(Stagnants.EMPTY);
 	private final Stagnant stagnant;
 	private final long droplets;
 	private final DataComponentPatch patch;
@@ -88,6 +89,10 @@ public final class StagnantStack implements DataComponentHolder, Identifiable {
 
 	public boolean is(ResourceKey<Fluid> fluid) {
 		return this.stagnant.is(fluid);
+	}
+
+	public boolean isEmpty() {
+		return stagnant.isEmpty() || droplets == 0;
 	}
 
 	public boolean test(StagnantStack fluid) {
