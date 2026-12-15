@@ -1,0 +1,51 @@
+package cc.cassian.asphodel.stagnants.util;
+
+import cc.cassian.asphodel.AsphodelAPI;
+import cc.cassian.asphodel.stagnants.StagnantFluid;
+import cc.cassian.asphodel.stagnants.StagnantPotion;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.material.Fluid;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public final class Stagnants {
+	private static final HashMap<Identifier, Stagnant> STAGNANT_FLUIDS = new HashMap<>();
+	public static StagnantPotion POTION = new StagnantPotion();
+	public static Stagnant MILK = new Stagnant.Builder(Identifier.withDefaultNamespace("milk")).setTexture(AsphodelAPI.id("block/milk_still")).create();
+	public static Stagnant SLIME = new Stagnant.Builder(Identifier.withDefaultNamespace("slime")).setTexture(AsphodelAPI.id("block/slime_block")).create();
+	public static Stagnant HONEY = new Stagnant.Builder(Identifier.withDefaultNamespace("honey")).setTexture(AsphodelAPI.id("block/honey_block_top")).create();
+
+	public static void bootstrap() {
+		BuiltInRegistries.FLUID.entrySet().forEach(Stagnants::addFluid);
+		addFluid(POTION, MILK, SLIME, HONEY);
+	}
+
+	private static void addFluid(Map.Entry<ResourceKey<Fluid>, Fluid> entry) {
+		addFluid(entry.getKey().asphodel$identifier(), entry.getValue());
+	}
+
+	public static void addFluid(Identifier id, Fluid fluid) {
+		STAGNANT_FLUIDS.putIfAbsent(id, new StagnantFluid(fluid));
+	}
+
+	public static Stagnant get(Identifier id) {
+		return STAGNANT_FLUIDS.get(id);
+	}
+
+	public static StagnantFluid getFluid(Fluid fluid) {
+		return (StagnantFluid) STAGNANT_FLUIDS.get(fluid.asphodel$identifier());
+	}
+
+	public static StagnantFluid getFluid(ResourceKey<Fluid> fluid) {
+		return (StagnantFluid) STAGNANT_FLUIDS.get(fluid.asphodel$identifier());
+	}
+
+	public static void addFluid(Stagnant... fluids) {
+		for (Stagnant fluid : fluids) {
+			STAGNANT_FLUIDS.putIfAbsent(fluid.asphodel$identifier(), fluid);
+		}
+	}
+}

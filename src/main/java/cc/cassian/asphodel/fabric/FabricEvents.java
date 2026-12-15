@@ -2,7 +2,7 @@
 package cc.cassian.asphodel.fabric;
 
 import cc.cassian.asphodel.events.CommonRegisterEvent;
-import cc.cassian.asphodel.stagnants.util.StagnantFluids;
+import cc.cassian.asphodel.stagnants.util.Stagnants;
 import cc.cassian.asphodel.util.block.ToolModifiableBlock;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
@@ -34,9 +34,9 @@ public class FabricEvents implements ModInitializer {
 			}
 			return InteractionResult.PASS;
 		});
-		StagnantFluids.bootstrap();
+		Stagnants.bootstrap();
 		RegistryEntryAddedCallback.event(BuiltInRegistries.FLUID).register((rawId, id, fluid) -> {
-			StagnantFluids.addFluid(id, fluid);
+			Stagnants.addFluid(id, fluid);
 		});
 	}
 }

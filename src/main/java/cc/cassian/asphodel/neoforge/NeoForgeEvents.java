@@ -4,7 +4,7 @@
 import cc.cassian.asphodel.AsphodelAPI;
 import cc.cassian.asphodel.Platform;
 import cc.cassian.asphodel.events.CommonRegisterEvent;
-import cc.cassian.asphodel.stagnants.util.StagnantFluids;
+import cc.cassian.asphodel.stagnants.util.Stagnants;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -50,7 +50,7 @@ public class NeoForgeEvents {
 
 	@SubscribeEvent
 	public static void register(FMLCommonSetupEvent event) {
-		StagnantFluids.bootstrap();
+		Stagnants.bootstrap();
 	}
 }
 *///?}
