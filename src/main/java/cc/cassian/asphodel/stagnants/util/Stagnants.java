@@ -35,6 +35,10 @@ public final class Stagnants {
 		return STAGNANT_FLUIDS.get(id);
 	}
 
+	public static boolean containsKey(Identifier id) {
+		return STAGNANT_FLUIDS.containsKey(id);
+	}
+
 	public static StagnantFluid getFluid(Fluid fluid) {
 		return (StagnantFluid) STAGNANT_FLUIDS.get(fluid.asphodel$identifier());
 	}

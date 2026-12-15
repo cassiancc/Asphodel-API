@@ -46,11 +46,11 @@ public final class StagnantStack implements DataComponentHolder, Identifiable {
 	}
 
 	public StagnantStack(Stagnant stagnant) {
-		this(stagnant, 81000, DataComponentPatch.EMPTY);
+		this(stagnant, StagnantConstants.BUCKET, DataComponentPatch.EMPTY);
 	}
 
 	public StagnantStack(Fluid fluid) {
-		this(Stagnants.getFluid(fluid), 81000, DataComponentPatch.EMPTY);
+		this(Stagnants.getFluid(fluid), StagnantConstants.BUCKET, DataComponentPatch.EMPTY);
 	}
 
 	public StagnantStack(Fluid fluid, long droplets) {
@@ -79,15 +79,15 @@ public final class StagnantStack implements DataComponentHolder, Identifiable {
 	}
 	
 	public boolean is(Stagnant fluid) {
-		return this.stagnant.equals(fluid);
+		return this.stagnant.is(fluid);
 	}
 
 	public boolean is(Fluid fluid) {
-		return this.stagnant.equals(Stagnants.getFluid(fluid));
+		return this.stagnant.is(fluid);
 	}
 
 	public boolean is(ResourceKey<Fluid> fluid) {
-		return this.stagnant.equals(Stagnants.getFluid(fluid));
+		return this.stagnant.is(fluid);
 	}
 
 	public boolean test(StagnantStack fluid) {

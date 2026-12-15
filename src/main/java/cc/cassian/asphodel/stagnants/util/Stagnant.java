@@ -8,11 +8,13 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 //? if >=26 {
 import net.minecraft.util.Util;
 //?} else {
 /*import net.minecraft.Util;
 *///?}
+import net.minecraft.world.level.material.Fluid;
 import org.jspecify.annotations.Nullable;
 
 public class Stagnant implements Identifiable {
@@ -39,7 +41,6 @@ public class Stagnant implements Identifiable {
 	}
 
 	public Integer getTint(StagnantStack stack) {
-		if (tint == null) return -1;
 		return tint;
 	}
 
@@ -49,9 +50,6 @@ public class Stagnant implements Identifiable {
 	}
 
 	public Identifier getTexturePath() {
-		if (texture == null) {
-			return CommonUtils.id(id.getNamespace(), "block/"+id.getPath()+"_still");
-		}
 		return texture;
 	}
 
@@ -77,6 +75,18 @@ public class Stagnant implements Identifiable {
 		return this.descriptionId;
 	}
 
+	public boolean is(Stagnant fluid) {
+		return this.equals(fluid);
+	}
+
+	public boolean is(Fluid fluid) {
+		return this.equals(Stagnants.getFluid(fluid));
+	}
+
+	public boolean is(ResourceKey<Fluid> fluid) {
+		return this.equals(Stagnants.getFluid(fluid));
+	}
+
 	/// The components of every stagnant of this type. For individual instances of this fluid, set components on [StagnantStack].
 	public DataComponentMap getBaseComponents() {
 		return DataComponentMap.EMPTY;
@@ -84,8 +94,8 @@ public class Stagnant implements Identifiable {
 
 	public static class Builder {
 		private final Identifier id;
-		private Integer tint = null;
-		private Identifier texture = null;
+		private @Nullable Integer tint = null;
+		private @Nullable Identifier texture = null;
 
 		public Builder(Identifier id) {
 			this.id = id;
