@@ -3,6 +3,7 @@ package cc.cassian.asphodel.stagnants.util;
 import cc.cassian.asphodel.AsphodelAPI;
 import cc.cassian.asphodel.stagnants.StagnantFluid;
 import cc.cassian.asphodel.stagnants.StagnantPotion;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -52,6 +53,10 @@ public final class Stagnants {
 
 	public static StagnantFluid getFluid(Fluid fluid) {
 		return (StagnantFluid) STAGNANT_FLUIDS.get(fluid.asphodel$identifier());
+	}
+
+	public static StagnantFluid getFluid(Holder<Fluid> fluid) {
+		return (StagnantFluid) STAGNANT_FLUIDS.get(fluid.value().asphodel$identifier());
 	}
 
 	public static StagnantFluid getFluid(ResourceKey<Fluid> fluid) {

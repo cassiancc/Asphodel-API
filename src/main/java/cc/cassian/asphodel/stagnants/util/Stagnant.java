@@ -1,7 +1,6 @@
 package cc.cassian.asphodel.stagnants.util;
 
 import cc.cassian.asphodel.references.Identifiable;
-import cc.cassian.asphodel.util.CommonUtils;
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.component.DataComponentMap;
@@ -15,6 +14,7 @@ import net.minecraft.util.Util;
 /*import net.minecraft.Util;
 *///?}
 import net.minecraft.world.level.material.Fluid;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 public class Stagnant implements Identifiable {
@@ -34,13 +34,16 @@ public class Stagnant implements Identifiable {
 	);
 	private @Nullable String descriptionId = null;
 
-	public Stagnant(Identifier id, Integer tint, Identifier texture) {
+	public Stagnant(Identifier id, @Nullable Integer tint, @Nullable Identifier texture) {
 		this.id = id;
 		this.tint = tint;
 		this.texture = texture;
 	}
 
+	/// Prefer [cc.cassian.asphodel.stagnants.client.StagnantRenderUtils] methods rather than checking this directly.
+	@ApiStatus.OverrideOnly
 	public Integer getTint(StagnantStack stack) {
+		if (tint == null) return -1;
 		return tint;
 	}
 
@@ -49,10 +52,13 @@ public class Stagnant implements Identifiable {
 		return id;
 	}
 
-	public Identifier getTexturePath() {
+	/// Prefer [cc.cassian.asphodel.stagnants.client.StagnantRenderUtils] methods rather than checking this directly.
+	@ApiStatus.OverrideOnly
+	public @Nullable Identifier getTexturePath() {
 		return texture;
 	}
 
+	/// Display name of the stagnant stack. May be affected by the stack's components, especially [net.minecraft.core.component.DataComponents#CUSTOM_NAME].
 	public Component getName(StagnantStack stack) {
 		return Component.translatable(this.getDescriptionId(stack));
 	}
@@ -67,6 +73,7 @@ public class Stagnant implements Identifiable {
 		return this.getOrCreateDescriptionId();
 	}
 
+	/// Creates the translation key of the stagnant.
 	protected String getOrCreateDescriptionId() {
 		if (this.descriptionId == null) {
 			this.descriptionId = Util.makeDescriptionId("stagnant", asphodel$identifier());
