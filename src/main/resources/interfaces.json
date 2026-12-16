@@ -1,6 +1,10 @@
 {
   "net/minecraft/world/item/Item": [
-    "cc/cassian/asphodel/references/Identifiable"
+    "cc/cassian/asphodel/references/Identifiable",
+    "cc/cassian/asphodel/stagnants/util/StagnantHolder"
+  ],
+  "net/minecraft/world/item/ItemStack": [
+    "cc/cassian/asphodel/stagnants/util/StagnantHolder"
   ],
   "net/minecraft/world/level/block/Block": [
     "cc/cassian/asphodel/references/Identifiable"

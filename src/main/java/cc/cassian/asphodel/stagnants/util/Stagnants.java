@@ -22,8 +22,8 @@ public final class Stagnants {
 	public static final Stagnant HONEY = new Stagnant.Builder(Identifier.withDefaultNamespace("honey")).setTexture(AsphodelAPI.id("block/honey_block_top")).create();
 
 	public static void bootstrap() {
+		addFluid(EMPTY, POTION, MILK, SLIME, HONEY);
 		BuiltInRegistries.FLUID.entrySet().forEach(Stagnants::addFluid);
-		addFluid(POTION, MILK, SLIME, HONEY);
 		addAlias(Identifier.withDefaultNamespace("air"), Identifier.withDefaultNamespace("empty"));
 	}
 

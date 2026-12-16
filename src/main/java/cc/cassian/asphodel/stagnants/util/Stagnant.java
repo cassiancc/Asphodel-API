@@ -95,7 +95,7 @@ public class Stagnant implements Identifiable {
 	}
 
 	public boolean isEmpty() {
-		return this.equals(Stagnants.EMPTY);
+		return this.is(Stagnants.EMPTY);
 	}
 
 	/// The components of every stagnant of this type. For individual instances of this fluid, set components on [StagnantStack].

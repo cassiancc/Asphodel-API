@@ -100,8 +100,7 @@ public final class StagnantStack implements DataComponentHolder, Identifiable {
 	}
 
 	public static StagnantStack createFromBucket(BucketItem item) {
-		//~ if >26 'content'-> 'getContent()'
-		return new StagnantStack(item.getContent());
+		return item.asphodel$getStagnantStack();
 	}
 
 	public StagnantStack(Stagnant stagnant) {
