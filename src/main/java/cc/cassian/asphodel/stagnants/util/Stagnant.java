@@ -89,11 +89,11 @@ public class Stagnant implements Identifiable {
 		return this.equals(fluid);
 	}
 
-	public boolean is(Fluid fluid) {
+	public final boolean is(Fluid fluid) {
 		return this.equals(Stagnants.getFluid(fluid));
 	}
 
-	public boolean is(ResourceKey<Fluid> fluid) {
+	public final boolean is(ResourceKey<Fluid> fluid) {
 		return this.equals(Stagnants.getFluid(fluid));
 	}
 

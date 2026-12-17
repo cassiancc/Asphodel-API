@@ -158,6 +158,10 @@ public final class StagnantStack implements DataComponentHolder, Identifiable {
 		return equals(fluid);
 	}
 
+	public int lightEmission() {
+		return stagnant.lightEmission(this);
+	}
+
 	public DataComponentPatch getComponentsPatch() {
 		return patch;
 	}

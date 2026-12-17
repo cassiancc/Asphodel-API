@@ -35,7 +35,7 @@ public final class Stagnants {
 	}
 
 	public static void addAlias(Identifier idThatDoesNotExist, Identifier idThatExists) {
-		STAGNANT_FLUIDS.putIfAbsent(idThatDoesNotExist, Stagnants.STAGNANT_FLUIDS.get(idThatExists));
+		STAGNANT_FLUIDS.putIfAbsent(idThatDoesNotExist, ()-> get(idThatExists));
 	}
 
 	public static void addFluid(Identifier id, Fluid fluid) {
@@ -51,15 +51,15 @@ public final class Stagnants {
 	}
 
 	public static StagnantFluid getFluid(Fluid fluid) {
-		return (StagnantFluid) STAGNANT_FLUIDS.get(fluid.asphodel$identifier());
+		return (StagnantFluid) STAGNANT_FLUIDS.get(fluid.asphodel$identifier()).get();
 	}
 
 	public static StagnantFluid getFluid(Holder<Fluid> fluid) {
-		return (StagnantFluid) STAGNANT_FLUIDS.get(fluid.value().asphodel$identifier());
+		return (StagnantFluid) STAGNANT_FLUIDS.get(fluid.value().asphodel$identifier()).get();
 	}
 
 	public static StagnantFluid getFluid(ResourceKey<Fluid> fluid) {
-		return (StagnantFluid) STAGNANT_FLUIDS.get(fluid.asphodel$identifier());
+		return (StagnantFluid) STAGNANT_FLUIDS.get(fluid.asphodel$identifier()).get();
 	}
 
 	public static void addFluid(Stagnant... fluids) {

@@ -1,0 +1,29 @@
+# Stagnants
+
+The Stagnant API provides a way for mod developers to create fluid-like objects (without having to involve oneself in the nightmare that is cross-loader fluid APIs). Stagnants are usually based on fluids, but can also be registered seperately in cases of content that looks like a fluid and should act like a fluid in an inventory or in a block, but might not actually flow. A predominant vanilla example is Milk and Potions. Slime and Honey are also registered by the API as built-in stagnants.
+
+Stagnants for modded fluids are automatically registered during mod initialization (Fabric) and at `FMLCommonSetupEvent` (NeoForge). This timing is designed to allow `Stagnant`s to be used in dynamic registries. Stagnants themselves are not _currently_ data-driven or a dynamic registry, as I don't want the mod to block vanilla clients and I believe the code-driven API is useful enough for mod developers. In the future, I may provide a way to register basic stagnants via JSON without requiring all stagnants to be JSON based.
+
+A stagnant is generally made up of a few common parts.
+- An `Identifier` to identify the object.
+- An `Identifier` specifying which texture should be rendered.
+- An `Integer` representing how to tint the stagnant.
+
+As well as optional features like defining particles and light emission.
+
+The primary API interfaces are as follows:
+- `Stagnant` - The baseline `Stagnant` interface. Constructor accepts a `Stagnant.Properties` which handles most basic parameters.
+- `Stagnants` - The `Stagnant` registry class, where `Stagnant`s are registered and built-in `Stagnant`s can be accessed.
+- `StagnantFluid` - A `Stagnant` backed by a standard `Fluid`.
+- `StagnantStack` - An immutable instance of a `Stagnant` with a count and data component map.
+- `StagnantRenderUtils` - Provides utility methods for rendering `Stagnant`s.
+
+## Stagnant Stacks
+
+Like an `Item`, data set on an individual `Stagnant` applies to all `StagnantStack`s (akin to `ItemStack`s). Individual instances of a `Stagnant` should use `StagnantStack`, an immutable representation of a `Stagnant` that can hold data components as well as a fluid unit. Stagnant fluid units **always** internally use the Fabric droplet system. NeoForge fluid stacks can be converted into stagnant stacks and will convert from MB to droplets automatically.
+
+Stagnant stacks are immutable, akin to vanilla `ItemStackTemplate`s, and thus can safely be used in data attachments, render states, and data components.
+
+## Examples
+
+The Stagnant API is still fairly new and experimental - the primary user of this API is Toil and Trouble v2.0. Future mods and ports of mine will likely use it as well.

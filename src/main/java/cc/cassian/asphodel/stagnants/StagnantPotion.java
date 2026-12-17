@@ -13,6 +13,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.material.Fluids;
 
 public class StagnantPotion extends Stagnant {
 
@@ -21,7 +23,7 @@ public class StagnantPotion extends Stagnant {
 	}
 
 	public static StagnantStack create(PotionContents insertedPotion) {
-		return new StagnantStack(Stagnants.POTION, StagnantConstants.BUCKET, DataComponentPatch.builder().set(DataComponents.POTION_CONTENTS, insertedPotion).build());
+		return new StagnantStack(Stagnants.POTION, StagnantConstants.BOTTLE, DataComponentPatch.builder().set(DataComponents.POTION_CONTENTS, insertedPotion).build());
 	}
 
 	public static StagnantStack create(Holder<Potion> insertedPotion) {
@@ -37,6 +39,9 @@ public class StagnantPotion extends Stagnant {
 	public Component getName(StagnantStack stack) {
 		//? if >26 {
 		var potionContents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
+		if (potionContents.potion().isPresent() && potionContents.customEffects().isEmpty() && potionContents.potion().orElseThrow().equals(Potions.WATER) && potionContents.customName().isEmpty()) {
+			return Component.translatable("block.minecraft.water");
+		}
 		return potionContents.getName(Items.POTION.getDescriptionId() + ".effect.");
 		//?} else {
 		/*return Component.translatable(getDescriptionId(stack));
