@@ -21,9 +21,6 @@ public abstract class FluidMixin implements Identifiable, AsphodelFluid {
 	private Holder.Reference<Fluid> builtInRegistryHolder;
 
 	@Shadow
-	protected abstract BlockState createLegacyBlock(FluidState fluidState);
-
-	@Shadow
 	public abstract FluidState defaultFluidState();
 
 	@Override
@@ -38,8 +35,11 @@ public abstract class FluidMixin implements Identifiable, AsphodelFluid {
 		Stagnant.Properties properties = new Stagnant.Properties(fluid.asphodel$identifier());
 		ParticleOptions dripParticle = defaultFluidState().getDripParticle();
 		if (dripParticle != null) properties = properties.particle(dripParticle);
-		BlockState legacyBlock = createLegacyBlock(defaultFluidState());
-		if (legacyBlock != null) properties = properties.lightEmission(legacyBlock.getLightEmission());
+		properties = properties.lightEmission((state)-> {
+			var block = defaultFluidState().createLegacyBlock();
+			if (block == null) return 0;
+			return block.getLightEmission();
+		});
 		return properties;
 	}
 

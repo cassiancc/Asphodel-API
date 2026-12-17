@@ -14,9 +14,10 @@ import net.minecraft.world.level.material.Fluids;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Supplier;
 
 public final class Stagnants {
-	private static final HashMap<Identifier, Stagnant> STAGNANT_FLUIDS = new HashMap<>();
+	private static final HashMap<Identifier, Supplier<Stagnant>> STAGNANT_FLUIDS = new HashMap<>();
 	public static final StagnantFluid EMPTY = new StagnantFluid(Fluids.EMPTY);
 	public static final StagnantPotion POTION = new StagnantPotion();
 	public static final Stagnant MILK = BuiltInRegistries.FLUID.containsKey(Identifier.withDefaultNamespace("milk")) ? new StagnantFluid(RegistryUtils.getValue(BuiltInRegistries.FLUID, Identifier.withDefaultNamespace("milk"))) : new Stagnant(new Stagnant.Properties(Identifier.withDefaultNamespace("milk")).texture(AsphodelAPI.id("block/milk_still")));
@@ -29,10 +30,6 @@ public final class Stagnants {
 		addAlias(Identifier.withDefaultNamespace("air"), Identifier.withDefaultNamespace("empty"));
 	}
 
-	static {
-		bootstrap();
-	}
-
 	private static void addFluid(Map.Entry<ResourceKey<Fluid>, Fluid> entry) {
 		addFluid(entry.getKey().asphodel$identifier(), entry.getValue());
 	}
@@ -42,11 +39,11 @@ public final class Stagnants {
 	}
 
 	public static void addFluid(Identifier id, Fluid fluid) {
-		STAGNANT_FLUIDS.putIfAbsent(id, new StagnantFluid(fluid));
+		STAGNANT_FLUIDS.putIfAbsent(id, ()-> new StagnantFluid(fluid));
 	}
 
 	public static Stagnant get(Identifier id) {
-		return STAGNANT_FLUIDS.get(id);
+		return STAGNANT_FLUIDS.get(id).get();
 	}
 
 	public static boolean containsKey(Identifier id) {
@@ -67,7 +64,7 @@ public final class Stagnants {
 
 	public static void addFluid(Stagnant... fluids) {
 		for (Stagnant fluid : fluids) {
-			STAGNANT_FLUIDS.putIfAbsent(fluid.asphodel$identifier(), fluid);
+			STAGNANT_FLUIDS.putIfAbsent(fluid.asphodel$identifier(), ()-> fluid);
 		}
 	}
 }
