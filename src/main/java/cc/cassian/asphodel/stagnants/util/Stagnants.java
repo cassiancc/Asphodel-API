@@ -19,9 +19,9 @@ public final class Stagnants {
 	private static final HashMap<Identifier, Stagnant> STAGNANT_FLUIDS = new HashMap<>();
 	public static final StagnantFluid EMPTY = new StagnantFluid(Fluids.EMPTY);
 	public static final StagnantPotion POTION = new StagnantPotion();
-	public static final Stagnant MILK = BuiltInRegistries.FLUID.containsKey(Identifier.withDefaultNamespace("milk")) ? new StagnantFluid(RegistryUtils.getValue(BuiltInRegistries.FLUID, Identifier.withDefaultNamespace("milk"))) : new Stagnant.Builder(Identifier.withDefaultNamespace("milk")).setTexture(AsphodelAPI.id("block/milk_still")).create();
-	public static final Stagnant SLIME = new Stagnant.Builder(Identifier.withDefaultNamespace("slime")).setTexture(AsphodelAPI.id("block/slime_block")).setParticle(ParticleTypes.ITEM_SLIME).create();
-	public static final Stagnant HONEY = new Stagnant.Builder(Identifier.withDefaultNamespace("honey")).setTexture(AsphodelAPI.id("block/honey_block_top")).setParticle(ParticleTypes.LANDING_HONEY).create();
+	public static final Stagnant MILK = BuiltInRegistries.FLUID.containsKey(Identifier.withDefaultNamespace("milk")) ? new StagnantFluid(RegistryUtils.getValue(BuiltInRegistries.FLUID, Identifier.withDefaultNamespace("milk"))) : new Stagnant(new Stagnant.Properties(Identifier.withDefaultNamespace("milk")).texture(AsphodelAPI.id("block/milk_still")));
+	public static final Stagnant SLIME = new Stagnant(new Stagnant.Properties(Identifier.withDefaultNamespace("slime")).texture(AsphodelAPI.id("block/slime_block")).particle(ParticleTypes.ITEM_SLIME));
+	public static final Stagnant HONEY = new Stagnant(new Stagnant.Properties(Identifier.withDefaultNamespace("honey")).texture(AsphodelAPI.id("block/honey_block_top")).particle(ParticleTypes.LANDING_HONEY));
 
 	public static void bootstrap() {
 		addFluid(EMPTY, POTION, MILK, SLIME, HONEY);

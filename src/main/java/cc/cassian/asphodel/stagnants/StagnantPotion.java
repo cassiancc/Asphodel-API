@@ -17,7 +17,7 @@ import net.minecraft.world.item.alchemy.PotionContents;
 public class StagnantPotion extends Stagnant {
 
 	public StagnantPotion() {
-		super(Identifier.withDefaultNamespace("potion"), -1, Identifier.withDefaultNamespace("block/water_still"), ParticleTypes.SPLASH);
+		super(new Properties(Identifier.withDefaultNamespace("potion")).texture(Identifier.withDefaultNamespace("block/water_still")).particle(ParticleTypes.SPLASH));
 	}
 
 	public static StagnantStack create(PotionContents insertedPotion) {

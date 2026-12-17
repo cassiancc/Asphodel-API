@@ -1,4 +1,5 @@
 classTweaker  v1  named
+transitive-inject-interface net/minecraft/world/level/material/Fluid cc/cassian/asphodel/fluid/AsphodelFluid
 transitive-inject-interface net/minecraft/world/item/Item cc/cassian/asphodel/stagnants/util/StagnantHolder
 transitive-inject-interface net/minecraft/world/item/ItemStack cc/cassian/asphodel/stagnants/util/StagnantHolder
 transitive-inject-interface net/minecraft/world/item/Item cc/cassian/asphodel/references/Identifiable

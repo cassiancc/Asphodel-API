@@ -28,6 +28,7 @@
     "cc/cassian/asphodel/references/Identifiable"
   ],
   "net/minecraft/world/level/material/Fluid": [
-    "cc/cassian/asphodel/references/Identifiable"
+    "cc/cassian/asphodel/references/Identifiable",
+    "cc/cassian/asphodel/fluid/AsphodelFluid"
   ]
 }

@@ -13,7 +13,7 @@ public class StagnantFluid extends Stagnant {
 	private final Fluid fluid;
 
 	public StagnantFluid(Fluid fluid) {
-		super(fluid.asphodel$identifier(), null, null, fluid.defaultFluidState().getDripParticle());
+		super(fluid.asphodel$fluidProperties());
 		this.fluid = fluid;
 	}
 
