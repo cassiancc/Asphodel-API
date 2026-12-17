@@ -7,6 +7,7 @@ import cc.cassian.asphodel.stagnants.util.Stagnants;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
@@ -16,7 +17,7 @@ import net.minecraft.world.item.alchemy.PotionContents;
 public class StagnantPotion extends Stagnant {
 
 	public StagnantPotion() {
-		super(Identifier.withDefaultNamespace("potion"), -1, Identifier.withDefaultNamespace("block/water_still"));
+		super(Identifier.withDefaultNamespace("potion"), -1, Identifier.withDefaultNamespace("block/water_still"), ParticleTypes.SPLASH);
 	}
 
 	public static StagnantStack create(PotionContents insertedPotion) {

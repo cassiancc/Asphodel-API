@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 //?}
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.*;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -25,8 +26,9 @@ import net.minecraft.world.level.material.Fluid;
 /*import net.neoforged.neoforge.fluids.CauldronFluidContent;
 import net.neoforged.neoforge.fluids.FluidStack;
 //? if >26
-//import net.neoforged.neoforge.fluids.FluidStackTemplate;
+import net.neoforged.neoforge.fluids.FluidStackTemplate;
 *///?}
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -163,6 +165,10 @@ public final class StagnantStack implements DataComponentHolder, Identifiable {
 	public Component getName() {
 		Component customName = this.get(DataComponents.CUSTOM_NAME);
 		return customName != null ? customName : this.getStagnant().getName(this);
+	}
+
+	public @Nullable ParticleOptions splashParticle() {
+		return stagnant.splashParticle(this);
 	}
 
 	@Override

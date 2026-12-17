@@ -10,7 +10,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 *///?} else if neoforge {
 /*import net.neoforged.bus.api.EventPriority;
 //~ if >=26.4 'RegisterGuiLayersEvent'->'RegisterHudLayersEvent'
-import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import cc.cassian.asphodel.neoforge.ForgeUtil;
 *///?}
 //? forge {

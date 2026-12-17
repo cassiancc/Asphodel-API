@@ -4,6 +4,8 @@ import cc.cassian.asphodel.references.Identifiable;
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
@@ -20,8 +22,9 @@ import org.jspecify.annotations.Nullable;
 public class Stagnant implements Identifiable {
 
 	private final Identifier id;
-	private final @Nullable Integer tint;
+	private final Integer tint;
 	private final @Nullable Identifier texture;
+	private final @Nullable ParticleOptions particle;
 
 	public static final Codec<Stagnant> CODEC = Identifier.CODEC.xmap(
 			Stagnants::get,
@@ -34,17 +37,21 @@ public class Stagnant implements Identifiable {
 	);
 	private @Nullable String descriptionId = null;
 
-	public Stagnant(Identifier id, @Nullable Integer tint, @Nullable Identifier texture) {
+	protected Stagnant(Identifier id, Integer tint, @Nullable Identifier texture, @Nullable ParticleOptions particle) {
 		this.id = id;
 		this.tint = tint;
 		this.texture = texture;
+		this.particle = particle;
 	}
 
 	/// Prefer [cc.cassian.asphodel.stagnants.client.StagnantRenderUtils] methods rather than checking this directly.
 	@ApiStatus.OverrideOnly
 	public Integer getTint(StagnantStack stack) {
-		if (tint == null) return -1;
 		return tint;
+	}
+
+	public @Nullable ParticleOptions splashParticle(StagnantStack stack) {
+		return particle;
 	}
 
 	@Override
@@ -105,8 +112,9 @@ public class Stagnant implements Identifiable {
 
 	public static class Builder {
 		private final Identifier id;
-		private @Nullable Integer tint = null;
+		private Integer tint = -1;
 		private @Nullable Identifier texture = null;
+		private @Nullable ParticleOptions particle = null;
 
 		public Builder(Identifier id) {
 			this.id = id;
@@ -122,8 +130,13 @@ public class Stagnant implements Identifiable {
 			return this;
 		}
 
+		public Builder setParticle(ParticleOptions particle) {
+			this.particle = particle;
+			return this;
+		}
+
 		public Stagnant create() {
-			return new Stagnant(id, tint, texture);
+			return new Stagnant(id, tint, texture, particle);
 		}
 	}
 }

@@ -71,7 +71,7 @@ public class NeoforgePlatformImpl implements Platform {
         if (Minecraft.getInstance().level != null) {
             String creatorModId = stack.getItem().getCreatorModId(
                     //? if >1.21.1 && <26.4
-                    //Minecraft.getInstance().level.registryAccess(),
+                    Minecraft.getInstance().level.registryAccess(),
                     stack);
             if (creatorModId != null)
                 namespace = creatorModId;
