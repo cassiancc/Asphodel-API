@@ -1,16 +1,28 @@
 package cc.cassian.asphodel.client.events;
 
 import cc.cassian.asphodel.client.util.Overlay;
-//? if >26
+//? if >26 {
 import com.mojang.serialization.MapCodec;
+import net.minecraft.client.color.item.ItemTintSource;
+import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
+//?}
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import java.util.function.Consumer;
 
+@SuppressWarnings("unused")
 public class ClientEventDispatcher {
 	private final String namespace;
 
@@ -19,8 +31,12 @@ public class ClientEventDispatcher {
 	}
 
 	//? if >26 {
-	public void registerRangeSelectItemProperty(Identifier id, MapCodec<? extends net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty> properties) {
+	public void registerRangeSelectItemProperty(Identifier id, MapCodec<? extends RangeSelectItemModelProperty> properties) {
 		ItemPropertyEvents.registerRangeSelectItemProperty(namespace, id, properties);
+	}
+
+	public void registerItemTintSourceType(Identifier id, MapCodec<? extends ItemTintSource> properties) {
+		ItemPropertyEvents.registerTintSourceType(namespace, id, properties);
 	}
 	//?}
 
@@ -37,8 +53,23 @@ public class ClientEventDispatcher {
 		return KeyMappingEvents.registerKeyMappingCategory(namespace, category);
 	}
 
+	/// Typo'd, see [#registerEntityRenderer(net.minecraft.world.entity.EntityType, net.minecraft.client.renderer.entity.EntityRendererProvider)].
+	@Deprecated
 	public <T extends Entity> void registerEntity(EntityType<? extends T> type, EntityRendererProvider<T> renderer) {
+		registerEntityRenderer(type, renderer);
+	}
+
+	public <T extends Entity> void registerEntityRenderer(EntityType<? extends T> type, EntityRendererProvider<T> renderer) {
 		RendererEvents.registerEntity(namespace, type, renderer);
+	}
+
+	//~ if >26 '<T>'->'<T, ?>'
+	public <T extends BlockEntity> void registerBlockEntityRenderer(BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, ?> renderer) {
+		RendererEvents.registerBlock(namespace, type, renderer);
+	}
+
+	public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void registerMenuScreen(final MenuType<? extends M> type, final MenuScreens.ScreenConstructor<M, U> factory) {
+		MenuScreenEvents.register(namespace, type, factory);
 	}
 
 	public void registerOverlay(Identifier id, Overlay overlay) {
