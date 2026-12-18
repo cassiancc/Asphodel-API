@@ -38,8 +38,30 @@ tasks.named("processResources") {
 version = "${property("mod.version")}+${property("deps.minecraft")}-fabric"
 base.archivesName = property("mod.id") as String
 
+sourceSets {
+    create("testmod") {
+        compileClasspath += sourceSets["main"].compileClasspath
+        runtimeClasspath += sourceSets["main"].runtimeClasspath
+        java.srcDir("src/testmod/java")
+        resources.srcDir("src/testmod/resources")
+    }
+}
+
 loom {
     accessWidenerPath = file("src/main/resources/${property("mod.id")}.classtweaker")
+
+    runs {
+        create("testmodClient") {
+            client()
+            name = "Testmod Client"
+            source(sourceSets["testmod"])
+        }
+        create("testmodServer") {
+            server()
+            name = "Testmod Server"
+            source(sourceSets["testmod"])
+        }
+    }
 }
 
 jsonlang {
@@ -183,6 +205,8 @@ repositories {
 }
 
 dependencies {
+    "testmodImplementation"(sourceSets["main"].output)
+
     minecraft("com.mojang:minecraft:${property("deps.minecraft")}")
     loomx.applyMojangMappings()
     modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
@@ -309,14 +333,19 @@ stonecutter {
     }
 }
 
-/*
 fabricApi {
-    configureDataGeneration() {
-        outputDirectory = file("$rootDir/src/main/generated")
+    configureDataGeneration {
+        outputDirectory = rootProject.file("src/testmod/generated")
         client = true
+        modId = "asphodel_test"
+        createSourceSet = false
+        addToResources = false
     }
 }
-*/
+
+loom.runs.named("datagen") {
+    source(sourceSets["testmod"])
+}
 
 tasks {
     processResources {

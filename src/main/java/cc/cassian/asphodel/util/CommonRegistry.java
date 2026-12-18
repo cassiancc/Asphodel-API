@@ -1,7 +1,7 @@
 package cc.cassian.asphodel.util;
 
-//? fabric {
 import com.mojang.serialization.MapCodec;
+//? fabric {
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 //?}
 import cc.cassian.asphodel.events.CreativeTabEvent;
