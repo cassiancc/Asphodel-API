@@ -1,8 +1,8 @@
 package cc.cassian.asphodel.client.events;
 
 import cc.cassian.asphodel.client.util.Overlay;
-//? if >26 {
 import cc.cassian.asphodel.util.CommonEventDispatcher;
+//? if >26 {
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;

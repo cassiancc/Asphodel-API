@@ -11,6 +11,7 @@ Asphodel API does not contain any content on its own. It should only be installe
 - Automatic config screens for mods using [Kaleido Config](https://github.com/sleepingdragoninn/kaleido-config/), optionally using [YACL](https://modrinth.com/mod/yacl) or [Cloth Config](https://modrinth.com/mod/cloth-config) for nicer looking screens with larger feature sets.
 - Opt-in tooltip wrapper, as seen in [Item Descriptions](https://modrinth.com/mod/item-descriptions) and [Biome Limited Growth](https://modrinth.com/mod/biome-limited-growth).
 - Code for detecting items in inventories (including inside containers and accessory mods), which powers [Immersive Overlays](<https://modrinth.com/project/immersive-overlays>) and [Immersive Minimaps](<https://modrinth.com/project/immersive-minimaps>).
+  - Modded containers can implement `ItemContainer` on their data components for automatic support.
 - Registration utilities.
   - Universal entrypoints for block/item registration.
   - Alternatively, a lightweight deferred registration implementation for easily porting mods away from Forge.

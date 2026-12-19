@@ -1,6 +1,8 @@
 package cc.cassian.asphodel.events;
 
 import cc.cassian.asphodel.util.CommonEventDispatcher;
+import cc.cassian.asphodel.util.CommonRegistry;
+import cc.cassian.asphodel.util.RegistryUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -40,5 +42,9 @@ public class EventDispatcher extends CommonEventDispatcher {
 
 	public void modifyDefaultComponents(ItemLike item, Consumer<DefaultComponentEvent.DefaultComponentAccess> access) {
 		DefaultComponentEvent.modify(this.namespace, i-> item.asItem().equals(i), access);
+	}
+
+	public CommonRegistry registry() {
+		return RegistryUtils.registrar(this.namespace);
 	}
 }
