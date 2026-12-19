@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "asphodel_test",
+  "version": "1",
+  "name": "Asphodel API - Test Mod",
+  "description": "Development testmod for Asphodel API.",
+  "authors": ["cassiancc"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "asphodel_common": [
+      "cc.cassian.asphodel.testmod.TestMod"
+    ],
+    "fabric-datagen": [
+      "cc.cassian.asphodel.testmod.TestDataGenerator"
+    ]
+  },
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "*",
+    "asphodel_api": "*"
+  }
+}

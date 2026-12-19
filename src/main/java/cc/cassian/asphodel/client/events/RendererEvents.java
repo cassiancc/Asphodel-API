@@ -9,12 +9,16 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import cc.cassian.asphodel.neoforge.ForgeUtil;
 *///?}
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 //? forge {
 /*import cc.cassian.asphodel.forge.ForgeUtil;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -33,6 +37,18 @@ public final class RendererEvents {
 		 *///?} else if neoforge || forge {
 		/*ForgeUtil.getEventBus(modId).addListener(EventPriority.NORMAL, true, EntityRenderersEvent.RegisterRenderers.class, event-> event.registerEntityRenderer(type, renderer));
 		 *///?}
+	}
+
+	//~ if >26 '<T>'->'<T, ?>'
+	static <T extends BlockEntity> void registerBlock(String modId, BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, ?> renderer) {
+		//? (fabric || >=26.4){
+		BlockEntityRenderers.register(
+				//? if >=26.4
+				//(WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+				type, renderer);
+		//?} else if neoforge || forge {
+		/*ForgeUtil.getEventBus(modId).addListener(EventPriority.NORMAL, true, EntityRenderersEvent.RegisterRenderers.class, event-> event.registerBlockEntityRenderer(type, renderer));
+		*///?}
 	}
 
 }

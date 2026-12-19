@@ -12,6 +12,7 @@ Asphodel API does not contain any content on its own. It should only be installe
 - Opt-in tooltip wrapper, as seen in [Item Descriptions](https://modrinth.com/mod/item-descriptions) and [Biome Limited Growth](https://modrinth.com/mod/biome-limited-growth).
 - API for creating fluid-like Stagnants, as seen in [Toil and Trouble](https://modrinth.com/mod/toil-and-trouble).
 - Code for detecting items in inventories (including inside containers and accessory mods), which powers [Immersive Overlays](<https://modrinth.com/project/immersive-overlays>) and [Immersive Minimaps](<https://modrinth.com/project/immersive-minimaps>).
+  - Modded containers can implement `ItemContainer` on their data components for automatic support.
 - Registration utilities.
   - Universal entrypoints for block/item registration.
   - Alternatively, a lightweight deferred registration implementation for easily porting mods away from Forge.

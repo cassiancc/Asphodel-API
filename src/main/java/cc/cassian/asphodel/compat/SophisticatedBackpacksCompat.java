@@ -85,6 +85,10 @@ public class SophisticatedBackpacksCompat {
     private static List<Object> getSlots(InventoryHandler inventory) {
         return List.of();
     }
+
+	public static boolean isBackpack(ItemStack stack) {
+		return stack.getItem() instanceof BackpackItem;
+	}
     //?}
 }
 

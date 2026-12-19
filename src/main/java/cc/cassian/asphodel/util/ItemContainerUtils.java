@@ -1,6 +1,8 @@
 package cc.cassian.asphodel.util;
 
+import cc.cassian.asphodel.AsphodelAPI;
 import cc.cassian.asphodel.compat.*;
+import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -29,7 +31,7 @@ public class ItemContainerUtils {
 	/**
 	 * Checks the player for important items. This checks their inventory, their Curios, Trinkets, Accessories, and Ohmega slots, and checks the contents of their bundles, shulker boxes, generic backpacks that use either of the vanilla components, Traveler's Backpack, or Sophisticated Backpack.
 	 * @param player - The player to check
-	 * @param isImportantItem - The function to apply on the ItemStack.
+	 * @param isImportantItem - The function to apply on the ItemStack if/when found.
 	 * @param checkContainers - Whether to check containers
 	 * @param checkContainersForContainers - Whether to check only containers, or also containers that contain containers.
 	 */
@@ -41,13 +43,14 @@ public class ItemContainerUtils {
 			isImportantItemOrContainer = isImportantItem;
 		}
 
+		isImportantItemOrContainer.accept(player.getOffhandItem());
 		//? if <1.21.5 {
 		/*player.getArmorSlots().forEach((isImportantItemOrContainer));
 		*///?} else {
-                for (EquipmentSlot value : EquipmentSlot.values()) {
-                    isImportantItemOrContainer.accept(player.getItemBySlot(value));
-                }
-                //?}
+		for (EquipmentSlot value : EquipmentSlot.values()) {
+			isImportantItemOrContainer.accept(player.getItemBySlot(value));
+		}
+		//?}
 		if (ModCompat.ACCESSORIES) {
 			AccessoriesCompat.checkForImportantAccessories(player, isImportantItemOrContainer);
 		}
@@ -107,12 +110,12 @@ public class ItemContainerUtils {
 	 * @param searchContainersForContainers - Whether to check only containers, or also containers that contain containers.
 	 */
 	public static void checkInventoryForStack(Inventory inventory, Consumer<ItemStack> isImportantItemOrContainer, boolean searchContainersForContainers) {
-		for (ItemStack stack : items(inventory)) {
+		inventory.asphodel$itemCopies().forEach(stack->{
 			isImportantItem(stack, isImportantItemOrContainer);
 			if (isContainer(stack)) {
 				findImportantContainerContents(stack, isImportantItemOrContainer, searchContainersForContainers);
 			}
-		}
+		});
 	}
 
 	private static void isImportantItem(ItemStack stack, Consumer<ItemStack> isImportantItemOrContainer) {
@@ -145,27 +148,21 @@ public class ItemContainerUtils {
 		return ItemStack.EMPTY;
 	}
 
-
-
-
 	/**
-	 * Checks if an item is a bundle, shulker box, generic backpack that uses a vanilla component, Traveler's Backpack, or Sophisticated Backpack.
+	 * Checks if an item is a bundle, shulker box, generic backpack that uses a vanilla component, or supported modded component using the API.
 	 */
 	public static boolean isContainer(ItemStack stack) {
 		if (stack.isEmpty()) return false;
 		//? if >1.20.5 {
 		var components = stack.getComponents();
-		if (components.has(DataComponents.BUNDLE_CONTENTS)) {
-			return true;
-		}
-		else if (components.has(DataComponents.CONTAINER)) {
-			return true;
-		}
-		//? if >26 {
-		else if (ModCompat.SATCHELS && SatchelsCompat.isSatchel(components)) {
-			return true;
-		}
-		//?}
+		return components.stream().anyMatch(p->{
+			//? if >26 {
+			if (ModCompat.SATCHELS && SatchelsCompat.isSatchel(components)) {
+				return true;
+			}
+			//?}
+			return p.value() instanceof ItemContainer;
+		});
 		//?} else {
         /*CompoundTag compoundtag = stack.getTag();
         if (compoundtag == null) {
@@ -180,42 +177,28 @@ public class ItemContainerUtils {
                 }
             }
         }
+        return true;
         *///?}
-		return true;
 	}
 
 
 	/**
-	 * Checks the contents of a bundle, shulker box, generic backpack that uses a vanilla component, Traveler's Backpack, or Sophisticated Backpack.
+	 * Checks the contents of a bundle, shulker box, generic backpack that uses a vanilla component, or supported modded component using the API.
 	 */
 	public static Stream<ItemStack> getContainerContents(ItemStack stack) {
 		if (!isContainer(stack)) return Stream.empty();
 		//? if >1.20.5 {
 		var components = stack.getComponents();
-		if (components.has(DataComponents.BUNDLE_CONTENTS)) {
-			BundleContents bundleContents = components.get(DataComponents.BUNDLE_CONTENTS);
-			if (bundleContents != null) {
-				//~ if >26.2 'itemCopyStream'->'itemCopies'
-				return bundleContents.itemCopies();
+		for (TypedDataComponent<?> component : components) {
+			if (component.value() instanceof ItemContainer container) {
+				return container.asphodel$itemCopies();
 			}
-		}
-		else if (components.has(DataComponents.CONTAINER)) {
-			ItemContainerContents containerContents = components.get(DataComponents.CONTAINER);
-			if (containerContents != null) {
-				//? >26.2 {
-				return containerContents.itemCopies();
-				//?} else if >26 {
-				/*return containerContents.allItemsCopyStream();
-				 *///?} else {
-				/*return containerContents.stream();
-				*///?}
+			//? if >26 {
+			else if (ModCompat.SATCHELS) {
+				return SatchelsCompat.getContents(components);
 			}
+			//?}
 		}
-		//? if >26 {
-		else if (ModCompat.SATCHELS) {
-			return SatchelsCompat.getContents(components);
-		}
-		//?}
 		//?} else {
         /*CompoundTag compoundtag = stack.getTag();
         if (compoundtag == null) {
@@ -240,11 +223,6 @@ public class ItemContainerUtils {
 	 * Multi-version safe version of {@code Inventory#getNonEquipmentItems}.
 	 */
 	public static List<ItemStack> items(Inventory inventory) {
-		return
-		//? if <1.21.5 {
-		/*inventory.items;
-		*///?} else {
-		inventory.getNonEquipmentItems();
-		 //?}
+		return inventory.asphodel$itemCopies().toList();
 	}
 }

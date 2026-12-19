@@ -1,23 +1,32 @@
 package cc.cassian.asphodel.util;
 
+import com.mojang.serialization.MapCodec;
 //? fabric {
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 //?}
+import cc.cassian.asphodel.events.CreativeTabEvent;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-//? if >1.21
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-//~ if >=26.2 'cc.cassian.asphodel.references'->'net.minecraft.references'
+//? if >1.21 {
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+//?}
+//~ if >=26.2 'cc.cassian.asphodel.references'->'net.minecraft.references' {
 import net.minecraft.references.BlockItemId;
+//~}
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -31,6 +40,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
+import java.util.function.Supplier;
 
 @SuppressWarnings("unused")
 public interface CommonRegistry {
@@ -212,8 +222,37 @@ public interface CommonRegistry {
 		return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, id(name), effect);
 	}
 
-	default <B extends RecipeSerializer<?>> B registerRecipeSerializer(String name, B supplier) {
-		return register(name, supplier, BuiltInRegistries.RECIPE_SERIALIZER);
+	default <B extends RecipeSerializer<?>> B registerRecipeSerializer(String name, B serializer) {
+		return register(name, serializer, BuiltInRegistries.RECIPE_SERIALIZER);
+	}
+
+	//? if >1.21 {
+	default <B extends Recipe<?>> RecipeSerializer<B> registerRecipeSerializer(String name, MapCodec<B> codec, StreamCodec<RegistryFriendlyByteBuf, B> streamCodec) {
+		//? if >26 {
+		RecipeSerializer<B> recipeSerializer = new RecipeSerializer<>(codec, streamCodec);
+		//?} else {
+		/*RecipeSerializer<B> recipeSerializer = new RecipeSerializer<>() {
+			@Override
+			public MapCodec<B> codec() {
+				return codec;
+			}
+
+			@Override
+			public StreamCodec<RegistryFriendlyByteBuf, B> streamCodec() {
+				return streamCodec;
+			}
+		};
+		*///?}
+		return register(name, recipeSerializer, BuiltInRegistries.RECIPE_SERIALIZER);
+	}
+	//?}
+
+	default CreativeModeTab registerCreativeTab(String name, Supplier<ItemStack> icon, Component title, CreativeModeTab.DisplayItemsGenerator displayItemsGenerator) {
+		return register(name, CreativeTabEvent.builder().icon(icon).title(title).displayItems(displayItemsGenerator).build(), BuiltInRegistries.CREATIVE_MODE_TAB);
+	}
+
+	default CreativeModeTab registerCreativeTab(String name, Supplier<ItemStack> icon, Component title) {
+		return register(name, CreativeTabEvent.builder().icon(icon).title(title).build(), BuiltInRegistries.CREATIVE_MODE_TAB);
 	}
 
 	default <T extends Recipe<?>> RecipeType<T> registerRecipeType(final String name) {
