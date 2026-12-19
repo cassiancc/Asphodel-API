@@ -54,6 +54,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SuspiciousEffectHolder;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 //? if =1.20.1
@@ -233,6 +234,7 @@ public abstract class MultiversionedRecipeProvider implements DataProvider {
 	/**
 	 * Whether to attempt bridging Fabric resource conditions to NeoForge equivalents. Experimental, not all resource conditions are supported.
 	 */
+	@ApiStatus.Experimental
 	protected boolean bridgeNeoForgeResourceConditions() {
 		return false;
 	}

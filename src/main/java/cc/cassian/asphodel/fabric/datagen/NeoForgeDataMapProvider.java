@@ -1,4 +1,5 @@
 //? fabric {
+//~ if <26 'FabricPackOutput'->'FabricDataOutput' {
 package cc.cassian.asphodel.fabric.datagen;
 
 import java.util.HashMap;
@@ -16,7 +17,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.BlockTransformer;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -143,4 +143,5 @@ public abstract class NeoForgeDataMapProvider implements DataProvider {
 		return "Pyrite Data Maps";
 	}
 }
+//~}
 //?}

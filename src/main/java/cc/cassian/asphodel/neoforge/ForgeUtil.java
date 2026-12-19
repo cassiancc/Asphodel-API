@@ -21,10 +21,10 @@ public class ForgeUtil {
 	/// Returns the Forge event bus.
 	public static LoadingModList getLoadingModList() {
 		//? if >=26.4 {
-		return FMLLoader.getCurrent().getLoadingModList();
-		//?} else {
-		/^return LoadingModList.get();
-		^///?}
+		/^return FMLLoader.getCurrent().getLoadingModList();
+		^///?} else {
+		return LoadingModList.get();
+		//?}
 	}
 }
 *///?}

@@ -1,6 +1,7 @@
 ### Added
-- Block entity renderer registration methods.
-- Menu screen registration methods.
-- Creative tab registration methods.
-- Item tint source registration methods.
-- Recipe serializers can now be registered using the same API throughout 1.21-26.4.
+- Multiversioned recipe provider, allowing recipes to be generated with the same code throughout 1.21-26.4.
+- Default component modification event
+- Experimental Neoforge data map provider.
+
+### Removed
+- 1.20.1 support.

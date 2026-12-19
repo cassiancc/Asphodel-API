@@ -2,10 +2,14 @@ package cc.cassian.asphodel.events;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.ItemLike;
 
+import java.util.Collection;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 public class EventDispatcher {
 	private final String namespace;
@@ -20,5 +24,17 @@ public class EventDispatcher {
 
 	public void syncRecipes(Iterable<RecipeSerializer<?>> serializers, Iterable<RecipeType<?>> types) {
 		RecipeSyncEvent.syncRecipes(this.namespace, serializers, types);
+	}
+
+	public void modifyDefaultComponents(Predicate<Item> item, Consumer<DefaultComponentEvent.DefaultComponentAccess> access) {
+		DefaultComponentEvent.modify(this.namespace, item, access);
+	}
+
+	public void modifyDefaultComponents(Collection<Item> items, Consumer<DefaultComponentEvent.DefaultComponentAccess> access) {
+		DefaultComponentEvent.modify(this.namespace, items::contains, access);
+	}
+
+	public void modifyDefaultComponents(ItemLike item, Consumer<DefaultComponentEvent.DefaultComponentAccess> access) {
+		DefaultComponentEvent.modify(this.namespace, i-> item.asItem().equals(i), access);
 	}
 }
