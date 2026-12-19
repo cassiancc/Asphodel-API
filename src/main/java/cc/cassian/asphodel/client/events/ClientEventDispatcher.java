@@ -2,6 +2,7 @@ package cc.cassian.asphodel.client.events;
 
 import cc.cassian.asphodel.client.util.Overlay;
 //? if >26 {
+import cc.cassian.asphodel.util.CommonEventDispatcher;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
@@ -23,11 +24,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import java.util.function.Consumer;
 
 @SuppressWarnings("unused")
-public class ClientEventDispatcher {
-	private final String namespace;
+public class ClientEventDispatcher extends CommonEventDispatcher {
 
 	public ClientEventDispatcher(String namespace) {
-		this.namespace = namespace;
+		super(namespace);
+	}
+
+	public static ClientEventDispatcher create(String namespace) {
+		return new ClientEventDispatcher(namespace);
 	}
 
 	//? if >26 {
