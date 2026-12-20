@@ -6,6 +6,7 @@
 - Modded container components can now support Immersive Overlays directly by implementing `ItemContainer` on their component.
 - Resource pack registration event.
 - Tracked data registration event.
+- Common data attachment interface.
 
 ### Removed
 - 1.20.1 support.
