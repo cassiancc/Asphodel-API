@@ -1,8 +1,12 @@
 package cc.cassian.asphodel.util;
 
 import cc.cassian.asphodel.Platform;
+import cc.cassian.asphodel.events.ResourcePackEvent;
 import folk.sisby.kaleido.api.KaleidoConfig;
 import folk.sisby.kaleido.api.WrappedConfig;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackType;
 
 import static folk.sisby.kaleido.api.WrappedConfig.create;
 
@@ -23,5 +27,23 @@ public class CommonEventDispatcher {
 
 	public <T extends WrappedConfig> T createConfig(Class<T> configCreatorClass) {
 		return createConfig(namespace, configCreatorClass);
+	}
+
+	public void registerPack(Identifier id, ResourcePackEvent.ActivationType type) {
+		ResourcePackEvent.register(namespace, id, type, PackType.CLIENT_RESOURCES);
+		ResourcePackEvent.register(namespace, id, type, PackType.SERVER_DATA);
+	}
+
+	public void registerPack(Identifier id, Component name, ResourcePackEvent.ActivationType type) {
+		ResourcePackEvent.register(namespace, id, name, type, PackType.CLIENT_RESOURCES);
+		ResourcePackEvent.register(namespace, id, name, type, PackType.SERVER_DATA);
+	}
+
+	public void registerPack(Identifier id, ResourcePackEvent.ActivationType type, PackType dist) {
+		ResourcePackEvent.register(namespace, id, type, dist);
+	}
+
+	public void registerPack(Identifier id, Component name, ResourcePackEvent.ActivationType type, PackType dist) {
+		ResourcePackEvent.register(namespace, id, name, type, dist);
 	}
 }

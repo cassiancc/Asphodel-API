@@ -4,6 +4,8 @@
 - Experimental Neoforge data map provider.
 - Utils for creating config files with less code.
 - Modded container components can now support Immersive Overlays directly by implementing `ItemContainer` on their component.
+- Resource pack registration event.
+- Tracked data registration event.
 
 ### Removed
 - 1.20.1 support.

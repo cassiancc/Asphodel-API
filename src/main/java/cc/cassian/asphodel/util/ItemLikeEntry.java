@@ -11,13 +11,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.ApiStatus;
 
 /**
  * A pair of a block or item and its ID. Primary benefit over a direct value is for 26.2+ data generation, which requires the ID to be stored separately from the block.
  * @deprecated Blocks and items now have a helper method for their resource key.
  */
-@SuppressWarnings("DeprecatedIsStillUsed")
-@Deprecated
+@ApiStatus.Obsolete
 public record ItemLikeEntry<T extends ItemLike>(Identifier id, T value) implements ItemLike, Identifiable {
 
 	@Override

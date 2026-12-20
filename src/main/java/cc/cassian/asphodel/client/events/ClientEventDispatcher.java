@@ -1,6 +1,7 @@
 package cc.cassian.asphodel.client.events;
 
 import cc.cassian.asphodel.client.util.Overlay;
+import cc.cassian.asphodel.events.ResourcePackEvent;
 import cc.cassian.asphodel.util.CommonEventDispatcher;
 //? if >26 {
 import com.mojang.serialization.MapCodec;
@@ -13,7 +14,9 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -78,6 +81,14 @@ public class ClientEventDispatcher extends CommonEventDispatcher {
 
 	public void registerOverlay(Identifier id, Overlay overlay) {
 		HudEvents.registerOverlay(namespace, id, overlay);
+	}
+
+	public void registerResourcePack(Identifier id, ResourcePackEvent.ActivationType type) {
+		registerPack(id, type, PackType.CLIENT_RESOURCES);
+	}
+
+	public void registerResourcePack(Identifier id, Component name, ResourcePackEvent.ActivationType type) {
+		registerPack(id, name, type, PackType.CLIENT_RESOURCES);
 	}
 
 }

@@ -1,10 +1,15 @@
 package cc.cassian.asphodel.util;
 
+//? neoforge
+//import cc.cassian.asphodel.neoforge.ForgeUtil;
 import com.mojang.serialization.MapCodec;
 //? fabric {
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 //?}
 import cc.cassian.asphodel.events.CreativeTabEvent;
+//? fabric && >26 {
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityDataRegistry;
+//?}
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -15,6 +20,8 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 //?}
 //~ if >=26.2 'cc.cassian.asphodel.references'->'net.minecraft.references' {
+import net.minecraft.network.syncher.EntityDataSerializer;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.references.BlockItemId;
 //~}
 import net.minecraft.network.chat.Component;
@@ -37,6 +44,7 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
@@ -253,6 +261,17 @@ public interface CommonRegistry {
 
 	default CreativeModeTab registerCreativeTab(String name, Supplier<ItemStack> icon, Component title) {
 		return register(name, CreativeTabEvent.builder().icon(icon).title(title).build(), BuiltInRegistries.CREATIVE_MODE_TAB);
+	}
+
+	default <T> EntityDataSerializer<T> registerEntityDataSerializer(String name, EntityDataSerializer<T> serializer) {
+		//? fabric&& >26 {
+		FabricEntityDataRegistry.register(id(name), serializer);
+		return serializer;
+		//?} else if fabric{
+		/*EntityDataSerializers.registerSerializer(serializer);
+		return serializer;
+		*///?} else if neoforge
+		//return register(name, serializer, NeoForgeRegistries.ENTITY_DATA_SERIALIZERS);
 	}
 
 	default <T extends Recipe<?>> RecipeType<T> registerRecipeType(final String name) {
