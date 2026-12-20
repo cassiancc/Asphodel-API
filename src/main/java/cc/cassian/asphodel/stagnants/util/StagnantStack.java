@@ -26,7 +26,7 @@ import net.minecraft.world.level.material.Fluid;
 /*import net.neoforged.neoforge.fluids.CauldronFluidContent;
 import net.neoforged.neoforge.fluids.FluidStack;
 //? if >26
-import net.neoforged.neoforge.fluids.FluidStackTemplate;
+//import net.neoforged.neoforge.fluids.FluidStackTemplate;
 *///?}
 import org.jspecify.annotations.Nullable;
 
@@ -173,6 +173,18 @@ public final class StagnantStack implements DataComponentHolder, Identifiable {
 
 	public @Nullable ParticleOptions splashParticle() {
 		return stagnant.splashParticle(this);
+	}
+
+	public StagnantStack withCount(long droplets) {
+		return new StagnantStack(stagnant, droplets, patch);
+	}
+
+	public StagnantStack shrink(long droplets) {
+		return new StagnantStack(stagnant, this.droplets- droplets, patch);
+	}
+
+	public StagnantStack grow(long droplets) {
+		return new StagnantStack(stagnant, this.droplets + droplets, patch);
 	}
 
 	@Override
