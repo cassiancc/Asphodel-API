@@ -10,6 +10,7 @@ import net.minecraft.server.packs.PackType;
 
 import static folk.sisby.kaleido.api.WrappedConfig.create;
 
+/// Common event dispatchers are used to dispatch events that can exist on either side, including built-in packs, configs, etc.
 public class CommonEventDispatcher {
 	protected final String namespace;
 

@@ -17,6 +17,7 @@ import java.util.Collection;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
+/// Event dispatchers are used to dispatch events that can exist on the server side, including creative tabs, recipe sync, default components, datapacks, etc.
 public class EventDispatcher extends CommonEventDispatcher {
 
 	public EventDispatcher(String namespace) {

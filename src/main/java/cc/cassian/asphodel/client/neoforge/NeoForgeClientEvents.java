@@ -60,6 +60,7 @@ public class NeoForgeClientEvents {
 
 	@SubscribeEvent(priority = EventPriority.LOW)
 	public static void register(FMLClientSetupEvent event) {
+		AsphodelAPI.init();
 
 		// mcqoy's look better at the moment
 		if (Platform.INSTANCE.isModLoaded("mcqoy")) return;

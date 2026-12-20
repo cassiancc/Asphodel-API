@@ -12,7 +12,7 @@ import java.util.Arrays;
 import java.util.List;
 
 @SuppressWarnings("unused")
-public class TooltipWrapper {
+public final class TooltipWrapper {
 
 	/**
 	 * Store this outside of the method to make sure that it can be carried over to other calls of wrapTooltip.

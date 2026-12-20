@@ -26,7 +26,8 @@
     "requireAnnotations": true
   },
   "client": [
-    "AbstractWidgetMixin"
+    "AbstractWidgetMixin",
+    "ClientTooltipComponentMixin"
   ],
   "refmap": "asphodel_api.refmap.json"
 }

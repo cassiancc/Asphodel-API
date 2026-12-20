@@ -7,6 +7,10 @@
 - Resource pack registration event.
 - Tracked data registration event.
 - Common data attachment interface.
+- Additional item tooltip modification events.
+
+### Changed
+- Minimum NeoForge requirements are now set correctly.
 
 ### Removed
 - 1.20.1 support.
