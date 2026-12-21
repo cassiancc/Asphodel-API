@@ -82,7 +82,7 @@ public interface SyncedRecipeAccess {
 		return Optional.ofNullable(value);
 		*///?}
 		//?} else {
-		/*return level.getRecipeManager().byKey(id);
+		/*return level.getRecipeManager().byKey(id.asphodel$identifier());
 		 *///?}
 	}
 }

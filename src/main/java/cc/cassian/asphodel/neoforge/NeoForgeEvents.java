@@ -5,7 +5,6 @@ import cc.cassian.asphodel.AsphodelAPI;
 import cc.cassian.asphodel.Platform;
 import cc.cassian.asphodel.events.CommonRegisterEvent;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.crafting.RecipeMap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -20,7 +19,8 @@ import java.util.Optional;
 @EventBusSubscriber(modid = "asphodel_api")
 public class NeoForgeEvents {
 	public static final Logger LOGGER = LoggerFactory.getLogger("Asphodel API");
-	public static RecipeMap map = RecipeMap.EMPTY;
+	//? if >26
+	public static net.minecraft.world.item.crafting.RecipeMap map = net.minecraft.world.item.crafting.RecipeMap.EMPTY;
 
 	@SubscribeEvent
 	public static void register(RegisterEvent event) {

@@ -22,6 +22,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.loading.LoadingModList;
+//? if >26
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -86,10 +87,12 @@ public class NeoForgeClientEvents {
 		});
 	}
 
+	//? if >26 {
 	@SubscribeEvent(priority = EventPriority.LOW)
 	public static void receiveRecipes(RecipesReceivedEvent event) {
 		NeoForgeEvents.map = event.getRecipeMap();
 	}
+	//?}
 
 	private static @Nullable URI getUri(ModContainer container) {
 		return container.getModInfo().getModURL().map(url -> {
