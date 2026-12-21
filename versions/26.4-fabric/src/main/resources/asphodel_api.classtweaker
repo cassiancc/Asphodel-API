@@ -1,4 +1,5 @@
 classTweaker  v1  official
+transitive-inject-interface net/minecraft/world/level/Level cc/cassian/asphodel/util/SyncedRecipeAccess
 transitive-inject-interface net/minecraft/world/entity/Entity cc/cassian/asphodel/util/attachment/CommonAttachmentHolder
 transitive-inject-interface net/minecraft/world/entity/player/Inventory cc/cassian/asphodel/util/ItemContainer
 transitive-inject-interface net/minecraft/world/item/component/BundleContents cc/cassian/asphodel/util/ItemContainer

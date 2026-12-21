@@ -1,4 +1,7 @@
 {
+  "net/minecraft/world/level/Level": [
+    "cc/cassian/asphodel/util/SyncedRecipeAccess"
+  ],
   "net/minecraft/world/entity/Entity": [
     "cc/cassian/asphodel/util/attachment/CommonAttachmentHolder",
     "cc/cassian/asphodel/references/Identifiable"

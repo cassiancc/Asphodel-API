@@ -8,6 +8,7 @@
 - Tracked data registration event.
 - Common data attachment interface.
 - Additional item tooltip modification events.
+- Injected interface API for retrieving recipes from the level.
 
 ### Changed
 - Minimum NeoForge requirements are now set correctly.

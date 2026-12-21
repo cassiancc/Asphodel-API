@@ -15,6 +15,7 @@
     "InventoryMixin",
     "ItemContainerContentsMixin",
     "ItemMixin",
+    "LevelMixin",
     "ResourceKeyMixin",
     "SoundEventMixin",
     "TagKeyMixin"

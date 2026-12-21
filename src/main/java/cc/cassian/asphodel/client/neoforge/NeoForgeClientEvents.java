@@ -9,6 +9,7 @@ import cc.cassian.asphodel.client.config.SelectConfigScreen;
 import cc.cassian.asphodel.client.events.ClientRegisterEvent;
 import cc.cassian.asphodel.compat.ModCompat;
 import cc.cassian.asphodel.neoforge.ForgeUtil;
+import cc.cassian.asphodel.neoforge.NeoForgeEvents;
 import folk.sisby.kaleido.lib.quiltconfig.api.Config;
 import folk.sisby.kaleido.lib.quiltconfig.impl.util.ConfigsImpl;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +22,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.loading.LoadingModList;
+import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import org.jspecify.annotations.Nullable;
@@ -82,6 +84,11 @@ public class NeoForgeClientEvents {
 				});
 			}
 		});
+	}
+
+	@SubscribeEvent(priority = EventPriority.LOW)
+	public static void receiveRecipes(RecipesReceivedEvent event) {
+		NeoForgeEvents.map = event.getRecipeMap();
 	}
 
 	private static @Nullable URI getUri(ModContainer container) {
