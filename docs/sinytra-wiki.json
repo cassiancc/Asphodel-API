@@ -1,0 +1,9 @@
+{
+  "schema": "1",
+  "modid": "asphodel_api",
+  "id": "asphodel-api",
+  "platforms": {
+    "modrinth": "asphodel-api"
+  },
+  "owners": ["cassiancc"]
+}

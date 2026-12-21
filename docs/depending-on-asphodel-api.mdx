@@ -1,0 +1,34 @@
+# Depending on RRV
+
+**Note:** Asphodel API requires Fabric Loom 1.19 or above. For more information about updating Loom, see the [Fabric Documentation](https://docs.fabricmc.net/develop/porting/#build-script).
+
+## Adding the dependency
+```kts
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+              name = "Cassian's Maven"
+              url = uri("https://maven.cassian.cc")
+            }
+        }
+        filter {
+            includeGroupAndSubgroups("cc.cassian")
+            includeGroupAndSubgroups("folk.sisby")
+        }
+    }
+}
+
+dependencies {
+    // Fabric (1.21.1 and below)
+    modImplementation("cc.cassian.asphodel:asphodel-api-fabric:${asphodel_api_version}+${minecraft_version}")
+
+    // Fabric (26.1 and above)
+    implementation("cc.cassian.asphodel:asphodel-api-fabric:${asphodel_api_version}+${minecraft_version}")
+    
+    // NeoForge
+    implementation("cc.cassian.asphodel:asphodel-api-neoforge:${asphodel_api_version}+${minecraft_version}")
+}
+```
+
+Now that you have Asphodel API installed, you can move on to [Registration](registration).
