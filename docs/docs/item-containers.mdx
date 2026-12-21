@@ -1,0 +1,13 @@
+# Item Containers
+
+Mods commonly implement their own data components dictating how their inventory is handled, vanilla itself has two (Bundles and Containers). When adding containers of your own, consider implementing Asphodel API's common abstraction, `ItemContainer` on your data component. The implemented method, `ItemContainer#asphodel$itemCopies`, provides a stream of item stacks in the storage. These will not be modified, as data components are generally considered immutable, but will allow mods like Immersive Overlays or Immersive Minimaps to detect key items in the player's inventory, even when the item is inside a modded storage.
+
+```java
+public final class BundleContents implements ItemContainer {
+	@Override
+	public Stream<ItemStack> asphodel$itemCopies() {
+		return this.itemCopies();
+	}
+}
+
+```

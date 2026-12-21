@@ -6,16 +6,22 @@ Registering multi-loader content can be done simply through Asphodel API.
 
 Asphodel API provides equivalents to Fabric's `ModInitializer` and `ClientModInitializer` in `CommonRegisterEvent` and `ClientRegisterEvent`. These events are dispatched in Fabric's mod initializer and NeoForge's `RegisterEvent`. Add the following entries to your `fabric.mod.json` and `neoforge.mods.toml`.
 
+Fabric (`fabric.mod.json`)
+
 ```json
+{
   "entrypoints": {
     "asphodel_common": [
       "cc.cassian.asphodel.testmod.TestMod"
     ],
     "asphodel_client": [
-    "cc.cassian.asphodel.testmod.client.TestModClient"
+      "cc.cassian.asphodel.testmod.client.TestModClient"
     ]
   }
+}
 ```
+
+NeoForge (`neoforge.mods.toml`)
 
 ```toml
 [[mods]]

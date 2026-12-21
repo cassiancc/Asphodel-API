@@ -3,5 +3,6 @@
     "icon": "Download",
     "name": "Depending on Asphodel API"
   },
-  "registration": "Registration"
+  "registration.mdx": "Registration",
+  "item-containers.mdx": "Item Containers"
 }
