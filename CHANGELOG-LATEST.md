@@ -12,5 +12,8 @@
 ### Changed
 - Minimum NeoForge requirements are now set correctly.
 
+### Fixed
+- Crash on NeoForge when multiple mods add the same items to a creative tab.
+
 ### Removed
 - 1.20.1 support.
