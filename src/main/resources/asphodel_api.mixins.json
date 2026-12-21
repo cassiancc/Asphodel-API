@@ -10,7 +10,6 @@
     "EntityMixin",
     "EntityTypeMixin",
     "FluidMixin",
-    "HolderDirectMixin",
     "HolderMixin",
     "HolderReferenceMixin",
     "InventoryMixin",

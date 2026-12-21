@@ -13,8 +13,9 @@ Asphodel API does not contain any content on its own. It should only be installe
 - Code for detecting items in inventories (including inside containers and accessory mods), which powers [Immersive Overlays](<https://modrinth.com/project/immersive-overlays>) and [Immersive Minimaps](<https://modrinth.com/project/immersive-minimaps>).
   - Modded containers can implement `ItemContainer` on their data components for automatic support.
 - Registration utilities.
-  - Universal entrypoints for block/item registration.
-  - Alternatively, a lightweight deferred registration implementation for easily porting mods away from Forge.
+  - Universal entrypoints that can be used on both loaders. 
+  - Fabric-style static initialization implementation. 
+  - NeoForge-style deferred registration implementation.
   - Universal interface for retrieving an object's `Identifier`.
 - Multiversion and multiloader friendly APIs.
   - Multiversion-friendly block and item tag data generators.

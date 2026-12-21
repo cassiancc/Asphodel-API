@@ -10,7 +10,7 @@ public class FabricClientEvents implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		AsphodelAPI.init();
-		FabricLoader.getInstance().invokeEntrypoints("asphodel_client", ClientRegisterEvent.class, ClientRegisterEvent::onInitializeClient);
+		FabricLoader.getInstance().invokeEntrypoints(ClientRegisterEvent.ENTRYPOINT_ID, ClientRegisterEvent.class, ClientRegisterEvent::onInitializeClient);
 	}
 }
 //?}
