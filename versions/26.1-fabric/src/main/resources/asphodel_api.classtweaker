@@ -3,17 +3,21 @@ transitive-inject-interface net/minecraft/world/level/material/Fluid cc/cassian/
 transitive-inject-interface net/minecraft/world/item/Item cc/cassian/asphodel/stagnants/util/StagnantHolder
 transitive-inject-interface net/minecraft/world/item/ItemStack cc/cassian/asphodel/stagnants/util/StagnantHolder
 transitive-inject-interface  net/minecraft/world/entity/player/Inventory cc/cassian/asphodel/util/ItemContainer
+transitive-inject-interface net/minecraft/world/level/Level cc/cassian/asphodel/util/SyncedRecipeAccess
+transitive-inject-interface net/minecraft/world/entity/Entity cc/cassian/asphodel/util/attachment/CommonAttachmentHolder
+transitive-inject-interface net/minecraft/world/entity/player/Inventory cc/cassian/asphodel/util/ItemContainer
 transitive-inject-interface net/minecraft/world/item/component/BundleContents cc/cassian/asphodel/util/ItemContainer
 transitive-inject-interface net/minecraft/world/item/component/ItemContainerContents cc/cassian/asphodel/util/ItemContainer
 transitive-inject-interface net/minecraft/world/item/Item cc/cassian/asphodel/references/Identifiable
 transitive-inject-interface net/minecraft/world/level/block/Block cc/cassian/asphodel/references/Identifiable
 transitive-inject-interface net/minecraft/tags/TagKey cc/cassian/asphodel/references/Identifiable
+transitive-inject-interface net/minecraft/core/Holder cc/cassian/asphodel/references/Identifiable
 transitive-inject-interface net/minecraft/core/Holder$Reference cc/cassian/asphodel/references/Identifiable
-transitive-inject-interface net/minecraft/core/Holder$Direct cc/cassian/asphodel/references/Identifiable
 transitive-inject-interface net/minecraft/resources/ResourceKey cc/cassian/asphodel/references/Identifiable
 transitive-inject-interface net/minecraft/sounds/SoundEvent cc/cassian/asphodel/references/Identifiable
 transitive-inject-interface net/minecraft/world/entity/EntityType cc/cassian/asphodel/references/Identifiable
 transitive-inject-interface net/minecraft/world/level/material/Fluid cc/cassian/asphodel/references/Identifiable
+transitive-inject-interface net/minecraft/world/entity/Entity cc/cassian/asphodel/references/Identifiable
 transitive-accessible method net/minecraft/core/particles/SimpleParticleType <init> (Z)V
 transitive-accessible class net/minecraft/client/gui/Gui$HeartType
 accessible field net/minecraft/client/gui/components/ScrollableLayout container Lnet/minecraft/client/gui/components/ScrollableLayout$Container;

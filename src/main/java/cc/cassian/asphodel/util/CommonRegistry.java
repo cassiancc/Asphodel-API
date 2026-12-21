@@ -1,14 +1,30 @@
 package cc.cassian.asphodel.util;
 
+//? neoforge {
+/*import cc.cassian.asphodel.neoforge.ForgeUtil;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+*///?}
+import cc.cassian.asphodel.util.attachment.CommonAttachment;
+import cc.cassian.asphodel.events.CreativeTabEvent;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 //? fabric {
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 //?}
-import cc.cassian.asphodel.events.CreativeTabEvent;
+//? fabric && >26 {
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityDataRegistry;
+//?}
+//? if fabric && <26 {
+/*import net.minecraft.network.syncher.EntityDataSerializers;
+ *///?}
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.syncher.EntityDataSerializer;
 //? if >1.21 {
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -37,6 +53,7 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
@@ -193,6 +210,7 @@ public interface CommonRegistry {
 		return new ItemLikeEntry<>(id(name), registerItem(name, itemFactory, properties));
 	}
 
+	/// Registers an item.
 	default <B extends Item> B registerItem(String name, Function<Item.Properties, B> itemFactory, Item.Properties properties) {
 		B item = itemFactory.apply(properties
 				//? if >1.21.2
@@ -206,26 +224,32 @@ public interface CommonRegistry {
 		return new ItemLikeEntry<>(id(name), register(name, item, BuiltInRegistries.ITEM));
 	}
 
+	/// Registers an entity type.
 	default <T extends EntityType<?>> T registerEntity(String name, T entity) {
 		return register(name, entity, BuiltInRegistries.ENTITY_TYPE);
 	}
 
+	/// Registers a sound event.
 	default SoundEvent registerSoundEvent(String name, SoundEvent soundEvent) {
 		return register(name, soundEvent, BuiltInRegistries.SOUND_EVENT);
 	}
 
+	/// Registers a sound event.
 	default SoundEvent registerSoundEvent(String name) {
 		return registerSoundEvent(name, SoundEvent.createVariableRangeEvent(id(name)));
 	}
 
+	/// Registers a mob effect.
 	default Holder<MobEffect> registerMobEffect(String name, MobEffect effect) {
 		return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, id(name), effect);
 	}
 
+	/// Registers a recipe serializer, used to convert recipes to JSON and back.
 	default <B extends RecipeSerializer<?>> B registerRecipeSerializer(String name, B serializer) {
 		return register(name, serializer, BuiltInRegistries.RECIPE_SERIALIZER);
 	}
 
+	/// Registers a recipe serializer, used to convert recipes to JSON and back.
 	//? if >1.21 {
 	default <B extends Recipe<?>> RecipeSerializer<B> registerRecipeSerializer(String name, MapCodec<B> codec, StreamCodec<RegistryFriendlyByteBuf, B> streamCodec) {
 		//? if >26 {
@@ -247,14 +271,75 @@ public interface CommonRegistry {
 	}
 	//?}
 
+	/// Registers a creative tab with contents.
 	default CreativeModeTab registerCreativeTab(String name, Supplier<ItemStack> icon, Component title, CreativeModeTab.DisplayItemsGenerator displayItemsGenerator) {
 		return register(name, CreativeTabEvent.builder().icon(icon).title(title).displayItems(displayItemsGenerator).build(), BuiltInRegistries.CREATIVE_MODE_TAB);
 	}
 
+	/// Registers a creative tab without any contents.
 	default CreativeModeTab registerCreativeTab(String name, Supplier<ItemStack> icon, Component title) {
 		return register(name, CreativeTabEvent.builder().icon(icon).title(title).build(), BuiltInRegistries.CREATIVE_MODE_TAB);
 	}
 
+	/// Registers an entity data serializer, basic data attached to a single entity. For mobs you do not control, use a data attachment instead.
+	default <T> EntityDataSerializer<T> registerEntityDataSerializer(String name, EntityDataSerializer<T> serializer) {
+		//? fabric&& >26 {
+		FabricEntityDataRegistry.register(id(name), serializer);
+		return serializer;
+		//?} else if fabric{
+		/*EntityDataSerializers.registerSerializer(serializer);
+		return serializer;
+		*///?} else if neoforge
+		//return register(name, serializer, NeoForgeRegistries.ENTITY_DATA_SERIALIZERS);
+	}
+
+	/// Registers a data attachment, which can be used to safely set data on entities.
+	default <T> CommonAttachment<T> registerDataAttachment(String name, Supplier<T> defaultValue) {
+		return registerDataAttachment(name, null, null, defaultValue, false);
+	}
+
+	/// Registers a data attachment, which can be used to safely set data on entities.
+	default <T> CommonAttachment<T> registerDataAttachment(String name, Codec<T> codec, Supplier<T> defaultValue) {
+		return registerDataAttachment(name, codec, null, defaultValue, false);
+	}
+
+	/// Registers a data attachment, which can be used to safely set data on entities.
+	default <T> CommonAttachment<T> registerDataAttachment(String name, @Nullable Codec<T> codec, @Nullable StreamCodec<RegistryFriendlyByteBuf, T> streamCodec, Supplier<T> defaultValue) {
+		return registerDataAttachment(name, codec, streamCodec, defaultValue, false);
+	}
+
+	/// Registers a data attachment, which can be used to safely set data on entities.
+	//? if fabric && minecraft:1.21.1
+	//@SuppressWarnings("all")
+	default <T> CommonAttachment<T> registerDataAttachment(String name, @Nullable Codec<T> codec, @Nullable StreamCodec<RegistryFriendlyByteBuf, T> streamCodec, Supplier<T> defaultValue, boolean copyOnDeath) {
+		//? fabric {
+		var registeredAttachment = AttachmentRegistry.<T>create(id(name), builder -> {
+			if (codec != null) builder = builder.persistent(codec);
+			if (streamCodec != null) builder = builder.syncWith(streamCodec, AttachmentSyncPredicate.all());
+			if (copyOnDeath) builder = builder.copyOnDeath();
+			if (defaultValue != null) builder.initializer(defaultValue);
+		});
+		//?} else {
+		/*var attachment = AttachmentType.builder(defaultValue);
+		if (codec != null) {
+			//? if >26 {
+			attachment = attachment.serialize(codec.fieldOf(name));
+			//?} else {
+			/^attachment = attachment.serialize(codec);
+			^///?}
+		}
+		if (streamCodec != null) {
+			attachment = attachment.sync(streamCodec);
+		}
+		if (copyOnDeath) {
+			attachment = attachment.copyOnDeath();
+		}
+		var registeredAttachment = register(name, attachment.build(), NeoForgeRegistries.ATTACHMENT_TYPES);
+		*///?}
+		return new CommonAttachment<>(id(name), defaultValue, registeredAttachment);
+	}
+
+	/// Registers a recipe type.
 	default <T extends Recipe<?>> RecipeType<T> registerRecipeType(final String name) {
 		return Registry.register(BuiltInRegistries.RECIPE_TYPE, id(name), new RecipeType<T>() {
 			public String toString() {

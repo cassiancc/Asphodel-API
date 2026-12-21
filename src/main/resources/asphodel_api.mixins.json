@@ -7,13 +7,15 @@
     "BlockItemTagIdMixin",
     "BlockMixin",
     "BundleContentsMixin",
+    "EntityMixin",
     "EntityTypeMixin",
     "FluidMixin",
-    "HolderDirectMixin",
     "HolderMixin",
+    "HolderReferenceMixin",
     "InventoryMixin",
     "ItemContainerContentsMixin",
     "ItemMixin",
+    "LevelMixin",
     "ResourceKeyMixin",
     "SoundEventMixin",
     "TagKeyMixin"
@@ -25,7 +27,8 @@
     "requireAnnotations": true
   },
   "client": [
-    "AbstractWidgetMixin"
+    "AbstractWidgetMixin",
+    "ClientTooltipComponentMixin"
   ],
   "refmap": "asphodel_api.refmap.json"
 }

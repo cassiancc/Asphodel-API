@@ -21,6 +21,8 @@ import java.util.Optional;
 @EventBusSubscriber(modid = "asphodel_api")
 public class NeoForgeEvents {
 	public static final Logger LOGGER = LoggerFactory.getLogger("Asphodel API");
+	//? if >26
+	public static net.minecraft.world.item.crafting.RecipeMap map = net.minecraft.world.item.crafting.RecipeMap.EMPTY;
 
 	@SubscribeEvent
 	public static void register(RegisterEvent event) {

@@ -89,7 +89,7 @@ public final class CreativeTabEvent {
 		CreativeTabPlacements t = new CreativeTabPlacements();
 		tabPlacements.accept(t);
 		for (ItemStack addition : t.ADDITIONS) {
-			event.accept(addition);
+			accept(event, addition);
 		}
 		t.AFTER.forEach((existingEntry1, newEntry1) -> {
 			insertAfter(event, existingEntry1, newEntry1);
@@ -102,24 +102,34 @@ public final class CreativeTabEvent {
 	private static void insertBefore(BuildCreativeModeTabContentsEvent event, ItemStack beforeStack, List<ItemStack> items) {
 		if (event.getParentEntries().contains(beforeStack) && event.getSearchEntries().contains(beforeStack)) {
 			for (ItemStack item : items) {
-				event.insertBefore(beforeStack, item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+				if (!event.getParentEntries().contains(item)) {
+					event.insertBefore(beforeStack, item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+				}
 			}
 		} else {
 			for (ItemStack item : items) {
-				event.accept(item);
+				accept(event, item);
 			}
 		}
 	}
 
 	private static void insertAfter(BuildCreativeModeTabContentsEvent event, ItemStack afterStack, List<ItemStack> items) {
 		if (event.getParentEntries().contains(afterStack) && event.getSearchEntries().contains(afterStack)) {
-			for (ItemStack item : items) {
-				event.insertAfter(afterStack, item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+			for (ItemStack item : items.reversed()) {
+				if (!event.getParentEntries().contains(item)) {
+					event.insertAfter(afterStack, item, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+				}
 			}
 		} else {
-			for (ItemStack item : items) {
-				event.accept(item);
+			for (ItemStack item : items.reversed()) {
+				accept(event, item);
 			}
+		}
+	}
+
+	private static void accept(BuildCreativeModeTabContentsEvent event, ItemStack item) {
+		if (!event.getParentEntries().contains(item)) {
+			event.accept(item);
 		}
 	}
 

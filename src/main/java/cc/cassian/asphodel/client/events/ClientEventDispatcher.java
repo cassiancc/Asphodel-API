@@ -1,7 +1,9 @@
 package cc.cassian.asphodel.client.events;
 
 import cc.cassian.asphodel.client.util.Overlay;
+import cc.cassian.asphodel.events.ResourcePackEvent;
 import cc.cassian.asphodel.util.CommonEventDispatcher;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 //? if >26 {
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.color.item.ItemTintSource;
@@ -13,16 +15,22 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
+import java.util.function.Function;
 
+/// Client event dispatchers are used to dispatch clientside-only events, including tooltips, HUD overlays, resource packs, etc.
 @SuppressWarnings("unused")
 public class ClientEventDispatcher extends CommonEventDispatcher {
 
@@ -35,19 +43,37 @@ public class ClientEventDispatcher extends CommonEventDispatcher {
 	}
 
 	//? if >26 {
+	/// Register a range select item property.
 	public void registerRangeSelectItemProperty(Identifier id, MapCodec<? extends RangeSelectItemModelProperty> properties) {
 		ItemPropertyEvents.registerRangeSelectItemProperty(namespace, id, properties);
 	}
 
+	/// Register an item tint source type.
 	public void registerItemTintSourceType(Identifier id, MapCodec<? extends ItemTintSource> properties) {
 		ItemPropertyEvents.registerTintSourceType(namespace, id, properties);
 	}
 	//?}
 
+	/// Modify the item tooltip.
 	public void modifyItemTooltip(Consumer<ItemTooltipEvents.TooltipAccess> tooltip) {
 		ItemTooltipEvents.modifyItemTooltip(namespace, tooltip);
 	}
 
+	/// Registers a mapping of a [TooltipComponent] to a [ClientTooltipComponent].
+	/// On Fabric, return `null` if it is not your component.
+	/// On NeoForge, the class property is used.
+	public void registerClientTooltipComponent(Class<? extends TooltipComponent> tooltipClass, Function<TooltipComponent, @Nullable ClientTooltipComponent> tooltip) {
+		ItemTooltipEvents.registerClientTooltipComponent(namespace, tooltipClass, tooltip);
+	}
+
+	//? if >26 {
+	/// Register a tooltip component that implements [net.minecraft.world.item.component.TooltipProvider] so that it is rendered in the correct location.
+	public void registerComponentTooltipProvider(Consumer<ItemTooltipEvents.TooltipPlacements> tooltipPlacements) {
+		ItemTooltipEvents.registerComponentTooltipProvider(namespace, tooltipPlacements);
+	}
+	//?}
+
+	/// Register a key mapping.
 	public void registerKeyMapping(KeyMapping mapping) {
 		KeyMappingEvents.registerKeyMapping(namespace, mapping);
 	}
@@ -78,6 +104,14 @@ public class ClientEventDispatcher extends CommonEventDispatcher {
 
 	public void registerOverlay(Identifier id, Overlay overlay) {
 		HudEvents.registerOverlay(namespace, id, overlay);
+	}
+
+	public void registerResourcePack(Identifier id, ResourcePackEvent.ActivationType type) {
+		registerPack(id, type, PackType.CLIENT_RESOURCES);
+	}
+
+	public void registerResourcePack(Identifier id, Component name, ResourcePackEvent.ActivationType type) {
+		registerPack(id, name, type, PackType.CLIENT_RESOURCES);
 	}
 
 }

@@ -9,20 +9,20 @@ import org.spongepowered.asm.mixin.Shadow;
 
 import java.util.Optional;
 
-@Mixin(Holder.Reference.class)
-public abstract class HolderMixin implements Identifiable {
+@Mixin(Holder.class)
+public interface HolderMixin extends Identifiable {
 
 	@Shadow
 	public abstract Optional<ResourceKey<?>> unwrapKey();
 
 	@Override
-	public Identifier asphodel$identifier() {
+	default Identifier asphodel$identifier() {
 		//~ if >26 'location'->'identifier'
 		return unwrapKey().orElseThrow().identifier();
 	}
 
 	@Override
-	public ResourceKey<?> asphodel$key() {
+	default ResourceKey<?> asphodel$key() {
 		return unwrapKey().orElseThrow();
 	}
 }

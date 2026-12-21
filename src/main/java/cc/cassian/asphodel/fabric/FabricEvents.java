@@ -18,7 +18,7 @@ public class FabricEvents implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		FabricLoader.getInstance().invokeEntrypoints("asphodel_common", CommonRegisterEvent.class, CommonRegisterEvent::onInitialize);
+		FabricLoader.getInstance().invokeEntrypoints(CommonRegisterEvent.ENTRYPOINT_ID, CommonRegisterEvent.class, CommonRegisterEvent::onInitialize);
 		UseBlockCallback.EVENT.register((player, world, hand, blockHitResult) -> {
 			var state = world.getBlockState(blockHitResult.getBlockPos());
 			var item = player.getItemInHand(hand);
