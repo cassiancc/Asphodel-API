@@ -12,6 +12,7 @@
     "FluidMixin",
     "HolderDirectMixin",
     "HolderMixin",
+    "HolderReferenceMixin",
     "InventoryMixin",
     "ItemContainerContentsMixin",
     "ItemMixin",

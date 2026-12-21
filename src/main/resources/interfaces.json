@@ -21,10 +21,10 @@
   "net/minecraft/tags/TagKey": [
     "cc/cassian/asphodel/references/Identifiable"
   ],
-  "net/minecraft/core/Holder$Reference": [
+  "net/minecraft/core/Holder": [
     "cc/cassian/asphodel/references/Identifiable"
   ],
-  "net/minecraft/core/Holder$Direct": [
+  "net/minecraft/core/Holder$Reference": [
     "cc/cassian/asphodel/references/Identifiable"
   ],
   "net/minecraft/resources/ResourceKey":[

@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.Shadow;
 
 import java.util.Optional;
 
-@Mixin(Holder.Direct.class)
-public abstract class HolderDirectMixin implements Identifiable {
+@Mixin(Holder.Reference.class)
+public abstract class HolderReferenceMixin implements Identifiable {
 
 	@Shadow
 	public abstract Optional<ResourceKey<?>> unwrapKey();

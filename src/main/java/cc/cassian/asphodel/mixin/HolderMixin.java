@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Shadow;
 
 import java.util.Optional;
 
-@Mixin(Holder.Reference.class)
+@Mixin(Holder.class)
 public abstract class HolderMixin implements Identifiable {
 
 	@Shadow

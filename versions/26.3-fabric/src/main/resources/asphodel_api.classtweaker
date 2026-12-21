@@ -6,8 +6,8 @@ transitive-inject-interface net/minecraft/world/item/component/ItemContainerCont
 transitive-inject-interface net/minecraft/world/item/Item cc/cassian/asphodel/references/Identifiable
 transitive-inject-interface net/minecraft/world/level/block/Block cc/cassian/asphodel/references/Identifiable
 transitive-inject-interface net/minecraft/tags/TagKey cc/cassian/asphodel/references/Identifiable
+transitive-inject-interface net/minecraft/core/Holder cc/cassian/asphodel/references/Identifiable
 transitive-inject-interface net/minecraft/core/Holder$Reference cc/cassian/asphodel/references/Identifiable
-transitive-inject-interface net/minecraft/core/Holder$Direct cc/cassian/asphodel/references/Identifiable
 transitive-inject-interface net/minecraft/resources/ResourceKey cc/cassian/asphodel/references/Identifiable
 transitive-inject-interface net/minecraft/sounds/SoundEvent cc/cassian/asphodel/references/Identifiable
 transitive-inject-interface net/minecraft/tags/BlockItemTagId cc/cassian/asphodel/references/Identifiable
