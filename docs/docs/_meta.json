@@ -4,5 +4,6 @@
     "name": "Depending on Asphodel API"
   },
   "registration.mdx": "Registration",
-  "item-containers.mdx": "Item Containers"
+  "item-containers.mdx": "Item Containers",
+  "stagnants.mdx":"Stagnants"
 }
