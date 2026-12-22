@@ -1,0 +1,55 @@
+# Registration
+
+Registering multi-loader content can be done simply through Asphodel API.
+
+## Entrypoints
+
+Asphodel API provides equivalents to Fabric's `ModInitializer` and `ClientModInitializer` in `CommonRegisterEvent` and `ClientRegisterEvent`. These events are dispatched in Fabric's mod initializer and NeoForge's `RegisterEvent`. Add the following entries to your `fabric.mod.json` and `neoforge.mods.toml`.
+
+Fabric (`fabric.mod.json`)
+
+```json
+{
+  "entrypoints": {
+    "asphodel_common": [
+      "cc.cassian.asphodel.testmod.TestMod"
+    ],
+    "asphodel_client": [
+      "cc.cassian.asphodel.testmod.client.TestModClient"
+    ]
+  }
+}
+```
+
+NeoForge (`neoforge.mods.toml`)
+
+```toml
+[[mods]]
+modId="asphodel_test"
+version="${mod_version}"
+displayName="${mod_name}"
+description="${mod_description}"
+asphodel_common="cc.cassian.asphodel.testmod.TestMod"
+asphodel_client="cc.cassian.asphodel.testmod.client.TestModClient"
+```
+
+
+## Event Dispatchers
+In your mod initializer, you can then create a `EventDispatcher` or `ClientEventDispatcher`. The event dispatcher contains methods to invoke every event supported by Asphodel API, from recipe sync to tooltip modification.
+
+```java
+public static final CommonEventDispatcher EVENTS = new CommonEventDispatcher(MOD_ID);
+```
+
+### Configs
+
+Asphodel API bundles Kaleido Config, an implementation of [Quilt Config](https://github.com/QuiltMC/quilt-config). Asphodel API will automatically provide config screens for mods that use Kaleido Config. Event Dispatchers also have helper methods that can assume mod name and config path.
+
+```java
+public static final ModConfig CONFIG = EVENTS.createConfig(ModConfig.class);
+```
+
+## Registration
+Similarly, block and item registration makes use of a `CommonRegistry`, which can be created from a common event dispatcher. From there, just use static initialization to register your entries, same as you would on Fabric.
+
+Alternatively, a deferred registry implementation is present, which can be created and used in the same way that NeoForge's functions.
