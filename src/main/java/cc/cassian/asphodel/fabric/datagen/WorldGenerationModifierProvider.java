@@ -14,16 +14,21 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
+//? if >=26.3 {
 import net.minecraft.core.registries.codec.RegistryCodecs;
+import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.util.valueproviders.UniformInt;
+//?}
 import net.minecraft.data.*;
 import net.minecraft.resources.Identifier;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
+//? if >26 {
 import net.minecraft.util.random.Weighted;
-import net.minecraft.util.valueproviders.ConstantInt;
-import net.minecraft.util.valueproviders.UniformInt;
+//?}
+
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
@@ -129,6 +134,7 @@ public abstract class WorldGenerationModifierProvider implements DataProvider {
 	}
 
 	protected static <T extends Registry<E>, E> JsonElement encode(ResourceKey<T> key, HolderSet<E> biomes, HolderLookup.Provider registries) {
+		//~ if >=26.3 'homogeneousList'->'holderSet'
 		return encode(RegistryCodecs.holderSet(key), biomes, registries);
 	}
 
@@ -173,7 +179,7 @@ public abstract class WorldGenerationModifierProvider implements DataProvider {
 											GenerationStep.Decoration step) implements BiomeModifier {
 		public String getType(Loader loader) {
 			return switch (loader) {
-				case FABRIC, NEOFORGE -> loader.id( "add_features");
+				case FABRIC, NEOFORGE -> loader.id("add_features");
 				case LITHOSTITCHED -> "lithostitched:add_features";
 			};
 		}
@@ -193,7 +199,7 @@ public abstract class WorldGenerationModifierProvider implements DataProvider {
 											   List<GenerationStep.Decoration> steps) implements BiomeModifier {
 		public String getType(Loader loader) {
 			return switch (loader) {
-				case FABRIC, NEOFORGE -> loader.id( "remove_features");
+				case FABRIC, NEOFORGE -> loader.id("remove_features");
 				case LITHOSTITCHED -> "lithostitched:remove_features";
 			};
 		}
@@ -214,7 +220,7 @@ public abstract class WorldGenerationModifierProvider implements DataProvider {
 
 		public String getType(Loader loader) {
 			return switch (loader) {
-				case FABRIC, NEOFORGE -> loader.id( "add_spawns");
+				case FABRIC, NEOFORGE -> loader.id("add_spawns");
 				case LITHOSTITCHED -> "lithostitched:add_biome_spawns";
 			};
 		}
@@ -233,7 +239,7 @@ public abstract class WorldGenerationModifierProvider implements DataProvider {
 											 HolderSet<EntityType<?>> entityTypes) implements BiomeModifier {
 		public String getType(Loader loader) {
 			return switch (loader) {
-				case FABRIC, NEOFORGE -> loader.id( "remove_features");
+				case FABRIC, NEOFORGE -> loader.id("remove_features");
 				case LITHOSTITCHED -> "lithostitched:remove_biome_spawns";
 			};
 		}
@@ -259,15 +265,34 @@ public abstract class WorldGenerationModifierProvider implements DataProvider {
 //	}
 
 	protected record WeightedSpawner(MobSpawnSettings.SpawnerData spawnerData, int weight) {
+		//? if =1.21.1 {
+		/*public WeightedSpawner(MobSpawnSettings.SpawnerData spawnerData) {
+			this(spawnerData, spawnerData.getWeight().asInt());
+		}
+		*///?}
+
 		public WeightedSpawner(EntityType<?> entityType, int minCount, int maxCount, int weight) {
+			//? if >=26.3 {
 			this(new MobSpawnSettings.SpawnerData(entityType, UniformInt.of(minCount, maxCount)), weight);
+			//?} else if >26 {
+			/*this(new MobSpawnSettings.SpawnerData(entityType, minCount, maxCount), weight);
+			*///?} else {
+			/*this(new MobSpawnSettings.SpawnerData(entityType, weight, minCount, maxCount), weight);
+			*///?}
 		}
 
 		public WeightedSpawner(EntityType<?> entityType, int count, int weight) {
+			//? if >=26.3 {
 			this(new MobSpawnSettings.SpawnerData(entityType, ConstantInt.of(count)), weight);
+			//?} else if >26 {
+			/*this(new MobSpawnSettings.SpawnerData(entityType, count, count), weight);
+			*///?} else {
+			/*this(new MobSpawnSettings.SpawnerData(entityType, weight, count, count), weight);
+			*///?}
 		}
 
 		public JsonElement encode(BiomeModifier.Loader loader, HolderLookup.Provider registries) {
+			//? if >26 {
 			if (loader.equals(BiomeModifier.Loader.FABRIC)) {
 				Weighted<MobSpawnSettings.SpawnerData> weighted = new Weighted<>(spawnerData, weight);
 				return WorldGenerationModifierProvider.encode(Weighted.codec(MobSpawnSettings.SpawnerData.CODEC), weighted, registries);
@@ -277,6 +302,9 @@ public abstract class WorldGenerationModifierProvider implements DataProvider {
 				object.addProperty("weight", weight);
 				return object;
 			}
+			//?} else {
+			/*return WorldGenerationModifierProvider.encode(MobSpawnSettings.SpawnerData.CODEC, spawnerData, registries);
+			*///?}
 		}
 
 		private static JsonArray encodeList(List<WeightedSpawner> spawners, BiomeModifier.Loader loader, HolderLookup.Provider registries) {
@@ -288,6 +316,7 @@ public abstract class WorldGenerationModifierProvider implements DataProvider {
 		}
 	}
 
+	//? if >26 {
 	private HolderSet.Direct<Biome> getBiomes(List<ResourceKey<Biome>> biomes) {
 		return HolderSet.direct(biomes.stream().map(registryLookup::getOrThrow).toList());
 	}
@@ -315,6 +344,35 @@ public abstract class WorldGenerationModifierProvider implements DataProvider {
 	public <T> HolderSet<T> getHolderSet(List<ResourceKey<T>> keys) {
 		return HolderSet.direct(keys.stream().map(registryLookup::getOrThrow).toList());
 	}
+	//?} else {
+	/*private HolderSet.Direct<Biome> getBiomes(List<ResourceKey<Biome>> biomes) {
+		return HolderSet.direct(biomes.stream().map(key->registryLookup.lookupOrThrow(key.registryKey()).getOrThrow(key)).toList());
+	}
+
+	private HolderSet.Direct<Biome> getBiomes(ResourceKey<Biome> biomes) {
+		return HolderSet.direct(registryLookup.lookupOrThrow(biomes.registryKey()).getOrThrow(biomes));
+	}
+
+	private HolderSet.Named<Biome> getBiomes(TagKey<Biome> biomes) {
+		return registryLookup.lookupOrThrow(biomes.registry()).getOrThrow(biomes);
+	}
+
+	public <T> Holder<T> getOrThrow(ResourceKey<T> key) {
+		return registryLookup.lookupOrThrow(key.registryKey()).getOrThrow(key);
+	}
+
+	public <T> HolderSet<T> getHolderSet(ResourceKey<T> key) {
+		return HolderSet.direct(registryLookup.lookupOrThrow(key.registryKey()).getOrThrow(key));
+	}
+
+	public <T> HolderSet.Named<T> getHolderSet(TagKey<T> key) {
+		return registryLookup.lookupOrThrow(key.registry()).getOrThrow(key);
+	}
+
+	public <T> HolderSet<T> getHolderSet(List<ResourceKey<T>> keys) {
+		return HolderSet.direct(keys.stream().map(key->registryLookup.lookupOrThrow(key.registryKey()).getOrThrow(key)).toList());
+	}
+	*///?}
 }
 //~}
 //?}

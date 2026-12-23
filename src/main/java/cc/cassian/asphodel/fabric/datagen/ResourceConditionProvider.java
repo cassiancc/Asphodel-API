@@ -1,3 +1,4 @@
+//? fabric {
 package cc.cassian.asphodel.fabric.datagen;
 
 import cc.cassian.asphodel.AsphodelAPI;
@@ -7,10 +8,7 @@ import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import net.fabricmc.fabric.impl.resource.conditions.conditions.AllModsLoadedResourceCondition;
-import net.fabricmc.fabric.impl.resource.conditions.conditions.AnyModsLoadedResourceCondition;
-import net.fabricmc.fabric.impl.resource.conditions.conditions.FalseResourceCondition;
-import net.fabricmc.fabric.impl.resource.conditions.conditions.TrueResourceCondition;
+import net.fabricmc.fabric.impl.resource.conditions.conditions.*;
 import net.minecraft.core.HolderLookup;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -77,3 +75,4 @@ public interface ResourceConditionProvider {
 		return false;
 	}
 }
+//?}
