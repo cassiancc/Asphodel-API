@@ -61,7 +61,7 @@ import org.jspecify.annotations.Nullable;
 //import static net.minecraft.data.recipes.RecipeProvider.has;
 import static net.minecraft.data.recipes.RecipeProvider.insideOf;
 
-public abstract class MultiversionedRecipeProvider implements DataProvider {
+public abstract class MultiversionedRecipeProvider implements DataProvider, ResourceConditionProvider {
 	//? if >1.21 {
 	protected final RecipeOutput output;
 	//?} else {
@@ -180,62 +180,18 @@ public abstract class MultiversionedRecipeProvider implements DataProvider {
 	}
 
 	private JsonElement addResourceConditions(Recipe<?> dataObject, ResourceCondition[] conditions) {
-		return addResourceConditions(encode(dataObject).getAsJsonObject(), conditions);
+		return addResourceConditions(encode(dataObject).getAsJsonObject(), registryLookup, conditions);
 	}
 
 	private JsonElement addResourceConditions(AdvancementHolder dataObject, ResourceCondition[] conditions) {
-		return addResourceConditions(encode(dataObject).getAsJsonObject(), conditions);
-	}
-
-	private JsonElement addResourceConditions(JsonObject dataObject, ResourceCondition[] conditions) {
-		addFabricResourceConditions(dataObject, conditions);
-		if (bridgeNeoForgeResourceConditions()) {
-			addNeoForgeResourceConditions(dataObject, conditions);
-		}
-		return dataObject;
-	}
-
-	private void addFabricResourceConditions(JsonObject dataObject, ResourceCondition[] conditions) {
-		var array = new JsonArray();
-		for (ResourceCondition condition : conditions) {
-			array.add(encode(condition));
-		}
-		dataObject.add("fabric:load_conditions", array);
-	}
-
-	private void addNeoForgeResourceConditions(JsonObject dataObject, ResourceCondition[] conditions) {
-		var array = new JsonArray();
-		for (ResourceCondition condition : conditions) {
-			if (condition instanceof AllModsLoadedResourceCondition(List<String> modIds)) {
-				var object = new JsonObject();
-				object.addProperty("type","neoforge:mod_loaded");
-				object.addProperty("modid",modIds.getFirst());
-			} else if (condition instanceof AnyModsLoadedResourceCondition(List<String> modIds)) {
-				var object = new JsonObject();
-				object.addProperty("type","neoforge:mod_loaded");
-				object.addProperty("modid",modIds.getFirst());
-			} else if (condition instanceof TrueResourceCondition) {
-				var object = new JsonObject();
-				//~ if >26 'true'->'always' {
-				object.addProperty("type","neoforge:always");
-				//~}
-			} else if (condition instanceof FalseResourceCondition) {
-				var object = new JsonObject();
-				//~ if >26 'false'->'never' {
-				object.addProperty("type","neoforge:never");
-				//~}
-			} else {
-				AsphodelAPI.LOGGER.info("Unaware of NeoForge equivalent to Fabric resource condition: {}", dataObject);
-			}
-		}
-		dataObject.add("neoforge:conditions", array);
+		return addResourceConditions(encode(dataObject).getAsJsonObject(), registryLookup, conditions);
 	}
 
 	/**
 	 * Whether to attempt bridging Fabric resource conditions to NeoForge equivalents. Experimental, not all resource conditions are supported.
 	 */
 	@ApiStatus.Experimental
-	protected boolean bridgeNeoForgeResourceConditions() {
+	public boolean bridgeNeoForgeResourceConditions() {
 		return false;
 	}
 
@@ -742,14 +698,6 @@ public abstract class MultiversionedRecipeProvider implements DataProvider {
 		RecipeSerializer<A> serializer = (RecipeSerializer<A>) recipe.getSerializer();
 		var ops = registryLookup.createSerializationContext(JsonOps.INSTANCE);
 		return serializer.codec().codec().encodeStart(ops, recipe).getOrThrow();
-	}
-
-	private <T extends ResourceCondition> JsonElement encode(T resourceCondition) {
-		ResourceConditionType<? super T> type = (ResourceConditionType<? super T>) resourceCondition.getType();
-		var ops = registryLookup.createSerializationContext(JsonOps.INSTANCE);
-		JsonObject object = type.codec().codec().encodeStart(ops, resourceCondition).getOrThrow().getAsJsonObject();
-		object.addProperty("condition", type.id().toString());
-		return object;
 	}
 
 	private JsonElement encode(AdvancementHolder advancement) {

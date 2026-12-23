@@ -1,0 +1,11 @@
+{
+  "type": "fabric:add_spawns",
+  "biomes": "minecraft:badlands",
+  "spawners": [
+    {
+      "type": "minecraft:pig",
+      "count": 1,
+      "weight": 10
+    }
+  ]
+}

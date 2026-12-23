@@ -9,6 +9,7 @@ public class TestDataGenerator implements DataGeneratorEntrypoint {
 	public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
 		var pack = fabricDataGenerator.createPack();
 		pack.addProvider(TestRecipeProvider::new);
+		pack.addProvider(TestWorldgenProvider::new);
 	}
 }
 //?}

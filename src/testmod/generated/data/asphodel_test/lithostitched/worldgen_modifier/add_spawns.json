@@ -1,0 +1,13 @@
+{
+  "type": "lithostitched:add_biome_spawns",
+  "biomes": "minecraft:badlands",
+  "spawners": [
+    {
+      "count": {
+        "type": "minecraft:pig",
+        "count": 1
+      },
+      "weight": 10
+    }
+  ]
+}
