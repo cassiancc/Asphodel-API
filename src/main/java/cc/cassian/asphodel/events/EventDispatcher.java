@@ -7,6 +7,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -30,6 +33,10 @@ public class EventDispatcher extends CommonEventDispatcher {
 
 	public void modifyCreativeTabs(ResourceKey<CreativeModeTab> tab, Consumer<CreativeTabEvent.CreativeTabPlacements> tabPlacements) {
 		CreativeTabEvent.modifyEntries(this.namespace, tab, tabPlacements);
+	}
+
+	public void registerAttributeSupplier(EntityType<? extends LivingEntity> type, AttributeSupplier container) {
+		EntityEvent.registerAttributeSupplier(this.namespace, type, container);
 	}
 
 	public void syncRecipes(Iterable<RecipeSerializer<?>> serializers, Iterable<RecipeType<?>> types) {

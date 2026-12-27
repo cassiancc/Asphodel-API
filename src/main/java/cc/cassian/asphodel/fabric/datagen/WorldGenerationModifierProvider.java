@@ -264,7 +264,7 @@ public abstract class WorldGenerationModifierProvider implements DataProvider {
 //		//TODO
 //	}
 
-	protected record WeightedSpawner(MobSpawnSettings.SpawnerData spawnerData, int weight) {
+	public record WeightedSpawner(MobSpawnSettings.SpawnerData spawnerData, int weight) {
 		//? if =1.21.1 {
 		/*public WeightedSpawner(MobSpawnSettings.SpawnerData spawnerData) {
 			this(spawnerData, spawnerData.getWeight().asInt());
