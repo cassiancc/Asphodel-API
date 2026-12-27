@@ -34,8 +34,9 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import org.jetbrains.annotations.ApiStatus;
 
-
+@ApiStatus.Experimental
 public abstract class WorldGenerationModifierProvider implements DataProvider {
 	private final FabricPackOutput packOutput;
 	private final Map<Identifier, BiomeModifier> MODIFIERS = new HashMap<>();
@@ -112,6 +113,7 @@ public abstract class WorldGenerationModifierProvider implements DataProvider {
 	 * Enable generation of Lithostitched's biome modifier format.
 	 * Note: Lithostitched is a third party API. It must be installed separately.
 	 */
+	@Deprecated
 	protected void enableLithostitched() {
 		ENABLED_LOADERS.add(BiomeModifier.Loader.LITHOSTITCHED);
 	}

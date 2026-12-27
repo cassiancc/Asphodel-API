@@ -4,3 +4,4 @@
   - Removing spawns.
   - Adding features.
   - Removing features.
+- Default attribute event.
