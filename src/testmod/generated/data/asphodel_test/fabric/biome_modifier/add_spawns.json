@@ -3,7 +3,7 @@
   "biomes": "minecraft:badlands",
   "spawners": [
     {
-      "type": "minecraft:pig",
+      "type": "minecraft:cow",
       "count": 1,
       "weight": 10
     }

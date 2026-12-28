@@ -1,5 +1,0 @@
-{
-  "type": "fabric:remove_spawns",
-  "biomes": "minecraft:badlands",
-  "entity_types": "minecraft:pig"
-}

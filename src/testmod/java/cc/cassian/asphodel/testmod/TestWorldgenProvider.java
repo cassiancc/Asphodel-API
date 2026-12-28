@@ -25,7 +25,7 @@ public class TestWorldgenProvider extends WorldGenerationModifierProvider {
 		enableFabric();
 		enableNeoForge();
 		enableLithostitched();
-//		addSpawns("add_spawns", getHolderSet(Biomes.BADLANDS), List.of(new WeightedSpawner(EntityTypes.PIG, 1, 10)));
+//		addSpawns("add_spawns", getHolderSet(Biomes.BADLANDS), List.of(new WeightedSpawner(EntityTypes.COW, 1, 10)));
 //		removeSpawns("remove_spawns", getHolderSet(Biomes.BADLANDS), getHolderSet(EntityTypeIds.PIG));
 	}
 }

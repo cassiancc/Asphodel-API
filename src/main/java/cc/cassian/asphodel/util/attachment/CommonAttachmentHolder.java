@@ -15,6 +15,11 @@ public interface CommonAttachmentHolder {
 		return null;
 	}
 
+	@Nullable
+	default <T> T asphodel$removeData(CommonAttachment<T> attachment) {
+		return null;
+	}
+
 	default <T> Optional<T> asphodel$getOptionalData(CommonAttachment<T> attachment) {
 		return Optional.ofNullable(this.asphodel$getData(attachment));
 	}

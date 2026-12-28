@@ -1,5 +1,0 @@
-{
-  "type": "lithostitched:remove_biome_spawns",
-  "biomes": "minecraft:badlands",
-  "mobs": "minecraft:pig"
-}

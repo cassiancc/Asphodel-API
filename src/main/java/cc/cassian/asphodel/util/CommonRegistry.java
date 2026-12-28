@@ -2,13 +2,17 @@ package cc.cassian.asphodel.util;
 
 //? neoforge {
 /*import cc.cassian.asphodel.neoforge.ForgeUtil;
+import cc.cassian.asphodel.util.attachment.CommonAttachmentHolder;
+import net.neoforged.neoforge.attachment.AttachmentHolder;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 *///?}
 import cc.cassian.asphodel.util.attachment.CommonAttachment;
 import cc.cassian.asphodel.events.CreativeTabEvent;
+import cc.cassian.asphodel.util.attachment.CommonAttachmentHolder;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import io.netty.buffer.ByteBuf;
 //? fabric {
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
@@ -55,6 +59,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Set;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 import java.util.function.Supplier;
@@ -72,11 +77,15 @@ public interface CommonRegistry {
 		return new BlockItemId(CommonUtils.blockKey(namespace(), name), CommonUtils.itemKey(namespace(), name));
 	}
 
-	//? fabric && >1.21.2 {
+	//? if (fabric && >26.4) {
+	/*default <T extends BlockEntity> BlockEntityType<T> registerBlockEntity(String name, BlockEntityType.BlockEntitySupplier<T> value, Block... block) {
+		return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id(name), new BlockEntityType<>(value, Set.of(block)));
+	}
+	*///?} else if fabric && >1.21.2 {
 	default <T extends BlockEntity> BlockEntityType<T> registerBlockEntity(String name, FabricBlockEntityTypeBuilder.Factory<T> value, Block... block) {
 		return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id(name), FabricBlockEntityTypeBuilder.create(value, block).build());
 	}
-	//?} else if neoforge && >1.21.2 {
+	//?} else if (neoforge && >1.21.2){
 	/*default <T extends BlockEntity> BlockEntityType<T> registerBlockEntity(String name, BlockEntityType.BlockEntitySupplier<T> value, Block... block) {
 		return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id(name), new BlockEntityType<>(value, block));
 	}
@@ -304,18 +313,23 @@ public interface CommonRegistry {
 	}
 
 	/// Registers a data attachment, which can be used to safely set data on entities.
-	default <T> CommonAttachment<T> registerDataAttachment(String name, @Nullable Codec<T> codec, @Nullable StreamCodec<RegistryFriendlyByteBuf, T> streamCodec, Supplier<T> defaultValue) {
+	default <T> CommonAttachment<T> registerDataAttachment(String name, @Nullable Codec<T> codec, @Nullable StreamCodec<ByteBuf, T> streamCodec, Supplier<T> defaultValue) {
 		return registerDataAttachment(name, codec, streamCodec, defaultValue, false);
+	}
+
+	/// Registers a data attachment, which can be used to safely set data on entities.
+	default <T> CommonAttachment<T> registerDataAttachment(String name, @Nullable Codec<T> codec, @Nullable StreamCodec<ByteBuf, T> streamCodec, Supplier<T> defaultValue, boolean copyOnDeath) {
+		return registerDataAttachment(name, codec, streamCodec, defaultValue, copyOnDeath, CommonAttachment.CommonPredicate.all());
 	}
 
 	/// Registers a data attachment, which can be used to safely set data on entities.
 	//? if fabric && minecraft:1.21.1
 	//@SuppressWarnings("all")
-	default <T> CommonAttachment<T> registerDataAttachment(String name, @Nullable Codec<T> codec, @Nullable StreamCodec<RegistryFriendlyByteBuf, T> streamCodec, Supplier<T> defaultValue, boolean copyOnDeath) {
+	default <T> CommonAttachment<T> registerDataAttachment(String name, @Nullable Codec<T> codec, @Nullable StreamCodec<ByteBuf, T> streamCodec, Supplier<T> defaultValue, boolean copyOnDeath, CommonAttachment.CommonPredicate syncToOthers) {
 		//? fabric {
 		var registeredAttachment = AttachmentRegistry.<T>create(id(name), builder -> {
 			if (codec != null) builder = builder.persistent(codec);
-			if (streamCodec != null) builder = builder.syncWith(streamCodec, AttachmentSyncPredicate.all());
+			if (streamCodec != null) builder = builder.syncWith(streamCodec, (target, player)->syncToOthers.test((CommonAttachmentHolder) target, player));
 			if (copyOnDeath) builder = builder.copyOnDeath();
 			if (defaultValue != null) builder.initializer(defaultValue);
 		});
@@ -329,7 +343,7 @@ public interface CommonRegistry {
 			^///?}
 		}
 		if (streamCodec != null) {
-			attachment = attachment.sync(streamCodec);
+			attachment = attachment.sync((holder, player)->syncToOthers.test((CommonAttachmentHolder) holder, player), streamCodec);
 		}
 		if (copyOnDeath) {
 			attachment = attachment.copyOnDeath();

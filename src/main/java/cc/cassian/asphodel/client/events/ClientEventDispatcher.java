@@ -59,6 +59,16 @@ public class ClientEventDispatcher extends CommonEventDispatcher {
 		ItemTooltipEvents.modifyItemTooltip(namespace, tooltip);
 	}
 
+	/// Run code when the client ticks
+	public void startClientTick(LocalTickEvent.MinecraftProvider runnable) {
+		LocalTickEvent.startClientTick(namespace, runnable);
+	}
+
+	/// Run code when the level ticks
+	public void endClientTick(LocalTickEvent.MinecraftProvider runnable) {
+		LocalTickEvent.startClientTick(namespace, runnable);
+	}
+
 	/// Registers a mapping of a [TooltipComponent] to a [ClientTooltipComponent].
 	/// On Fabric, return `null` if it is not your component.
 	/// On NeoForge, the class property is used.
