@@ -17,9 +17,9 @@ import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 /*import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 //? if >26 {
-/^import net.neoforged.neoforge.common.tooltip.TooltipAppender;
+import net.neoforged.neoforge.common.tooltip.TooltipAppender;
 import net.neoforged.neoforge.event.RegisterTooltipAppendersEvent;
-^///?}
+//?}
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import cc.cassian.asphodel.neoforge.ForgeUtil;
 *///?}

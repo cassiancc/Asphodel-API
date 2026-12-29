@@ -21,7 +21,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "minecraft:stone"
+        "recipes": "minecraft:test"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -34,7 +34,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:stone"
+      "minecraft:test"
     ]
   }
 }

@@ -341,10 +341,10 @@ public interface CommonRegistry {
 		/*var attachment = AttachmentType.builder(defaultValue);
 		if (codec != null) {
 			//? if >26 {
-			/^attachment = attachment.serialize(codec.fieldOf(name));
-			^///?} else {
-			attachment = attachment.serialize(codec);
-			//?}
+			attachment = attachment.serialize(codec.fieldOf(name));
+			//?} else {
+			/^attachment = attachment.serialize(codec);
+			^///?}
 		}
 		if (streamCodec != null) {
 			attachment = attachment.sync((holder, player)->syncToOthers.test((CommonAttachmentHolder) holder, player), streamCodec);

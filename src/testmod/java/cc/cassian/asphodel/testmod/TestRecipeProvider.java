@@ -24,7 +24,7 @@ public class TestRecipeProvider extends MultiversionedRecipeProvider {
 		shapeless(RecipeCategory.MISC, Items.STONE)
 				.requires(Items.COBBLESTONE)
 				.unlockedBy(getHasName(Items.COBBLESTONE), has(Items.COBBLESTONE))
-				.save(withConditions(output, ResourceConditions.allModsLoaded("pyrite_2")));
+				.save(withConditions(output, ResourceConditions.allModsLoaded("pyrite_2")), "test");
 	}
 }
 //~}

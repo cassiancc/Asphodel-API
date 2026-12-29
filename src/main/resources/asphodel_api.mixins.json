@@ -16,6 +16,7 @@
     "ItemContainerContentsMixin",
     "ItemMixin",
     "LevelMixin",
+    "RecipeUnlockAdvancementBuilderMixin",
     "ResourceKeyMixin",
     "SoundEventMixin",
     "TagKeyMixin"

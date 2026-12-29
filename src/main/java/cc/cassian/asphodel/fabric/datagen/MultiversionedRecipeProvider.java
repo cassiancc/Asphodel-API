@@ -7,16 +7,14 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.stream.Stream;
 
-import cc.cassian.asphodel.AsphodelAPI;
 import cc.cassian.asphodel.util.CommonUtils;
 import com.google.common.base.Preconditions;
-import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
-import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import net.fabricmc.fabric.impl.resource.conditions.conditions.*;
+//? if <26.3
+//import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.advancements.Advancement;
 //? if >=26.2 {
 import net.minecraft.advancements.predicates.*;
@@ -30,7 +28,6 @@ import net.minecraft.advancements.critereon.*;
 *///?}
 import net.minecraft.core.*;
 //? if >1.21 {
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.advancements.AdvancementHolder;
@@ -62,11 +59,7 @@ import org.jspecify.annotations.Nullable;
 import static net.minecraft.data.recipes.RecipeProvider.insideOf;
 
 public abstract class MultiversionedRecipeProvider implements DataProvider, ResourceConditionProvider {
-	//? if >1.21 {
-	protected final RecipeOutput output;
-	//?} else {
-	/*protected final Consumer<FinishedRecipe> output;
-	*///?}
+	protected final MultiversionedRecipeOutput output;
 	private final FabricPackOutput packOutput;
 	private final Map<Identifier, JsonElement> RECIPES = new HashMap<>();
 	private final Map<Identifier, JsonElement> ADVANCEMENTS = new HashMap<>();
@@ -81,66 +74,12 @@ public abstract class MultiversionedRecipeProvider implements DataProvider, Reso
 		} catch (InterruptedException | ExecutionException e) {
 			throw new RuntimeException(e);
 		}
-		//? if >1.21 {
-		this.output = new RecipeOutput() {
-			//? if >26 {
-			@Override
-			public void accept(ResourceKey<Recipe<?>> id, Recipe<?> recipe, @Nullable AdvancementHolder advancement) {
-				RECIPES.put(id.asphodel$identifier(), encode(recipe));
-				if (advancement != null) {
-					ADVANCEMENTS.put(advancement.id(), encode(advancement.value()));
-				}
-			}
-			//?} else {
-			/*@Override
-			public void accept(Identifier id, Recipe<?> recipe, @Nullable AdvancementHolder advancement) {
-				RECIPES.put(id, encode(recipe));
-				if (advancement != null) {
-					ADVANCEMENTS.put(advancement.id(), encode(advancement.value()));
-				}
-			}
-			*///?}
-
-			@SuppressWarnings("all")
-			@Override
-			public Advancement.Builder advancement() {
-				return Advancement.Builder.recipeAdvancement().parent(RecipeBuilder.ROOT_RECIPE_ADVANCEMENT);
-			}
-
-			//? if =26.1 || 26.2 {
-			/*@Override
-			public void includeRootAdvancement() {
-				
-			}
-			*///?}
-
-			//? if >=26.3 {
-			@Override
-			public <S> HolderGetter<S> lookup(ResourceKey<? extends Registry<? extends S>> key) {
-				try {
-					return registryLookupFuture.get().lookupOrThrow(key);
-				} catch (InterruptedException | ExecutionException e) {
-					throw new RuntimeException(e);
-				}
-			}
-
-			@Override
-			public <S> Stream<Holder.Reference<S>> listContextElements(ResourceKey<? extends Registry<? extends S>> key) {
-				return Stream.empty();
-			}
-			//?}
-		};
-		//?} else {
-		/*this.output = finishedRecipe -> {
-			RECIPES.put(finishedRecipe.getId(), finishedRecipe.serializeRecipe());
-			ADVANCEMENTS.put(finishedRecipe.getAdvancementId(), finishedRecipe.serializeAdvancement());
-		};
-		*///?}
+		this.output = new MultiversionedRecipeOutput(RECIPES, ADVANCEMENTS, registryLookup);
 	}
 
-	protected RecipeOutput withConditions(RecipeOutput output, ResourceCondition... conditions) {
+	protected MultiversionedRecipeOutput withConditions(RecipeOutput output, ResourceCondition... conditions) {
 		Preconditions.checkArgument(conditions.length > 0, "Must add at least one condition.");
-		return new RecipeOutput() {
+		return new MultiversionedRecipeOutput(RECIPES, ADVANCEMENTS, registryLookup) {
 			//? if >26
 			@Override
 			public void accept(ResourceKey<Recipe<?>> key, Recipe<?> recipe, @Nullable AdvancementHolder advancementHolder) {
@@ -180,11 +119,11 @@ public abstract class MultiversionedRecipeProvider implements DataProvider, Reso
 	}
 
 	private JsonElement addResourceConditions(Recipe<?> dataObject, ResourceCondition[] conditions) {
-		return addResourceConditions(encode(dataObject).getAsJsonObject(), registryLookup, conditions);
+		return addResourceConditions(encode(dataObject, registryLookup).getAsJsonObject(), registryLookup, conditions);
 	}
 
 	private JsonElement addResourceConditions(AdvancementHolder dataObject, ResourceCondition[] conditions) {
-		return addResourceConditions(encode(dataObject).getAsJsonObject(), registryLookup, conditions);
+		return addResourceConditions(encode(dataObject, registryLookup).getAsJsonObject(), registryLookup, conditions);
 	}
 
 	/**
@@ -694,7 +633,7 @@ public abstract class MultiversionedRecipeProvider implements DataProvider, Reso
 	}
 
 	//? if >1.21 {
-	private <T extends RecipeInput, A extends Recipe<T>> JsonElement encode(A recipe) {
+	static <T extends RecipeInput, A extends Recipe<T>> JsonElement encode(A recipe, HolderLookup.Provider registryLookup) {
 		RecipeSerializer<A> serializer = (RecipeSerializer<A>) recipe.getSerializer();
 		var ops = registryLookup.createSerializationContext(JsonOps.INSTANCE);
 		JsonObject recipeObject = serializer.codec().codec().encodeStart(ops, recipe).getOrThrow().getAsJsonObject();
@@ -702,11 +641,11 @@ public abstract class MultiversionedRecipeProvider implements DataProvider, Reso
 		return recipeObject;
 	}
 
-	private JsonElement encode(AdvancementHolder advancement) {
-		return encode(advancement.value());
+	static JsonElement encode(AdvancementHolder advancement, HolderLookup.Provider registryLookup) {
+		return encode(advancement.value(), registryLookup);
 	}
 
-	private JsonElement encode(Advancement advancement) {
+	static JsonElement encode(Advancement advancement, HolderLookup.Provider registryLookup) {
 		var ops = registryLookup.createSerializationContext(JsonOps.INSTANCE);
 		return Advancement.CODEC.encodeStart(ops, advancement).getOrThrow();
 	}
