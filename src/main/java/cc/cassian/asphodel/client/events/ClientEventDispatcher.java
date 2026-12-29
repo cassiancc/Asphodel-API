@@ -52,6 +52,11 @@ public class ClientEventDispatcher extends CommonEventDispatcher {
 	public void registerItemTintSourceType(Identifier id, MapCodec<? extends ItemTintSource> properties) {
 		ItemPropertyEvents.registerTintSourceType(namespace, id, properties);
 	}
+
+	/// Allow interrupting hotbar scrolling to use custom behaviour.
+	public void allowHotbarScroll(InputEvents.AllowHotbarScroll event) {
+		InputEvents.allowHotbarScroll(namespace, event);
+	}
 	//?}
 
 	/// Modify the item tooltip.

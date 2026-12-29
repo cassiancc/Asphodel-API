@@ -2,19 +2,17 @@ package cc.cassian.asphodel;
 
 //? fabric {
 import cc.cassian.asphodel.fabric.FabricPlatformImpl;
-import net.minecraft.resources.Identifier;
-//?}
-//? forge {
+//?} else if forge {
 /*import cc.cassian.asphodel.forge.ForgePlatformImpl;
+*///?} else if neoforge {
+/*import cc.cassian.asphodel.neoforge.NeoforgePlatformImpl;
 *///?}
-
+import net.minecraft.resources.Identifier;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Optional;
-//? neoforge {
-/*import cc.cassian.asphodel.neoforge.NeoforgePlatformImpl;
-
-*///?}
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 public interface Platform {
@@ -63,4 +61,9 @@ public interface Platform {
 
 	String getModNamespaceForItem(ItemStack stack);
 
+	void sendPayloadToPlayer(ServerPlayer player, CustomPacketPayload payload);
+
+	boolean canSendPayloadToPlayer(ServerPlayer player, CustomPacketPayload payload);
+
+	boolean canSendPayloadToPlayer(ServerPlayer player, CustomPacketPayload.Type<?> payload);
 }

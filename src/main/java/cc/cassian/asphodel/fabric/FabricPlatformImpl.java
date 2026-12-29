@@ -4,11 +4,14 @@ package cc.cassian.asphodel.fabric;
 
 import cc.cassian.asphodel.Platform;
 import net.fabricmc.api.EnvType;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.locale.Language;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import org.apache.commons.lang3.text.WordUtils;
 
@@ -72,6 +75,21 @@ public class FabricPlatformImpl implements Platform {
         }
         //?}
         return creatorNamespace;
+    }
+
+    @Override
+    public void sendPayloadToPlayer(ServerPlayer player, CustomPacketPayload payload) {
+        ServerPlayNetworking.send(player, payload);
+    }
+
+    @Override
+    public boolean canSendPayloadToPlayer(ServerPlayer player, CustomPacketPayload payload) {
+        return ServerPlayNetworking.canSend(player, payload.type());
+    }
+
+    @Override
+    public boolean canSendPayloadToPlayer(ServerPlayer player, CustomPacketPayload.Type<?> payload) {
+        return ServerPlayNetworking.canSend(player, payload);
     }
 
     @Override

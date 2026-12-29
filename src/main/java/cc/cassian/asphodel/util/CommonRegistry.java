@@ -111,10 +111,14 @@ public interface CommonRegistry {
 	}
 	//?}
 
+	//? if >26
+	@Deprecated(forRemoval = true)
 	default <B extends Item> B registerItem(String name, B item) {
 		return register(name, item, BuiltInRegistries.ITEM);
 	}
 
+	//? if >26
+	@Deprecated(forRemoval = true)
 	default <B extends Block> B registerBlock(String name, B block) {
 		return register(name, block, BuiltInRegistries.BLOCK);
 	}
@@ -337,10 +341,10 @@ public interface CommonRegistry {
 		/*var attachment = AttachmentType.builder(defaultValue);
 		if (codec != null) {
 			//? if >26 {
-			attachment = attachment.serialize(codec.fieldOf(name));
-			//?} else {
-			/^attachment = attachment.serialize(codec);
-			^///?}
+			/^attachment = attachment.serialize(codec.fieldOf(name));
+			^///?} else {
+			attachment = attachment.serialize(codec);
+			//?}
 		}
 		if (streamCodec != null) {
 			attachment = attachment.sync((holder, player)->syncToOthers.test((CommonAttachmentHolder) holder, player), streamCodec);

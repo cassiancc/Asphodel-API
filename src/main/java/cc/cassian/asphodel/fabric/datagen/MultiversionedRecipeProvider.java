@@ -697,7 +697,9 @@ public abstract class MultiversionedRecipeProvider implements DataProvider, Reso
 	private <T extends RecipeInput, A extends Recipe<T>> JsonElement encode(A recipe) {
 		RecipeSerializer<A> serializer = (RecipeSerializer<A>) recipe.getSerializer();
 		var ops = registryLookup.createSerializationContext(JsonOps.INSTANCE);
-		return serializer.codec().codec().encodeStart(ops, recipe).getOrThrow();
+		JsonObject recipeObject = serializer.codec().codec().encodeStart(ops, recipe).getOrThrow().getAsJsonObject();
+		recipeObject.addProperty("type", BuiltInRegistries.RECIPE_SERIALIZER.getKey(serializer).toString());
+		return recipeObject;
 	}
 
 	private JsonElement encode(AdvancementHolder advancement) {

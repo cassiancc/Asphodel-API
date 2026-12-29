@@ -319,18 +319,6 @@ public abstract class WorldGenerationModifierProvider implements DataProvider {
 	}
 
 	//? if >26 {
-	private HolderSet.Direct<Biome> getBiomes(List<ResourceKey<Biome>> biomes) {
-		return HolderSet.direct(biomes.stream().map(registryLookup::getOrThrow).toList());
-	}
-
-	private HolderSet.Direct<Biome> getBiomes(ResourceKey<Biome> biomes) {
-		return HolderSet.direct(registryLookup.getOrThrow(biomes));
-	}
-
-	private HolderSet.Named<Biome> getBiomes(TagKey<Biome> biomes) {
-		return registryLookup.getOrThrow(biomes);
-	}
-
 	public <T> Holder<T> getOrThrow(ResourceKey<T> key) {
 		return registryLookup.getOrThrow(key);
 	}
@@ -347,19 +335,9 @@ public abstract class WorldGenerationModifierProvider implements DataProvider {
 		return HolderSet.direct(keys.stream().map(registryLookup::getOrThrow).toList());
 	}
 	//?} else {
-	/*private HolderSet.Direct<Biome> getBiomes(List<ResourceKey<Biome>> biomes) {
-		return HolderSet.direct(biomes.stream().map(key->registryLookup.lookupOrThrow(key.registryKey()).getOrThrow(key)).toList());
-	}
+	
 
-	private HolderSet.Direct<Biome> getBiomes(ResourceKey<Biome> biomes) {
-		return HolderSet.direct(registryLookup.lookupOrThrow(biomes.registryKey()).getOrThrow(biomes));
-	}
-
-	private HolderSet.Named<Biome> getBiomes(TagKey<Biome> biomes) {
-		return registryLookup.lookupOrThrow(biomes.registry()).getOrThrow(biomes);
-	}
-
-	public <T> Holder<T> getOrThrow(ResourceKey<T> key) {
+	/*public <T> Holder<T> getOrThrow(ResourceKey<T> key) {
 		return registryLookup.lookupOrThrow(key.registryKey()).getOrThrow(key);
 	}
 
