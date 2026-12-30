@@ -9,4 +9,4 @@
 - Common attachments can now register their stream codecs correctly.
 - Common attachments can now be removed.
 - Multiversioned recipe providers now properly specify their recipe type.
-- Multiversioned recipe providers now properly generate arbitarly named recipes on 26.3+.
+- Multiversioned recipe providers now properly generate arbitrarily named recipes on 26.3+.

@@ -317,19 +317,19 @@ public interface CommonRegistry {
 	}
 
 	/// Registers a data attachment, which can be used to safely set data on entities.
-	default <T> CommonAttachment<T> registerDataAttachment(String name, @Nullable Codec<T> codec, @Nullable StreamCodec<ByteBuf, T> streamCodec, Supplier<T> defaultValue) {
+	default <T> CommonAttachment<T> registerDataAttachment(String name, @Nullable Codec<T> codec, @Nullable StreamCodec<? super ByteBuf, T> streamCodec, Supplier<T> defaultValue) {
 		return registerDataAttachment(name, codec, streamCodec, defaultValue, false);
 	}
 
 	/// Registers a data attachment, which can be used to safely set data on entities.
-	default <T> CommonAttachment<T> registerDataAttachment(String name, @Nullable Codec<T> codec, @Nullable StreamCodec<ByteBuf, T> streamCodec, Supplier<T> defaultValue, boolean copyOnDeath) {
+	default <T> CommonAttachment<T> registerDataAttachment(String name, @Nullable Codec<T> codec, @Nullable StreamCodec<? super ByteBuf, T> streamCodec, Supplier<T> defaultValue, boolean copyOnDeath) {
 		return registerDataAttachment(name, codec, streamCodec, defaultValue, copyOnDeath, CommonAttachment.CommonPredicate.all());
 	}
 
 	/// Registers a data attachment, which can be used to safely set data on entities.
 	//? if fabric && minecraft:1.21.1
 	//@SuppressWarnings("all")
-	default <T> CommonAttachment<T> registerDataAttachment(String name, @Nullable Codec<T> codec, @Nullable StreamCodec<ByteBuf, T> streamCodec, Supplier<T> defaultValue, boolean copyOnDeath, CommonAttachment.CommonPredicate syncToOthers) {
+	default <T> CommonAttachment<T> registerDataAttachment(String name, @Nullable Codec<T> codec, @Nullable StreamCodec<? super ByteBuf, T> streamCodec, Supplier<T> defaultValue, boolean copyOnDeath, CommonAttachment.CommonPredicate syncToOthers) {
 		//? fabric {
 		var registeredAttachment = AttachmentRegistry.<T>create(id(name), builder -> {
 			if (codec != null) builder = builder.persistent(codec);
