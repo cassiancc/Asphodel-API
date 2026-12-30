@@ -17,10 +17,10 @@ import net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder;
 import net.minecraft.world.item.crafting.Recipe;
 import org.spongepowered.asm.mixin.Mixin;
 
-//~ if >26.3 'Recipe.'-> 'RecipeUnlockAdvancementBuilder.'
-@Mixin(Recipe.class)
-//~ if >26.3 'interface'-> 'abstract class'
-public interface RecipeUnlockAdvancementBuilderMixin {
+//~ if >=26.3 'Recipe.'-> 'RecipeUnlockAdvancementBuilder.'
+@Mixin(RecipeUnlockAdvancementBuilder.class)
+//~ if >=26.3 'interface'-> 'abstract class'
+public abstract class RecipeUnlockAdvancementBuilderMixin {
 	//? if >=26.3 && fabric {
 	@WrapOperation(method = "build", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/HolderGetter;getOrThrow(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;"))
 	private <T extends Recipe<?>> Holder.Reference<T> mixin(

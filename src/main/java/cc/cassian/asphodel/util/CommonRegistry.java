@@ -333,7 +333,13 @@ public interface CommonRegistry {
 		//? fabric {
 		var registeredAttachment = AttachmentRegistry.<T>create(id(name), builder -> {
 			if (codec != null) builder = builder.persistent(codec);
-			if (streamCodec != null) builder = builder.syncWith(streamCodec, (target, player)->syncToOthers.test((CommonAttachmentHolder) target, player));
+			if (streamCodec != null) {
+				builder = builder.syncWith(streamCodec, (target, player)-> {
+					if (target instanceof CommonAttachmentHolder commonAttachmentHolder)
+						return syncToOthers.test(commonAttachmentHolder, player);
+					return true; // fixme
+				});
+			}
 			if (copyOnDeath) builder = builder.copyOnDeath();
 			if (defaultValue != null) builder.initializer(defaultValue);
 		});
@@ -347,7 +353,12 @@ public interface CommonRegistry {
 			^///?}
 		}
 		if (streamCodec != null) {
-			attachment = attachment.sync((holder, player)->syncToOthers.test((CommonAttachmentHolder) holder, player), streamCodec);
+			attachment = attachment.sync((holder, player)-> {
+				if (holder instanceof CommonAttachmentHolder commonAttachmentHolder) {
+					return syncToOthers.test(commonAttachmentHolder, player);
+				}
+				return true; // fixme
+			}, streamCodec);
 		}
 		if (copyOnDeath) {
 			attachment = attachment.copyOnDeath();
