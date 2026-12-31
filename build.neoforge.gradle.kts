@@ -323,7 +323,6 @@ publishMods {
         minecraftVersions.add(property("deps.minecraft") as String)
         minecraftVersions.addAll(additionalVersions)
         environment = CLIENT_AND_SERVER
-        requires("yacl")
     }
 
     curseforge {
@@ -337,7 +336,6 @@ publishMods {
         minecraftVersions.addAll(additionalVersions)
         client = true
         server = true
-        requires("yacl")
     }
 }
 

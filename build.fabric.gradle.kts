@@ -405,7 +405,6 @@ publishMods {
         minecraftVersions.add(property("deps.minecraft") as String)
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
-        requires("yacl")
         environment = CLIENT_AND_SERVER
     }
 
@@ -415,7 +414,6 @@ publishMods {
         minecraftVersions.add(property("deps.curseforge_minecraft_version") as String)
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
-        requires("yacl")
         client = true
         server = true
     }
