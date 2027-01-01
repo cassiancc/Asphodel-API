@@ -4,6 +4,7 @@ import cc.cassian.asphodel.util.CommonEventDispatcher;
 import cc.cassian.asphodel.util.CommonRegistry;
 import cc.cassian.asphodel.util.RegistryUtils;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.PackType;
@@ -61,6 +62,10 @@ public class EventDispatcher extends CommonEventDispatcher {
 
 	public void registerDataPack(Identifier id, Component name, ResourcePackEvent.ActivationType type) {
 		registerPack(id, name, type, PackType.SERVER_DATA);
+	}
+
+	public CommonNetworkManager registerPayloads() {
+		return new CommonNetworkManager(namespace);
 	}
 
 	public CommonRegistry registry() {

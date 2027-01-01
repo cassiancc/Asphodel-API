@@ -3,7 +3,13 @@ package cc.cassian.asphodel.client.events;
 import cc.cassian.asphodel.client.util.Overlay;
 import cc.cassian.asphodel.events.ResourcePackEvent;
 import cc.cassian.asphodel.util.CommonEventDispatcher;
+import cc.cassian.asphodel.util.NetworkContext;
+//? fabric {
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+//?}
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.player.LocalPlayer;
 //? if >26 {
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.color.item.ItemTintSource;
@@ -17,6 +23,7 @@ import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.world.entity.Entity;
@@ -26,6 +33,10 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+//? neoforge && >26 {
+/*import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
+import cc.cassian.asphodel.neoforge.ForgeUtil;
+*///?}
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
@@ -133,6 +144,26 @@ public class ClientEventDispatcher extends CommonEventDispatcher {
 
 	public void registerResourcePack(Identifier id, Component name, ResourcePackEvent.ActivationType type) {
 		registerPack(id, name, type, PackType.CLIENT_RESOURCES);
+	}
+
+	//? if >26  {
+	public <T extends CustomPacketPayload> void registerPayloadHandler(CustomPacketPayload.Type<T> type, ClientPayloadHandler<T> handler) {
+		//? fabric{
+		ClientPlayNetworking.registerGlobalReceiver(type, (t, context) -> handler.handle(t, new ClientContext(context.player(), context.client())));
+		//?} else if neoforge {
+		/*ForgeUtil.getEventBus(namespace).addListener(RegisterClientPayloadHandlersEvent.class, event -> {
+			event.register(type, (payload, context) -> handler.handle(payload, new ClientContext((LocalPlayer) context.player(), Minecraft.getInstance())));
+		});
+		*///?}
+	}
+	//?}
+
+	@FunctionalInterface
+	public interface ClientPayloadHandler<T extends CustomPacketPayload> {
+		void handle(T payload, ClientContext context);
+	}
+
+	public record ClientContext(LocalPlayer player, Minecraft client) implements NetworkContext {
 	}
 
 }
