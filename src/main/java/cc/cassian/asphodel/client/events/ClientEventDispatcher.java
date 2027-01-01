@@ -72,7 +72,7 @@ public class ClientEventDispatcher extends CommonEventDispatcher {
 
 	/// Run code when the level ticks
 	public void endClientTick(LocalTickEvent.MinecraftProvider runnable) {
-		LocalTickEvent.startClientTick(namespace, runnable);
+		LocalTickEvent.endClientTick(namespace, runnable);
 	}
 
 	/// Registers a mapping of a [TooltipComponent] to a [ClientTooltipComponent].
