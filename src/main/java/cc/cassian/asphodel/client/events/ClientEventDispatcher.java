@@ -7,6 +7,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 //? if >26 {
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.color.item.ItemTintSource;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
 //?}
 import net.minecraft.client.KeyMapping;
@@ -108,10 +109,15 @@ public class ClientEventDispatcher extends CommonEventDispatcher {
 		RendererEvents.registerEntity(namespace, type, renderer);
 	}
 
-	//~ if >26 '<T>'->'<T, ?>'
-	public <T extends BlockEntity> void registerBlockEntityRenderer(BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, ?> renderer) {
+	//? if >26 {
+	public <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockEntityRenderer(BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> renderer) {
 		RendererEvents.registerBlock(namespace, type, renderer);
 	}
+	//?} else {
+	/*public <T extends BlockEntity> void registerBlockEntityRenderer(BlockEntityType<? extends T> type, BlockEntityRendererProvider<T> renderer) {
+		RendererEvents.registerBlock(namespace, type, renderer);
+	}
+	*///?}
 
 	public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void registerMenuScreen(final MenuType<? extends M> type, final MenuScreens.ScreenConstructor<M, U> factory) {
 		MenuScreenEvents.register(namespace, type, factory);

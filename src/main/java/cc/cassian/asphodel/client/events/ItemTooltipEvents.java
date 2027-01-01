@@ -73,7 +73,7 @@ public final class ItemTooltipEvents {
 		//?} else if fabric {
 		/*TOOLTIP_COMPONENTS.add(tooltip);
 		*///?} else if neoforge {
-		/*ForgeUtil.getForgeEventBus().addListener(EventPriority.NORMAL, true, RegisterClientTooltipComponentFactoriesEvent.class, event-> {
+		/*ForgeUtil.getEventBus(modId).addListener(EventPriority.NORMAL, true, RegisterClientTooltipComponentFactoriesEvent.class, event-> {
 			event.register(klazz, tooltip);
 		});
 		*///?}

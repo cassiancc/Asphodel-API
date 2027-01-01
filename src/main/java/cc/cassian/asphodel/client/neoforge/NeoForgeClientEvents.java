@@ -12,6 +12,8 @@ import cc.cassian.asphodel.neoforge.ForgeUtil;
 import cc.cassian.asphodel.neoforge.NeoForgeEvents;
 import folk.sisby.kaleido.lib.quiltconfig.api.Config;
 import folk.sisby.kaleido.lib.quiltconfig.impl.util.ConfigsImpl;
+//? if >=26.4
+//import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -40,6 +42,7 @@ public class NeoForgeClientEvents {
 
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public static void register(RegisterEvent event) {
+		//~ if >=26.4 'Registries.BLOCK'->'ClientRegistries.BLOCK_ENTITY_RENDERER'
 		if (event.getRegistryKey().equals(Registries.BLOCK)) {
 			ForgeUtil.getLoadingModList().getMods().forEach(modInfo -> {
 				Optional<String> optional = modInfo.getConfig().getConfigElement("asphodel_client");
